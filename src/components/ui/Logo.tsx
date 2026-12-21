@@ -1,4 +1,4 @@
-/** The horizontal logo for dark backgrounds, traced from the brand guide's vectors. */
+/** Shapes traced from the vectors in the brand guide. */
 const LETTERS = [
   "M120.1 37.6L138 37.6L138 43L120.1 43ZM109.4 57.7L109.4 22.3L139.4 22.3L139.4 28.5L115.5 28.5L115.5 57.7Z",
   "M175.9 57.7L170.6 48.8L153.8 48.8L156.8 43.8L167.6 43.8L159.7 30.5L143.7 57.7L136.6 57.7L157 23.8C157.7 22.6 158.6 21.8 160 21.8C161.3 21.8 162.2 22.6 163 23.8L183.4 57.7Z",
@@ -7,8 +7,9 @@ const LETTERS = [
   "M295 57.7L289.7 48.8L272.9 48.8L275.8 43.8L286.7 43.8L278.8 30.5L262.7 57.7L255.7 57.7L276 23.8C276.8 22.6 277.7 21.8 279 21.8C280.4 21.8 281.3 22.6 282 23.8L302.4 57.7Z",
   "M317.7 57.7C307.8 57.7 300.5 49.9 300.5 39.6C300.5 29.2 307.8 22.3 317.7 22.3L336.8 22.3L336.8 28.5L317.7 28.5C311.3 28.5 306.7 33.2 306.7 39.9C306.7 46.6 311.3 51.5 317.7 51.5L332.8 51.5L332.8 42.3L316.8 42.3L316.8 37.1L339 37.1L339 57.7Z",
   "M355.4 37.1L375 37.1L375 42.3L355.4 42.3ZM344.7 57.7L344.7 22.3L376.3 22.3L376.3 28.5L350.9 28.5L350.9 51.5L376.4 51.5L376.4 57.7Z",
-];
+].join("");
 
+/** The horizontal logo for dark backgrounds. */
 export function Logo({ className }: { className?: string }) {
   return (
     <svg
@@ -25,7 +26,21 @@ export function Logo({ className }: { className?: string }) {
         className="fill-logo-grey"
         d="M23.22 0H100.42L92.73 13.3H30.91ZM38.6 26.65H85.04L77.35 39.97H46.29ZM53.98 53.29H69.66L61.82 66.87Z"
       />
-      <path className="fill-logo-grey" d={LETTERS.join("")} />
+      <path className="fill-logo-grey" d={LETTERS} />
+    </svg>
+  );
+}
+
+/** Only the letters, in the current text colour. Decorative. */
+export function Wordmark({ className }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="109.4 21.8 267 36.3"
+      fill="currentColor"
+      className={className}
+    >
+      <path d={LETTERS} />
     </svg>
   );
 }

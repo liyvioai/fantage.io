@@ -12,6 +12,8 @@ const PATHS = {
   "arrow-right": <path d="M5 12h14M13 6l6 6-6 6" />,
   "arrow-down": <path d="M12 5v13M6 12l6 6 6-6" />,
   plus: <path d="M12 5v14M5 12h14" />,
+  menu: <path d="M4 8h16M4 16h16" />,
+  close: <path d="M6 6l12 12M18 6L6 18" />,
   restaurant: (
     <path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-1.7 0-3 2.2-3 5v5h3v8" />
   ),

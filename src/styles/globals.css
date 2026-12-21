@@ -7,6 +7,7 @@
 @theme {
   /* Surfaces */
   --color-*: initial;
+  --color-white: #fff;
   --color-bg: #070809;
   --color-band: #0a0d0d;
   --color-surface: #0c0f10;
@@ -46,8 +47,39 @@
   --color-glass-line: rgb(255 255 255 / 0.09);
   --color-glass-line-hover: rgb(255 255 255 / 0.28);
   --color-dashed-line: rgb(255 255 255 / 0.26);
+  --color-rule: #1f2626;
+  --color-rule-soft: #171c1c;
+  --color-soft: #c9d1ce;
+  --color-lead: #a9b3af;
+  --color-statement-quiet: #5f6b67;
+  --color-watermark: #0f1716;
+  --color-mint-soft: #a7f3d0;
+
+  /* Dark emerald and grey fills inside cards */
+  --color-tint: #0a1411;
+  --color-tint-2: #0b1512;
+  --color-tint-track: #12201b;
+  --color-tint-bar: #1f3a2e;
+  --color-bubble: #121a18;
+  --color-bubble-line: #1f2e29;
+  --color-frame: #2a3533;
+  --color-leak: #4a5552;
+  --color-leak-tag: #f0ba59;
+  --color-leak-line: #3a3020;
+
+  /* Hero overlay */
+  --color-value: #e6ebe8;
+  --color-tag: #aeb8b4;
+  --color-tag-dot: #8e9995;
+  --color-tag-line: rgb(255 255 255 / 0.12);
+  --color-tag-fill: rgb(10 12 13 / 0.82);
+  --color-gold: #d7a84a;
+  --color-gold-soft: #e9cf95;
   --color-gloss: rgb(255 255 255 / 0.4);
   --color-sheen: rgb(255 255 255 / 0.65);
+
+  /* The hero and the menu switch to their desktop layout at 901px. */
+  --breakpoint-desk: 56.3125rem;
 
   /* Shape and layout */
   --radius-*: initial;
@@ -63,6 +95,12 @@
   --font-display: var(--font-funnel-display), sans-serif;
   --font-sans: var(--font-funnel-sans), sans-serif;
   --font-mono: var(--font-martian-mono), monospace;
+  --text-xs--line-height: normal;
+  --text-sm--line-height: normal;
+  --text-base--line-height: normal;
+  --text-lg--line-height: normal;
+  --text-xl--line-height: normal;
+  --text-2xl--line-height: normal;
   --text-hero: clamp(46px, 5vw, 74px);
   --text-hero--line-height: 0.95;
   --text-hero--letter-spacing: -0.045em;
@@ -86,6 +124,12 @@
   --shadow-button-hover:
     0 0 0 1px rgb(110 231 183 / 0.7), 0 14px 44px rgb(16 185 129 / 0.55);
   --shadow-chip: 0 8px 24px rgb(242 245 243 / 0.14);
+  --shadow-sealed: 0 30px 80px rgb(16 185 129 / 0.08);
+  --shadow-picked: 0 0 0 4px rgb(16 185 129 / 0.1);
+  --shadow-flow:
+    0 0 0 6px rgb(16 185 129 / 0.15), 0 0 18px rgb(16 185 129 / 0.6);
+  --shadow-console: 0 24px 60px rgb(0 0 0 / 0.5);
+  --shadow-tag: 0 0 24px rgb(16 185 129 / 0.5);
   --shadow-switch: 0 0 34px rgb(16 185 129 / 0.22);
   --shadow-thumb:
     inset 0 -3px 8px rgb(0 0 0 / 0.18), 0 6px 22px rgb(16 185 129 / 0.45);
@@ -94,6 +138,15 @@
 @layer base {
   :root {
     color-scheme: dark;
+
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
+
+    /* No scrolling behind the open mobile menu. */
+    &:has(dialog[open]) {
+      overflow: hidden;
+    }
 
     @media (max-width: 767px) {
       --spacing-section: 96px;
@@ -107,10 +160,31 @@
   body {
     background: var(--color-bg);
     color: var(--color-text-body);
+    line-height: normal;
   }
 
   button {
     cursor: pointer;
+  }
+
+  summary {
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  /* Rolling digits: keep the line as tall as plain text. */
+  number-flow-react {
+    --number-flow-mask-height: 0.1em;
+    margin-block: -0.1em;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--color-emerald);
   }
 
   :focus-visible {
