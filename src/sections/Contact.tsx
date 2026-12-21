@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Container } from "@/components/ui/Section";
-import { CONTACT } from "@/content/home";
+import { CONTACT } from "@/content/contact";
 import { PRIMARY_CTA, SITE } from "@/content/site";
 import { Booking } from "@/features/contact/Booking";
 

@@ -180,10 +180,3 @@ export const ABOUT = {
     "We work remotely with businesses worldwide",
   ],
 } as const;
-
-export const CONTACT = {
-  eyebrow: "Ready when you are",
-  title: "Stop losing leads.",
-  accent: "Start growing.",
-  sub: "Book a free 20-minute call. We'll show you exactly where customers slip away, and what we'd build to fix it.",
-} as const;
