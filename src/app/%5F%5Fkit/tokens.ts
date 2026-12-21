@@ -125,4 +125,5 @@ export const EASINGS = [
   { name: "jelly", use: "Button wobble, chip pop", className: "ease-jelly" },
   { name: "thumb", use: "Switch slide", className: "ease-thumb" },
   { name: "flow", use: "Dot on a flow line", className: "ease-flow" },
+  { name: "slide", use: "Button arrow slide", className: "ease-slide" },
 ] as const;

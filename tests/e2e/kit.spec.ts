@@ -102,6 +102,59 @@ test("buttons lean toward the pointer and spring back", async ({
   await expect(button).not.toHaveAttribute("style", /translate: \S/);
 });
 
+/** Gaps from the button's edges to its label and its arrow. */
+const layout = (button: Locator) =>
+  button.evaluate((element) => {
+    const box = element.getBoundingClientRect();
+    const arrow = element.querySelector("svg")?.parentElement;
+    const label = [...element.children].find((child) => child.textContent);
+    if (!arrow || !label) throw new Error("The button has no arrow or label");
+    const a = arrow.getBoundingClientRect();
+    const l = label.getBoundingClientRect();
+    return {
+      arrowLeft: Math.round(a.left - box.left),
+      arrowRight: Math.round(box.right - a.right),
+      labelLeft: Math.round(l.left - box.left),
+      labelRight: Math.round(box.right - l.right),
+    };
+  });
+
+for (const [size, height] of [
+  ["md", 1000],
+  ["lg", 1000],
+  ["lg", 800],
+] as const) {
+  test(`the ${size} arrow slides across and back at ${height}px tall`, async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "There is no hover on touch screens");
+    await page.setViewportSize({ width: 1440, height });
+    const button = page.getByTestId(`primary-${size}`);
+    const rest = await layout(button);
+    await button.hover();
+    await expect
+      .poll(() => layout(button))
+      .toEqual({
+        arrowLeft: rest.arrowRight,
+        arrowRight: rest.arrowLeft,
+        labelLeft: rest.labelRight,
+        labelRight: rest.labelLeft,
+      });
+    await page.mouse.move(0, 0);
+    await expect.poll(() => layout(button)).toEqual(rest);
+  });
+}
+
+test("the arrow stays put with reduced motion", async ({ page, isMobile }) => {
+  test.skip(isMobile, "There is no hover on touch screens");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const button = page.getByTestId("primary-lg");
+  const rest = await layout(button);
+  await button.hover();
+  expect(await layout(button)).toEqual(rest);
+});
+
 test("reduced motion stops every animation", async ({ page }) => {
   const running = () => page.evaluate(() => document.getAnimations().length);
   expect(await running()).toBeGreaterThan(0);
