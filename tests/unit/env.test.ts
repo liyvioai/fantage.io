@@ -19,4 +19,10 @@ describe("parseEnv", () => {
       /LEAD_WEBHOOK_URL/,
     );
   });
+
+  it("wants the variables of one feature together", () => {
+    expect(() => parseEnv({ SUPABASE_URL: "https://x.supabase.co" })).toThrow(
+      /Set SUPABASE_SECRET_KEY too/,
+    );
+  });
 });
