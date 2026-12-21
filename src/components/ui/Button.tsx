@@ -24,8 +24,8 @@ const VARIANTS = {
 
 const PRIMARY_SIZES = {
   sm: "h-11 px-5 text-[14.5px] shadow-button-sm",
-  md: "h-[52px] pr-[58px] pl-6 text-base shadow-button",
-  lg: "h-[58px] pr-[63px] pl-[22px] text-base shadow-button short:h-[52px] short:pr-[59px] short:text-[15px]",
+  md: "h-[52px] pr-6 pl-[58px] text-base shadow-button",
+  lg: "h-[58px] pr-[22px] pl-[63px] text-base shadow-button short:h-[52px] short:pl-[59px] short:text-[15px]",
 };
 
 const SLIDE = "transition-[translate] duration-500 ease-slide";
@@ -34,20 +34,20 @@ const SLIDE = "transition-[translate] duration-500 ease-slide";
 const FILL =
   "absolute inset-0 -z-1 rounded-pill bg-mint opacity-0 [transition:translate_.5s_var(--ease-slide),opacity_.12s_.38s] motion-safe:group-hover:translate-x-0 motion-safe:group-hover:opacity-100 motion-safe:group-hover:[transition-delay:0s]";
 
-/** On hover the arrow crosses to the left and the label moves into its place. */
+/** On hover the arrow crosses to the right and the label moves into its place. */
 const ARROW_SIZES = {
   md: {
-    fill: "translate-x-[calc(100%-52px)]",
-    label: "motion-safe:group-hover:translate-x-[34px]",
-    track: "inset-x-1.5 motion-safe:group-hover:translate-x-[calc(40px-100%)]",
+    fill: "translate-x-[calc(52px-100%)]",
+    label: "motion-safe:group-hover:-translate-x-[34px]",
+    track: "inset-x-1.5 motion-safe:group-hover:translate-x-[calc(100%-40px)]",
     disc: "size-10",
   },
   lg: {
-    fill: "translate-x-[calc(100%-58px)] short:translate-x-[calc(100%-54px)]",
+    fill: "translate-x-[calc(58px-100%)] short:translate-x-[calc(54px-100%)]",
     label:
-      "motion-safe:group-hover:translate-x-[41px] short:motion-safe:group-hover:translate-x-[37px]",
+      "motion-safe:group-hover:-translate-x-[41px] short:motion-safe:group-hover:-translate-x-[37px]",
     track:
-      "inset-x-[7px] motion-safe:group-hover:translate-x-[calc(44px-100%)] short:motion-safe:group-hover:translate-x-[calc(40px-100%)]",
+      "inset-x-[7px] motion-safe:group-hover:translate-x-[calc(100%-44px)] short:motion-safe:group-hover:translate-x-[calc(100%-40px)]",
     disc: "size-11 short:size-10",
   },
 };
@@ -100,7 +100,7 @@ export function Button({
         <span
           className={cn(
             SLIDE,
-            "absolute inset-y-0 z-3 flex items-center justify-end",
+            "absolute inset-y-0 z-3 flex items-center",
             arrow.track,
           )}
         >
