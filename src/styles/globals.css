@@ -28,6 +28,10 @@
   --color-ink: #04110b;
   --color-amber: #f5a524;
 
+  /* Logo only, from the brand guide */
+  --color-logo-green: #007358;
+  --color-logo-grey: #dddddd;
+
   /* Component shades taken from the design file */
   --color-nav: #aeb7b4;
   --color-chip: #c3cbc8;

@@ -5,13 +5,20 @@ import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { ICON_NAMES, Icon } from "@/components/ui/Icon";
+import { Logo } from "@/components/ui/Logo";
 import { Grain } from "@/features/hero/Grain";
 import { cn } from "@/lib/cn";
 import { ChipDemo } from "./ChipDemo";
 import { MotionDemo } from "./MotionDemo";
 import { PseudoStates } from "./PseudoStates";
 import { SwitchDemo } from "./SwitchDemo";
-import { BRIEF_COLORS, DESIGN_COLORS, RADII, SHADOWS } from "./tokens";
+import {
+  BRIEF_COLORS,
+  DESIGN_COLORS,
+  LOGO_COLORS,
+  RADII,
+  SHADOWS,
+} from "./tokens";
 
 export const metadata: Metadata = {
   title: "Kit",
@@ -76,7 +83,7 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
 function Swatches({
   colors,
 }: {
-  colors: typeof BRIEF_COLORS | typeof DESIGN_COLORS;
+  colors: typeof BRIEF_COLORS | typeof DESIGN_COLORS | typeof LOGO_COLORS;
 }) {
   return (
     <ul className="grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-4">
@@ -120,6 +127,13 @@ export default function KitPage() {
           live: hover, press and tab through them.
         </p>
       </header>
+
+      <KitSection id="logo" title="Logo">
+        <div className="flex flex-wrap items-center gap-16">
+          <Logo className="h-7" />
+          <Logo className="h-20" />
+        </div>
+      </KitSection>
 
       <KitSection id="button" title="Button">
         {BUTTONS.map(({ variant, label, ...button }) => (
@@ -230,6 +244,9 @@ export default function KitPage() {
         </Row>
         <Row label="Added from the design file, for these components">
           <Swatches colors={DESIGN_COLORS} />
+        </Row>
+        <Row label="From the brand guide">
+          <Swatches colors={LOGO_COLORS} />
         </Row>
       </KitSection>
 

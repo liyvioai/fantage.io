@@ -17,7 +17,7 @@ test.beforeEach(async ({ page }) => {
 
 test("colour tokens render the exact values", async ({ page }) => {
   const swatches = await page.locator("[data-swatch]").all();
-  expect(swatches).toHaveLength(23);
+  expect(swatches).toHaveLength(25);
   for (const swatch of swatches) {
     const value = (await swatch.getAttribute("data-swatch")) ?? "";
     expect(await css(swatch, "background-color")).toBe(toRgb(value));
@@ -124,7 +124,7 @@ for (const [size, height] of [
   ["lg", 1000],
   ["lg", 800],
 ] as const) {
-  test(`the ${size} arrow slides across and back at ${height}px tall`, async ({
+  test(`the ${size} arrow slides right and back at ${height}px tall`, async ({
     page,
     isMobile,
   }) => {
@@ -132,6 +132,7 @@ for (const [size, height] of [
     await page.setViewportSize({ width: 1440, height });
     const button = page.getByTestId(`primary-${size}`);
     const rest = await layout(button);
+    expect(rest.arrowLeft).toBeLessThan(rest.arrowRight);
     await button.hover();
     await expect
       .poll(() => layout(button))

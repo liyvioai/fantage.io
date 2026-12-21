@@ -103,6 +103,21 @@ export const DESIGN_COLORS = [
   },
 ] as const;
 
+export const LOGO_COLORS = [
+  {
+    name: "logo-green",
+    value: "#007358",
+    use: "Logo only",
+    className: "bg-logo-green",
+  },
+  {
+    name: "logo-grey",
+    value: "#DDDDDD",
+    use: "Logo only",
+    className: "bg-logo-grey",
+  },
+] as const;
+
 export const RADII = [
   { name: "pill", value: "999px", className: "rounded-pill" },
   { name: "card", value: "28px", className: "rounded-card" },
