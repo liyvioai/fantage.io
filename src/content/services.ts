@@ -1,21 +1,11 @@
-/** The six machines in the hero's basement, in station order. */
+/** The six machines under the shop, from left to right. */
 export const MACHINES = [
-  { name: "AI Agents", tag: "AGENTS" },
-  { name: "Automations", tag: "AUTOMATION" },
-  { name: "Mobile Apps", tag: "APPS" },
-  { name: "Websites", tag: "WEBSITES" },
-  { name: "Custom Software", tag: "SOFTWARE" },
-  { name: "ERP & Dashboards", tag: "ERP" },
-] as const;
-
-export const MARQUEE = [
-  "Lead follow-up",
-  "AI receptionists",
-  "Custom software",
-  "Mobile apps",
-  "ERP systems",
-  "Websites",
-  "Automations",
+  { name: "Websites", job: "bring customers in." },
+  { name: "AI agents", job: "close the sale." },
+  { name: "Mobile apps", job: "bring them back." },
+  { name: "Automations", job: "cut the cost." },
+  { name: "Custom software", job: "runs the work." },
+  { name: "Dashboards", job: "show the profit." },
 ] as const;
 
 /** `slug` is the future /services/[slug] page. */

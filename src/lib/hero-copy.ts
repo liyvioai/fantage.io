@@ -1,14 +1,13 @@
 import "server-only";
 import { cacheLife } from "next/cache";
 import { z } from "zod";
-import { HERO_COPY, type HeroCopyText } from "@/content/hero";
+import { HERO_COPY, type HeroCopyText } from "@/content/journey";
 import { posthog } from "./posthog";
 
 const line = z.string().trim().min(1).max(200);
 const payloadSchema = z
   .object({
     headline: z.tuple([line, line]),
-    promise: line,
     sub: line.max(300),
     cta: line.max(40),
   })
