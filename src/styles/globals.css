@@ -2,6 +2,14 @@
 @import "./motion.css";
 
 /* Styles for shorter desktop screens, where the hero has to tighten. */
+/* The hero puts its copy beside the scene, or on top of it. The first query
+   is also in features/hero/layout.ts. */
+@custom-variant beside (
+  @media (min-width: 901px) and (min-aspect-ratio: 6 / 5)
+);
+@custom-variant stacked (
+  @media not all and (min-width: 901px) and (min-aspect-ratio: 6 / 5)
+);
 @custom-variant short (@media (max-height: 900px) and (min-width: 901px));
 
 @theme {

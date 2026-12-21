@@ -5,7 +5,7 @@ import { HERO } from "@/content/hero";
 import { INDUSTRIES } from "@/content/industries";
 import { MACHINES } from "@/content/services";
 import { cn } from "@/lib/cn";
-import type { HeroState } from "./state";
+import { economyOf, type HeroState } from "./state";
 
 const LABEL = "whitespace-nowrap font-mono text-label uppercase";
 
@@ -29,13 +29,13 @@ function Stat({ label, className, children }: StatProps) {
 type ConsoleProps = { state: HeroState; onToggle: () => void };
 
 export function Console({ state, onToggle }: ConsoleProps) {
-  const { power, revenue, cost, growth, reach, service } = state;
-  const net = revenue - cost;
+  const { power, reach, service } = state;
+  const { revenue, cost, net, growth } = economyOf(state);
   const machine = MACHINES[service] ?? MACHINES[0];
   const industry = INDUSTRIES[state.industry] ?? INDUSTRIES[0];
 
   return (
-    <div className="pointer-events-none absolute inset-x-2.5 bottom-2.5 z-4 flex justify-center desk:right-7 desk:bottom-6 desk:left-[calc(max(56px,calc((100vw-1328px)/2))+min(560px,40%)+20px)]">
+    <div className="pointer-events-none absolute inset-x-2.5 bottom-2.5 z-4 flex justify-center beside:right-7 beside:bottom-6 beside:left-[calc(max(56px,calc((100vw-1328px)/2))+min(560px,40%)+20px)]">
       <div
         data-hero="console"
         className="glass pointer-events-auto w-full max-w-[820px] rounded-[24px] py-3 pr-[18px] pl-3 text-value shadow-console"
@@ -47,7 +47,7 @@ export function Console({ state, onToggle }: ConsoleProps) {
             offLabel="Without"
             onLabel="With Fantage"
           />
-          <dl className="flex min-w-0 flex-[1_1_330px] items-end justify-between gap-4 max-desk:flex-[1_1_280px]">
+          <dl className="flex min-w-0 flex-[1_1_330px] items-end justify-between gap-4 stacked:flex-[1_1_280px]">
             <Stat label="Reached" className={cn(power && "text-mint")}>
               <NumberFlow
                 value={reach}
@@ -87,7 +87,7 @@ export function Console({ state, onToggle }: ConsoleProps) {
           </dl>
         </div>
 
-        <div className="mt-[11px] hidden flex-wrap items-baseline gap-x-2.5 gap-y-1 border-white/8 border-t pt-2.5 text-[13px] leading-[1.45] desk:flex">
+        <div className="mt-[11px] hidden flex-wrap items-baseline gap-x-2.5 gap-y-1 border-white/8 border-t pt-2.5 text-[13px] leading-[1.45] [view-transition-name:hero-console] beside:flex">
           <span className={cn(LABEL, power ? "text-emerald-2" : "text-amber")}>
             {power
               ? `Now running · 0${service + 1} ${machine.name}`

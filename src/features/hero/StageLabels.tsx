@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 import { MACHINES } from "@/content/services";
 import { cn } from "@/lib/cn";
-import type { HeroState } from "./state";
+import { economyOf, type HeroState } from "./state";
 
 const PILL =
-  "flex items-center whitespace-nowrap rounded-pill border bg-tag-fill font-mono text-[9.5px] tracking-[0.05em]";
+  "flex items-center whitespace-nowrap rounded-pill border font-mono text-[9.5px] tracking-[0.05em]";
 
 /** Compact money or people: 19.1K, or 910 below a thousand. */
 const short = (value: number) =>
@@ -19,7 +19,7 @@ function Anchor({ name, phones = false, children }: AnchorProps) {
       data-hero={name}
       className={cn(
         "absolute top-0 left-0 will-change-transform [transform:translate(-9999px)]",
-        !phones && "max-desk:hidden",
+        !phones && "stacked:hidden",
       )}
     >
       {children}
@@ -39,13 +39,13 @@ function LeaderLine({ name, className }: { name: string; className: string }) {
 /** Labels that point at things in the 3D scene. */
 export function StageLabels({ state }: { state: HeroState }) {
   const { power, service, reach } = state;
-  const net = state.revenue - state.cost;
+  const { net } = economyOf(state);
 
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0">
       <svg
         aria-hidden="true"
-        className="absolute inset-0 size-full overflow-visible max-desk:hidden"
+        className="absolute inset-0 size-full overflow-visible stacked:hidden"
       >
         <LeaderLine name="line-shop" className="text-text/40" />
         <LeaderLine name="line-machines" className="text-emerald" />
@@ -66,7 +66,7 @@ export function StageLabels({ state }: { state: HeroState }) {
               "-translate-x-1/2 -translate-y-full px-[9px] py-[5px]",
               power && index === service
                 ? "border-emerald bg-emerald text-ink shadow-tag"
-                : "border-tag-line text-tag",
+                : "border-tag-line bg-tag-fill text-tag",
             )}
           >
             0{index + 1} {tag}
@@ -78,7 +78,7 @@ export function StageLabels({ state }: { state: HeroState }) {
         <div
           className={cn(
             PILL,
-            "-translate-x-1/2 translate-y-2.5 gap-[7px] px-[9px] py-[5px]",
+            "-translate-x-1/2 translate-y-2.5 gap-[7px] bg-tag-fill px-[9px] py-[5px]",
             power
               ? "border-emerald/50 text-mint-soft"
               : "border-amber/55 text-amber-soft",
@@ -105,7 +105,7 @@ export function StageLabels({ state }: { state: HeroState }) {
         <div
           className={cn(
             PILL,
-            "-translate-x-1/2 -translate-y-1/2 gap-2 px-[11px] py-1.5",
+            "-translate-x-1/2 -translate-y-1/2 gap-2 bg-tag-fill px-[11px] py-1.5",
             power
               ? "border-emerald-2/45 text-mint-soft"
               : "border-tag-line text-tag",
@@ -129,7 +129,7 @@ export function StageLabels({ state }: { state: HeroState }) {
             "-translate-x-1/2 -translate-y-full px-[9px] py-1",
             net >= 0
               ? "border-emerald bg-emerald text-ink"
-              : "border-amber/60 text-amber-soft",
+              : "border-amber/60 bg-tag-fill text-amber-soft",
           )}
         >
           NOW {net >= 0 ? "+$" : "−$"}

@@ -12,7 +12,7 @@ export function Ticker({ industry, event }: TickerProps) {
   const { eventOn, eventOff } = INDUSTRIES[industry] ?? INDUSTRIES[0];
 
   return (
-    <div className="h-10">
+    <div className="h-10 [view-transition-name:hero-ticker]">
       {localTime && (
         <p
           key={event.id}

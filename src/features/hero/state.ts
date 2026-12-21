@@ -1,4 +1,5 @@
 import { INDUSTRIES } from "@/content/industries";
+import { costFactor, revenueFactor } from "./scene/engine/economy";
 
 export type HeroState = {
   industry: number;
@@ -7,10 +8,8 @@ export type HeroState = {
   service: number;
   handled: number;
   missed: number;
-  revenue: number;
-  cost: number;
-  /** Revenue growth in whole percent. */
-  growth: number;
+  /** How well the business does, from -0.3 to 1. */
+  level: number;
   /** People reached per month. */
   reach: number;
   /** The line in the ticker. `at` is in seconds, `id` restarts its animation. */
@@ -22,7 +21,7 @@ export type HeroAction =
   | { type: "power"; on: boolean; at: number }
   | { type: "message"; answered: boolean; at: number }
   | { type: "service"; index: number }
-  | { type: "economy"; revenue: number; cost: number; growth: number }
+  | { type: "economy"; level: number }
   | { type: "reach"; people: number };
 
 /** A new customer message changes the ticker at most this often, in seconds. */
@@ -37,12 +36,19 @@ export const INITIAL_STATE: HeroState = {
   service: 0,
   handled: 0,
   missed: 0,
-  revenue: INDUSTRIES[0].revenue,
-  cost: roundTo(100, INDUSTRIES[0].revenue * 1.07),
-  growth: 0,
+  level: 0,
   reach: 0,
   event: { id: 0, at: 0, ok: false },
 };
+
+/** The console's numbers in USD per month, and growth in whole percent. */
+export function economyOf({ industry, level }: HeroState) {
+  const { revenue: base } = INDUSTRIES[industry] ?? INDUSTRIES[0];
+  const revenue = roundTo(100, base * revenueFactor(level));
+  const cost = roundTo(100, base * costFactor(level));
+  const growth = Math.round((revenueFactor(level) - 1) * 100);
+  return { revenue, cost, net: revenue - cost, growth };
+}
 
 const nextEvent = ({ event }: HeroState, at: number, ok: boolean) => ({
   id: event.id + 1,
@@ -88,14 +94,8 @@ export function heroReducer(state: HeroState, action: HeroAction): HeroState {
         : { ...state, service: action.index };
 
     case "economy": {
-      const revenue = roundTo(100, action.revenue);
-      const cost = roundTo(100, action.cost);
-      const growth = Math.round(action.growth * 100);
-      const same =
-        revenue === state.revenue &&
-        cost === state.cost &&
-        growth === state.growth;
-      return same ? state : { ...state, revenue, cost, growth };
+      const level = roundTo(0.01, action.level);
+      return level === state.level ? state : { ...state, level };
     }
 
     case "reach": {

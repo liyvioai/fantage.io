@@ -16,7 +16,7 @@ type HeroCopyProps = {
 
 export function HeroCopy({ state, onPick }: HeroCopyProps) {
   return (
-    <div className="relative z-3 px-5 pt-26 pb-2 desk:absolute desk:inset-y-0 desk:left-[max(56px,calc((100vw-1328px)/2))] desk:w-[min(560px,40%)] desk:px-0 desk:pt-[clamp(140px,15.5vh,160px)] desk:pb-0 short:pt-[max(104px,13.5vh)]">
+    <div className="relative z-3 px-5 pt-26 pb-2 beside:absolute beside:inset-y-0 beside:left-[max(56px,calc((100vw-1328px)/2))] beside:w-[min(560px,40%)] beside:px-0 beside:pt-[clamp(140px,15.5vh,160px)] beside:pb-0 short:pt-[max(104px,13.5vh)]">
       <Ticker industry={state.industry} event={state.event} />
 
       <h1
