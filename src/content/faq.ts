@@ -1,0 +1,24 @@
+export const FAQ = [
+  {
+    question: "Can you build something custom?",
+    answer:
+      "Yes. If it is a digital problem, from a WhatsApp AI to a mobile app or a full ERP, we build it.",
+  },
+  {
+    question: "How long does a build take?",
+    answer: "Most systems go live in [X] weeks, depending on scope.",
+  },
+  {
+    question: "Do I need technical knowledge?",
+    answer: "No. We set everything up, connect your tools and train your team.",
+  },
+  {
+    question: "What does it cost?",
+    answer:
+      "Every project is priced on its own, from [YOUR PRICE], with a fixed price agreed before we build. Every project includes one month of free maintenance and two months of management.",
+  },
+  {
+    question: "Which countries do you work with?",
+    answer: "We work remotely with businesses worldwide.",
+  },
+] as const;
