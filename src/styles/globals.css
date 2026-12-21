@@ -1,0 +1,122 @@
+@import "tailwindcss";
+@import "./motion.css";
+
+/* Styles for shorter desktop screens, where the hero has to tighten. */
+@custom-variant short (@media (max-height: 900px) and (min-width: 901px));
+
+@theme {
+  /* Surfaces */
+  --color-*: initial;
+  --color-bg: #070809;
+  --color-band: #0a0d0d;
+  --color-surface: #0c0f10;
+  --color-surface-2: #121817;
+  --color-line: #1a2020;
+  --color-line-soft: #151a1a;
+
+  /* Text */
+  --color-text: #f2f5f3;
+  --color-text-body: #ecefed;
+  --color-muted: #a3ada9;
+  --color-dim: #7e8a86;
+  --color-quiet: #66726e;
+
+  /* Brand */
+  --color-emerald: #10b981;
+  --color-emerald-2: #34d399;
+  --color-mint: #6ee7b7;
+  --color-ink: #04110b;
+  --color-amber: #f5a524;
+
+  /* Component shades taken from the design file */
+  --color-nav: #aeb7b4;
+  --color-chip: #c3cbc8;
+  --color-chip-icon: #7fe3bf;
+  --color-chip-ink: #0a0c0d;
+  --color-chip-dashed: #b9c2bf;
+  --color-track: #101415;
+  --color-track-line: rgb(255 255 255 / 0.1);
+  --color-amber-soft: #fcd9a0;
+  --color-glass: rgb(14 17 18 / 0.58);
+  --color-glass-hover: rgb(255 255 255 / 0.11);
+  --color-glass-line: rgb(255 255 255 / 0.09);
+  --color-glass-line-hover: rgb(255 255 255 / 0.28);
+  --color-dashed-line: rgb(255 255 255 / 0.26);
+  --color-gloss: rgb(255 255 255 / 0.4);
+  --color-sheen: rgb(255 255 255 / 0.65);
+
+  /* Shape and layout */
+  --radius-*: initial;
+  --radius-pill: 999px;
+  --radius-card: 28px;
+  --radius-panel: 36px;
+  --radius-inner: 20px;
+  --container-page: 1328px;
+  --spacing-gutter: clamp(20px, 4vw, 56px);
+  --spacing-section: 140px;
+
+  /* Type */
+  --font-display: var(--font-funnel-display), sans-serif;
+  --font-sans: var(--font-funnel-sans), sans-serif;
+  --font-mono: var(--font-martian-mono), monospace;
+  --text-hero: clamp(46px, 5vw, 74px);
+  --text-hero--line-height: 0.95;
+  --text-hero--letter-spacing: -0.045em;
+  --text-h2: clamp(38px, 5vw, 68px);
+  --text-h2--line-height: 1.02;
+  --text-h2--letter-spacing: -0.035em;
+  --text-statement: clamp(52px, 9vw, 140px);
+  --text-statement--line-height: 0.92;
+  --text-statement--letter-spacing: -0.05em;
+  --text-eyebrow: 11.5px;
+  --text-eyebrow--letter-spacing: 0.12em;
+  --text-label: 9.5px;
+  --text-label--letter-spacing: 0.08em;
+
+  /* Light on emerald buttons and the active chip */
+  --shadow-*: initial;
+  --shadow-button-sm:
+    inset 0 -3px 8px rgb(0 0 0 / 0.18), 0 8px 26px rgb(16 185 129 / 0.3);
+  --shadow-button:
+    inset 0 -3px 8px rgb(0 0 0 / 0.18), 0 10px 30px rgb(16 185 129 / 0.3);
+  --shadow-button-hover:
+    0 0 0 1px rgb(110 231 183 / 0.7), 0 14px 44px rgb(16 185 129 / 0.55);
+  --shadow-chip: 0 8px 24px rgb(242 245 243 / 0.14);
+  --shadow-switch: 0 0 34px rgb(16 185 129 / 0.22);
+  --shadow-thumb:
+    inset 0 -3px 8px rgb(0 0 0 / 0.18), 0 6px 22px rgb(16 185 129 / 0.45);
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+
+    @media (max-width: 767px) {
+      --spacing-section: 96px;
+    }
+
+    @media (max-height: 900px) and (min-width: 901px) {
+      --text-hero: clamp(42px, min(5vw, 7.1vh), 66px);
+    }
+  }
+
+  body {
+    background: var(--color-bg);
+    color: var(--color-text-body);
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-mint);
+    outline-offset: 3px;
+  }
+}
+
+@utility glass {
+  background-color: var(--color-glass);
+  border: 1px solid var(--color-glass-line);
+  backdrop-filter: blur(16px) saturate(140%);
+}
