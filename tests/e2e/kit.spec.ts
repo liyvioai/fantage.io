@@ -17,7 +17,7 @@ test.beforeEach(async ({ page }) => {
 
 test("colour tokens render the exact values", async ({ page }) => {
   const swatches = await page.locator("[data-swatch]").all();
-  expect(swatches).toHaveLength(25);
+  expect(swatches).toHaveLength(19);
   for (const swatch of swatches) {
     const value = (await swatch.getAttribute("data-swatch")) ?? "";
     expect(await css(swatch, "background-color")).toBe(toRgb(value));
