@@ -7,7 +7,9 @@ import {
   useState,
 } from "react";
 import { INDUSTRIES } from "@/content/industries";
+import { type Events, track } from "@/lib/analytics/events";
 import { crossFade } from "@/lib/cross-fade";
+import { whenIdle } from "@/lib/when-idle";
 import type { HeroScene } from "./scene";
 import type { Target, Touched } from "./scene/protocol";
 import type { HeroAction, HeroState } from "./state";
@@ -54,20 +56,6 @@ const hasRoomForScene = () =>
   !navigator.connection?.saveData &&
   (navigator.deviceMemory ?? 8) >= 4;
 
-/** Resolves when the browser is idle, or as soon as the visitor does a thing. */
-const whenIdle = (signal: AbortSignal) =>
-  new Promise<void>((resolve) => {
-    const go = () => resolve();
-    if ("requestIdleCallback" in window) {
-      window.requestIdleCallback(go, { timeout: 1500 });
-    } else {
-      setTimeout(go, 1500);
-    }
-    for (const type of ["pointermove", "pointerdown", "scroll"]) {
-      window.addEventListener(type, go, { once: true, passive: true, signal });
-    }
-  });
-
 /**
  * Starts the 3D scene on `stage` once the page is idle and the stage is in
  * view, and keeps the page and the scene in step. Without a scene the poster
@@ -88,15 +76,28 @@ export function useHeroScene(
   const showIndustry = (index: number) =>
     crossFade(() => dispatch({ type: "industry", index, at: seconds() }));
 
+  const trackIndustry = (
+    index: number,
+    source: Events["industry_select"]["source"],
+  ) => {
+    const industry = INDUSTRIES[index]?.chip ?? "";
+    track("industry_select", { industry, source });
+  };
+
   const togglePower = () => {
     touched.current.power = true;
     scene.current?.setPower(!power);
     showPower(!power);
+    track("power_toggle", { on: !power, auto: false });
   };
-  const pickIndustry = (index: number) => {
+  const pickIndustry = (
+    index: number,
+    source: Events["industry_select"]["source"] = "chip",
+  ) => {
     touched.current.industry = true;
     scene.current?.setIndustry(index);
     showIndustry(index);
+    trackIndustry(index, source);
   };
 
   const start = useEffectEvent(
@@ -104,6 +105,7 @@ export function useHeroScene(
       const { createHeroScene, canRunScene } = await import("./scene");
       if (signal.aborted || !hero.current || !stage.current) return;
       if (!canRunScene()) throw new Error("No canvas in workers");
+      const startedAt = performance.now();
       const time = frozenTime();
       const created = createHeroScene({
         hero: hero.current,
@@ -121,11 +123,19 @@ export function useHeroScene(
       created.onMessage((answered) =>
         dispatch({ type: "message", answered, at: seconds() }),
       );
-      created.onPower(showPower);
-      created.onIndustry(showIndustry);
+      created.onPower((on) => {
+        showPower(on);
+        track("power_toggle", { on, auto: true });
+      });
+      created.onIndustry((index) => {
+        showIndustry(index);
+        trackIndustry(index, "auto");
+      });
       created.onPick((target) => clickScene(target));
       created.onFailed((reason) => giveUp(reason));
       created.onReady(async () => {
+        const ms = Math.round(performance.now() - startedAt);
+        track("scene_ready", { ms, quality: "full" });
         if (time !== null) {
           await created.seek(time);
           window.heroScene = created;
@@ -138,7 +148,7 @@ export function useHeroScene(
 
   const clickScene = useEffectEvent((target: Target) => {
     if (target === "lever") togglePower();
-    else pickIndustry((industry + 1) % INDUSTRIES.length);
+    else pickIndustry((industry + 1) % INDUSTRIES.length, "island");
   });
 
   const giveUp = useEffectEvent((reason: unknown) => {
@@ -146,6 +156,7 @@ export function useHeroScene(
     scene.current?.dispose();
     scene.current = null;
     setPosterOnly(true);
+    track("scene_fallback", { reason: String(reason) });
   });
 
   useEffect(() => {

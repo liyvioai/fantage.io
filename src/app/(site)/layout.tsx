@@ -1,8 +1,11 @@
 import type { ReactNode } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { SiteNav } from "@/components/layout/SiteNav";
+import { ConsentLoader } from "@/features/consent/ConsentLoader";
+import { findVendors } from "@/features/consent/vendors";
 
 export default function SiteLayout({ children }: { children: ReactNode }) {
+  const vendors = findVendors();
   return (
     <>
       <a
@@ -15,7 +18,8 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
       <main id="main" tabIndex={-1} className="outline-none">
         {children}
       </main>
-      <Footer />
+      <Footer cookieSettings={vendors !== null} />
+      {vendors && <ConsentLoader vendors={vendors} />}
     </>
   );
 }

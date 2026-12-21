@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { Card, LIFT } from "@/components/ui/Card";
 import { Icon } from "@/components/ui/Icon";
 import { DIAGNOSE } from "@/content/home";
+import { track } from "@/lib/analytics/events";
 import { cn } from "@/lib/cn";
 
 const LABEL = "font-mono text-[11px] uppercase tracking-[0.12em]";
@@ -23,7 +24,10 @@ export function ProblemPicker() {
               key={label}
               type="button"
               aria-pressed={active}
-              onClick={() => setPicked(index)}
+              onClick={() => {
+                setPicked(index);
+                track("diagnose_pick", { problem: label });
+              }}
               className={cn(
                 "flex min-h-16 items-center gap-4 rounded-inner border px-6 py-[18px] text-left text-lg",
                 active

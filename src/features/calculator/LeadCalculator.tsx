@@ -1,9 +1,10 @@
 "use client";
 
-import NumberFlow from "@number-flow/react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
+import { LiveNumber } from "@/components/ui/LiveNumber";
 import { CALCULATOR } from "@/content/home";
+import { track } from "@/lib/analytics/events";
 import { estimate } from "./estimate";
 
 const USD = {
@@ -44,6 +45,23 @@ export function LeadCalculator() {
   const [leads, setLeads] = useState(300);
   const [percent, setPercent] = useState(40);
   const [value, setValue] = useState(300);
+  const touched = useRef(false);
+
+  // Waits until the visitor stops dragging.
+  useEffect(() => {
+    if (!touched.current) return;
+    const timer = setTimeout(
+      () => track("calculator_change", { leads, pct: percent, value }),
+      800,
+    );
+    return () => clearTimeout(timer);
+  }, [leads, percent, value]);
+
+  const change = (set: (value: number) => void) => (next: number) => {
+    touched.current = true;
+    set(next);
+  };
+
   const { lost, perMonth, perYear } = estimate({ leads, percent, value });
 
   return (
@@ -56,7 +74,7 @@ export function LeadCalculator() {
           min={20}
           max={2000}
           step={10}
-          onChange={setLeads}
+          onChange={change(setLeads)}
         />
         <Slider
           label="Leads that never get a proper follow-up"
@@ -65,7 +83,7 @@ export function LeadCalculator() {
           min={5}
           max={80}
           step={5}
-          onChange={setPercent}
+          onChange={change(setPercent)}
         />
         <Slider
           label="Average value of one customer (USD)"
@@ -74,7 +92,7 @@ export function LeadCalculator() {
           min={20}
           max={5000}
           step={10}
-          onChange={setValue}
+          onChange={change(setValue)}
         />
         <p className="font-mono text-dim text-eyebrow tracking-normal">
           {CALCULATOR.note}
@@ -85,20 +103,20 @@ export function LeadCalculator() {
           Leads slipping away every month
         </span>
         <strong className="font-display font-semibold text-5xl leading-none tracking-[-0.03em]">
-          <NumberFlow value={lost} />
+          <LiveNumber value={lost} />
         </strong>
         <span className="pt-3 text-base text-muted">
           Revenue you could win back
         </span>
         <strong className="whitespace-nowrap font-display font-semibold text-[clamp(40px,5vw,68px)] text-emerald-2 leading-none tracking-[-0.04em]">
-          <NumberFlow value={perMonth} format={USD} />
+          <LiveNumber value={perMonth} format={USD} />
           <span className="text-[0.4em] text-muted tracking-normal">
             {" "}
             / month
           </span>
         </strong>
         <span className="text-[15px] text-muted">
-          That's <NumberFlow value={perYear} format={USD} /> a year.
+          That's <LiveNumber value={perYear} format={USD} /> a year.
         </span>
         <Button href="#contact" className="mt-3 self-start">
           {CALCULATOR.cta}

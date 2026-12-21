@@ -1,6 +1,7 @@
 import { cacheLife } from "next/cache";
 import { Wordmark } from "@/components/ui/Logo";
 import { Container } from "@/components/ui/Section";
+import { CONSENT } from "@/content/consent";
 import { FOOTER_NAV, LEGAL, SITE } from "@/content/site";
 
 async function Year() {
@@ -12,7 +13,8 @@ async function Year() {
 const LINK =
   "jelly inline-flex items-center rounded-pill px-[15px] py-[9px] text-[14.5px] text-nav hover:bg-white/8 hover:text-text pointer-coarse:min-h-11";
 
-export function Footer() {
+/** `cookieSettings` is for sites that set cookies which need a yes. */
+export function Footer({ cookieSettings }: { cookieSettings: boolean }) {
   return (
     <footer className="overflow-hidden border-line-soft border-t">
       <Container className="flex flex-wrap items-center justify-between gap-x-8 gap-y-5 pt-11 text-[15px] text-muted">
@@ -28,6 +30,11 @@ export function Footer() {
               {label}
             </a>
           ))}
+          {cookieSettings && (
+            <button type="button" data-cookie-settings="" className={LINK}>
+              {CONSENT.settings}
+            </button>
+          )}
         </nav>
         <span className="flex items-center gap-6">
           <a

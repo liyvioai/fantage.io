@@ -1,5 +1,6 @@
-import NumberFlow, { type Format } from "@number-flow/react";
+import type { Format } from "@number-flow/react";
 import type { ReactNode } from "react";
+import { LiveNumber } from "@/components/ui/LiveNumber";
 import { Switch } from "@/components/ui/Switch";
 import { HERO } from "@/content/hero";
 import { INDUSTRIES } from "@/content/industries";
@@ -49,16 +50,16 @@ export function Console({ state, onToggle }: ConsoleProps) {
           />
           <dl className="flex min-w-0 flex-[1_1_330px] items-end justify-between gap-4 stacked:flex-[1_1_280px]">
             <Stat label="Reached" className={cn(power && "text-mint")}>
-              <NumberFlow
+              <LiveNumber
                 value={reach}
                 format={reach >= 1000 ? IN_THOUSANDS : {}}
               />
             </Stat>
             <Stat label="Revenue">
-              <NumberFlow value={revenue} prefix="$" />
+              <LiveNumber value={revenue} prefix="$" />
             </Stat>
             <Stat label="Costs" className="max-[1360px]:hidden">
-              <NumberFlow value={cost} prefix="$" />
+              <LiveNumber value={cost} prefix="$" />
             </Stat>
             <div className="text-right">
               <dt className={cn(LABEL, "text-dim")}>Net profit / mo</dt>
@@ -68,7 +69,7 @@ export function Console({ state, onToggle }: ConsoleProps) {
                   net >= 0 ? "text-emerald" : "text-amber",
                 )}
               >
-                <NumberFlow
+                <LiveNumber
                   value={Math.abs(net)}
                   prefix={net >= 0 ? "+$" : "−$"}
                 />
