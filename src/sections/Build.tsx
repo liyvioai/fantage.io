@@ -1,204 +1,76 @@
-import type { ReactNode } from "react";
-import { Card } from "@/components/ui/Card";
-import { Heading } from "@/components/ui/Heading";
-import { Icon } from "@/components/ui/Icon";
+import { Button } from "@/components/ui/Button";
+import { Scenery } from "@/components/ui/Scenery";
 import { Section } from "@/components/ui/Section";
 import { BUILD } from "@/content/home";
-import { SERVICES } from "@/content/services";
-import { cn } from "@/lib/cn";
+import { DEMOS } from "@/features/build/demos";
+import { GoalPicker } from "@/features/build/GoalPicker";
 
-const BARS = [
-  { height: 45, tall: false },
-  { height: 70, tall: false },
-  { height: 55, tall: false },
-  { height: 85, tall: true },
-  { height: 65, tall: false },
-  { height: 100, tall: true },
-];
+type Goal = (typeof BUILD.goals)[number];
 
-const DOT_DELAYS = ["0s", "0.15s", "0.3s"];
-
-function Chat() {
-  const [question, reply] = BUILD.chat;
-  const bubble = "rounded-[18px] px-3.5 py-2.5 text-sm";
-  const theirs = "self-start border border-bubble-line bg-bubble";
+function Answer({ demo, build, change }: Goal) {
+  const Demo = DEMOS[demo];
   return (
-    <div
-      aria-hidden="true"
-      className="flex flex-[1_1_240px] flex-col justify-center gap-2"
-    >
-      <p
-        className={cn(bubble, "self-end rounded-br-[4px] bg-emerald text-ink")}
-      >
-        {question}
-      </p>
-      <p className={cn(bubble, theirs, "rounded-bl-[4px]")}>{reply}</p>
-      <p className={cn(bubble, theirs, "flex gap-1.5 py-[15px]")}>
-        {DOT_DELAYS.map((animationDelay) => (
-          <span
-            key={animationDelay}
-            className="size-2 animate-dot rounded-full bg-emerald-2 opacity-40"
-            style={{ animationDelay }}
-          />
-        ))}
-      </p>
-    </div>
-  );
-}
-
-function AlwaysOn() {
-  return (
-    <p className="flex items-center gap-3">
-      <strong className="font-display font-semibold text-[64px] leading-none tracking-[-0.04em]">
-        24/7
-      </strong>
-      <span className="size-3 animate-pulse rounded-full bg-emerald" />
-    </p>
-  );
-}
-
-function FlowLine() {
-  return (
-    <div aria-hidden="true" className="relative my-3 h-0.5 bg-rule">
-      <span className="-top-1 absolute size-2.5 animate-flow rounded-full bg-emerald shadow-flow" />
-    </div>
-  );
-}
-
-function Bars() {
-  return (
-    <div aria-hidden="true" className="flex h-20 items-end gap-2">
-      {BARS.map(({ height, tall }, index) => (
-        <span
-          key={height}
-          className={cn(
-            "flex-1 origin-bottom animate-bar rounded-[6px]",
-            tall ? "bg-emerald" : "bg-tint-bar",
-          )}
-          style={{ height: `${height}%`, animationDelay: `${index * 0.2}s` }}
-        />
-      ))}
-    </div>
-  );
-}
-
-function Phone() {
-  return (
-    <div
-      aria-hidden="true"
-      className="flex h-[124px] w-[76px] flex-col gap-1.5 self-center rounded-[18px] border-2 border-frame px-2.5 py-3"
-    >
-      <span className="h-2 w-3/5 rounded-[4px] bg-emerald" />
-      <span className="h-1.5 rounded-[3px] bg-tint-bar" />
-      <span className="h-1.5 w-4/5 rounded-[3px] bg-tint-bar" />
-      <span className="flex-1 rounded-[8px] bg-tint-track" />
-    </div>
-  );
-}
-
-function Browser() {
-  return (
-    <div
-      aria-hidden="true"
-      className="flex-[1_1_260px] overflow-hidden rounded-[16px] border border-frame"
-    >
-      <div className="flex gap-1.5 border-line border-b px-3 py-2.5">
-        {DOT_DELAYS.map((id) => (
-          <span key={id} className="size-2 rounded-full bg-frame" />
-        ))}
-      </div>
-      <div className="flex flex-col gap-2.5 p-[18px]">
-        <span className="h-3.5 w-[70%] rounded-[4px] bg-text" />
-        <span className="h-2 w-[90%] rounded-[4px] bg-rule" />
-        <span className="h-2 w-3/5 rounded-[4px] bg-rule" />
-        <span className="mt-1.5 h-[30px] w-[120px] rounded-pill bg-emerald" />
+    <div className="relative flex h-full flex-col overflow-hidden rounded-panel">
+      <Scenery name="day-sky" className="inset-0 size-full" />
+      <figure className="relative grid min-h-[340px] flex-1 place-items-center px-5 pt-8 md:px-12">
+        <Demo />
+        <figcaption className="sr-only">{BUILD.example}</figcaption>
+      </figure>
+      <div className="night relative m-3 mt-6 flex flex-wrap items-center gap-x-8 gap-y-5 rounded-card bg-night/78 p-6 backdrop-blur-xl md:px-8">
+        <div className="min-w-[250px] flex-1">
+          <p className="text-balance font-display font-medium text-[clamp(20px,1.65vw,25px)] text-text leading-[1.2] tracking-[-0.02em]">
+            {build}
+          </p>
+          <p className="mt-2 text-[15.5px] text-muted leading-[1.5]">
+            {change}
+          </p>
+        </div>
+        <Button href="#contact">{BUILD.cta}</Button>
       </div>
     </div>
   );
 }
 
-type ServiceCardProps = {
-  index: number;
-  wide?: boolean;
-  className?: string;
-  children: ReactNode;
-};
-
-function ServiceCard({ index, wide, className, children }: ServiceCardProps) {
-  const service = SERVICES[index];
-  if (!service) return null;
-  return (
-    <Card
-      lift
-      className={cn(
-        "reveal flex p-7 md:p-8",
-        wide
-          ? "flex-[2_1_300px] flex-wrap gap-7 md:flex-[2_1_626px]"
-          : "flex-[1_1_300px] flex-col justify-between gap-5 md:flex-[1_1_366px]",
-        className,
-      )}
-    >
-      <div className={cn("flex flex-col gap-3", wide && "flex-[1_1_220px]")}>
-        <span className="font-mono text-emerald-2 text-xs">0{index + 1}</span>
-        <h3 className="font-display font-semibold text-[28px] leading-[1.25] tracking-[-0.02em]">
-          {service.title}
-        </h3>
-        <p className="text-muted leading-[1.6]">{service.body}</p>
-      </div>
-      {children}
-    </Card>
-  );
-}
-
+/** The visitor's goal first, then what we build for it. */
 export function Build() {
+  const { next, other } = BUILD;
   return (
-    <Section id="build" joined className="gap-12">
-      <div className="reveal flex flex-wrap items-end justify-between gap-6">
-        <Heading
-          eyebrow={BUILD.eyebrow}
-          title={BUILD.title}
-          accent={BUILD.accent}
-          className="max-w-[780px]"
-        />
-        <p className="max-w-[380px] text-lg text-muted leading-[1.6]">
-          {BUILD.sub}
-        </p>
-      </div>
-      <div className="flex flex-wrap gap-5">
-        <ServiceCard index={0} wide className="md:min-h-[386px]">
-          <Chat />
-        </ServiceCard>
-        <ServiceCard index={1} className="md:min-h-[386px]">
-          <AlwaysOn />
-        </ServiceCard>
-        <ServiceCard index={2} className="min-h-[300px] md:min-h-[366px]">
-          <FlowLine />
-        </ServiceCard>
-        <ServiceCard index={3} className="min-h-[300px] md:min-h-[366px]">
-          <Bars />
-        </ServiceCard>
-        <ServiceCard index={4} className="min-h-[300px] md:min-h-[366px]">
-          <Phone />
-        </ServiceCard>
-        <ServiceCard index={5} wide className="items-center md:min-h-[346px]">
-          <Browser />
-        </ServiceCard>
-        <a
-          href="#contact"
-          className="reveal group hover:-translate-y-1.5 flex min-h-[280px] min-w-0 flex-[1_1_300px] md:min-h-[346px] md:flex-[1_1_366px] flex-col justify-between gap-5 rounded-card bg-emerald p-7 text-ink transition-[translate] duration-450 ease-out-soft md:p-8"
-        >
-          <span className="font-mono text-xs">07</span>
-          <span className="font-display font-semibold text-[32px] leading-[1.1] tracking-[-0.02em]">
-            {BUILD.other.title}
-          </span>
-          <span className="inline-flex items-center gap-2.5 font-bold">
-            {BUILD.other.cta}
-            <span className="grid size-[34px] place-items-center rounded-full bg-ink text-text transition-[translate] duration-250 group-hover:translate-x-[5px]">
-              <Icon name="arrow-right" size={18} strokeWidth={2.2} />
+    <Section id="build">
+      <GoalPicker
+        goals={BUILD.goals.map((goal) => ({
+          label: goal.label,
+          diagnosis: goal.diagnosis,
+          answer: <Answer {...goal} />,
+        }))}
+        intro={
+          <>
+            <h2 className="text-balance font-display font-medium text-h2">
+              {BUILD.title}
+            </h2>
+            <p className="mt-3 mb-[clamp(8px,2vh,40px)] text-body text-muted">
+              {BUILD.sub}
+            </p>
+          </>
+        }
+      >
+        <div className="border-line border-t pt-4">
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-display font-medium text-[clamp(20px,1.7vw,25px)] text-text tracking-[-0.015em]">
+            {next.title}
+            <span className="rounded-pill bg-lamp px-2.5 py-1 font-medium font-sans text-[13px] text-crust tracking-normal">
+              {next.when}
             </span>
-          </span>
-        </a>
-      </div>
+          </p>
+          <p className="mt-1.5 max-w-[420px] text-[16px] text-muted leading-[1.5]">
+            {next.body}{" "}
+            <a
+              href="#contact"
+              className="text-viridian underline decoration-viridian/35 underline-offset-[5px] hover:decoration-viridian"
+            >
+              {other.cta}
+            </a>
+          </p>
+        </div>
+      </GoalPicker>
     </Section>
   );
 }

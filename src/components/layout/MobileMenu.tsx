@@ -8,7 +8,7 @@ import { Sheet } from "@/components/ui/Sheet";
 import { NAV, PRIMARY_CTA } from "@/content/site";
 
 const ICON_BUTTON =
-  "grid size-11 flex-none place-items-center rounded-full border border-glass-line text-text";
+  "grid size-11 flex-none place-items-center rounded-full border border-text/20 text-text";
 
 export function MobileMenu() {
   const sheet = useRef<HTMLDialogElement>(null);

@@ -1,182 +1,139 @@
-export const LEAK = {
-  eyebrow: "The real problem",
-  title: "Your leads aren't the problem.",
-  accent: "The leaks are.",
-  sub: "Most businesses lose customers between the first message and the follow-up. We close every gap with systems that never forget, never sleep and never let a lead go cold.",
-  caption: "Illustration of a typical lead funnel, before and after.",
-  stages: [
-    { label: "Lead comes in", without: 100, with: 100 },
-    { label: "Gets a fast reply", without: 52, with: 100 },
-    { label: "Gets followed up", without: 24, with: 100 },
-    { label: "Becomes a customer", without: 9, with: 18 },
-  ],
-} as const;
-
-export const GROW = {
-  title: "Grow",
-  accent: "2x.",
-  quiet: "Without hiring 2x.",
-  stats: [
-    { value: "24/7", body: "Always answering, nights and weekends included" },
-    { value: "Seconds", body: "To the first reply, on every channel" },
-    { value: "0", body: "Leads forgotten or left without a follow-up" },
-    {
-      value: "2x",
-      body: "The growth target every system we build is aimed at",
-    },
-  ],
-} as const;
-
-export const DIAGNOSE = {
-  eyebrow: "Find your fix",
-  title: "What's slowing your business down?",
-  sub: "Pick a problem. See exactly what we'd build for it.",
-  cta: "Fix this for my business",
-  problems: [
-    {
-      label: "Leads slip away",
-      diagnosis:
-        "Inquiries come in from WhatsApp, Instagram and your website, and many never hear back.",
-      build:
-        "An AI lead engine that replies instantly, qualifies and follows up across every channel.",
-      change:
-        "Every lead gets answered in seconds and followed up until they reply.",
-      flow: ["New lead", "AI replies", "Follow-up", "Meeting booked"],
-    },
-    {
-      label: "Customers wait for replies",
-      diagnosis:
-        "Your team cannot reply at night, on weekends or when it is busy.",
-      build:
-        "An AI receptionist on WhatsApp and your website that answers, books and reminds.",
-      change: "Customers get answers 24/7 and your calendar fills itself.",
-      flow: ["Message", "AI answers", "Slot picked", "Booked"],
-    },
-    {
-      label: "Too much manual work",
-      diagnosis:
-        "Hours lost to data entry, reports, invoices and copy-pasting between tools.",
-      build:
-        "Custom automations that connect your tools and run the busywork for you.",
-      change:
-        "Your team gets hours back every week for work that grows the business.",
-      flow: ["Order in", "Auto entry", "Invoice sent", "Report ready"],
-    },
-    {
-      label: "No system to run the business",
-      diagnosis:
-        "Orders, stock, staff and customers live in notebooks, chats and spreadsheets.",
-      build:
-        "A custom ERP or management system built around how you actually work.",
-      change: "One place to see and run everything, from any device.",
-      flow: ["Orders", "Stock", "Staff", "Dashboard"],
-    },
-    {
-      label: "Weak online presence",
-      diagnosis:
-        "Your website or app does not bring in customers, or you do not have one yet.",
-      build:
-        "A fast website or mobile app designed to turn visitors into inquiries.",
-      change:
-        "Visitors become leads, and leads flow straight into your system.",
-      flow: ["Visitor", "Website", "Inquiry", "Customer"],
-    },
-  ],
-} as const;
-
+/** Each goal, and the system we would build for it. */
 export const BUILD = {
-  eyebrow: "What we build",
-  title: "Any software.",
-  accent: "Built around you.",
-  sub: "If it's a digital problem, we build the fix. Here's what that usually looks like.",
-  other: {
-    title: "Something else? If it's digital, we build it.",
-    cta: "Tell us the problem",
+  title: "What should grow first?",
+  sub: "Pick a goal. This is what we'd build for it.",
+  cta: "Build this for me",
+  example: "Example of a finished system",
+  next: {
+    title: "Go-to-market",
+    when: "Coming next",
+    body: "Soon we'll plan and run your launch too.",
   },
-  chat: [
-    "Hi, what are your prices?",
-    "Hi! Here's our price list. Want me to book you a free consultation?",
+  other: {
+    cta: "Tell us your plans",
+  },
+  goals: [
+    {
+      demo: "website",
+      label: "More customers",
+      diagnosis: "People look for what you sell and end up somewhere else.",
+      build:
+        "A fast website or app that gets found and turns visitors into orders.",
+      change: "Every order lands straight in your system.",
+    },
+    {
+      demo: "deals",
+      label: "More sales",
+      diagnosis:
+        "Interest comes in from everywhere, and much of it cools down before anyone follows up.",
+      build:
+        "An AI sales engine that answers, qualifies, sends the offer and follows up.",
+      change: "Nobody who wants to buy has to wait for you.",
+    },
+    {
+      demo: "loyalty",
+      label: "Customers who return",
+      diagnosis: "You win a customer once, then never hear from them again.",
+      build:
+        "Your own app: order again in two taps, collect rewards, get reminded in time.",
+      change: "The next sale no longer starts from zero.",
+    },
+    {
+      demo: "chain",
+      label: "Lower costs",
+      diagnosis:
+        "Hours go into data entry, invoices and copying between tools.",
+      build: "Automations that connect your tools and run the busywork.",
+      change: "Your team gets its hours back for work that earns.",
+    },
+    {
+      demo: "dashboard",
+      label: "Control over profit",
+      diagnosis:
+        "Orders, stock and costs live in notebooks, chats and spreadsheets.",
+      build: "A custom ERP built around how you actually work.",
+      change: "One place to see what you earn, what it costs and what stays.",
+    },
   ],
 } as const;
 
-export const WHY = {
-  eyebrow: "Why Fantage",
-  title: "We're not a software house.",
-  accent: "We're your growth team.",
-  columns: ["A typical software house", "Fantage"],
-  rows: [
-    {
-      them: "Waits for you to send a brief",
-      us: "Finds your problem before you ask",
-    },
-    { them: "Charges for hours", us: "Builds systems that pay for themselves" },
-    {
-      them: "Hands over and disappears",
-      us: "1 month free maintenance, 2 months managed",
-    },
-    { them: "Talks about features", us: "Measures leads, time and revenue" },
-  ],
+export type DemoName = (typeof BUILD.goals)[number]["demo"];
+
+/** The sentence has a gap for each number the visitor can move. */
+export const CALCULATOR = {
+  title: "What is slipping through worth?",
+  leads: { before: "Say", after: "people show interest every month." },
+  percent: { before: "", after: "never hear back or give up," },
+  value: { before: "and one customer brings in", after: "." },
+  labels: {
+    leads: "People interested",
+    percent: "Lost on the way",
+    value: "Value of a customer",
+  },
+  result: "a month you could win back",
+  year: "a year",
+  note: "An estimate. It assumes 1 in 5 of the people you win back becomes a customer.",
+  cta: "Win it back",
 } as const;
 
+/** The four steps, each next to what we do not do. */
 export const PROCESS = {
-  eyebrow: "How it works",
-  title: "From first call to",
-  accent: "more customers.",
+  title: "We're not a software house. We're your growth team.",
+  others: "What you may be used to",
   steps: [
     {
       title: "A 20-minute call",
-      body: "We find exactly where you lose customers and time.",
+      body: "We find exactly where you lose customers and time, before you have to explain it.",
+      them: "Waits for you to send a brief",
     },
     {
       title: "A plan and a price",
       body: "A clear plan of what we will build, with a fixed price agreed up front.",
+      them: "Charges for hours",
     },
     {
-      title: "Build",
-      body: "Your system goes live in weeks, built around how you work.",
+      title: "Your system goes live",
+      body: "In weeks, built around how you work. We measure leads, time and revenue.",
+      them: "Talks about features",
     },
     {
-      title: "Grow",
-      body: "We maintain, measure and improve it with you after launch.",
+      title: "We stay and grow it",
+      body: "1 month of free maintenance, then 2 months managed with you.",
+      them: "Hands over and disappears",
     },
   ],
 } as const;
 
-export const CALCULATOR = {
-  eyebrow: "Lost leads calculator",
-  title: "How much are lost leads costing you?",
-  note: "Estimate assumes 1 in 5 recovered leads becomes a customer.",
-  cta: "Stop the leak",
-} as const;
+export type ClientCase = {
+  client: string;
+  place: string;
+  result: string;
+  body: string;
+};
+
+/** Add finished projects here, with the client's OK. They show at once. */
+export const CASES: readonly ClientCase[] = [];
 
 export const RESULTS = {
-  eyebrow: "Results",
-  title: "Results,",
-  accent: "not promises.",
-  cases: [
-    {
-      id: "case-1",
-      client: "[CLIENT NAME] · [INDUSTRY] · [COUNTRY]",
-      result: "[RESULT]",
-      body: "[What we built, and what changed in numbers.]",
-    },
-    {
-      id: "case-2",
-      client: "[CLIENT NAME] · [INDUSTRY] · [COUNTRY]",
-      result: "[RESULT]",
-      body: "[What we built, and what changed in numbers.]",
-    },
+  title: "Results, not promises.",
+  body: "Before we build, we write down where you stand. Once your system is live, we measure the same three things again.",
+  measures: [
+    { name: "Leads", body: "How many ask, and how many buy" },
+    { name: "Time", body: "Hours your team spends by hand" },
+    { name: "Revenue", body: "What comes in, and what stays" },
   ],
+  chart: {
+    title: "Profit, month by month",
+    before: "Before",
+    after: "Your system is live",
+    note: "Simulated numbers, for an example business",
+    /** Coins in each month's stack. */
+    monthsBefore: [4, 3, 3, 2],
+    monthsAfter: [4, 7, 10, 13, 16, 18, 19, 20],
+  },
 } as const;
 
 export const ABOUT = {
-  eyebrow: "About",
-  title: "Two founders.",
-  accent: "No handoffs.",
-  sub: "Fantage is run by its two co-founders. The people who scope your system are the people who build it, and they stay with it after launch.",
-  points: [
-    "Priced per project, agreed before we build",
-    "1 month free maintenance, 2 months managed",
-    "We work remotely with businesses worldwide",
-  ],
+  title: "Two founders. No handoffs.",
+  sub: "The people who scope your system are the people who build it, and they stay with it after launch. We work remotely with businesses worldwide.",
 } as const;

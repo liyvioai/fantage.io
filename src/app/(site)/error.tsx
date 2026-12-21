@@ -12,11 +12,9 @@ type ErrorPageProps = { error: unknown; retry: () => void };
 export default function ErrorPage({ error, retry }: ErrorPageProps) {
   useEffect(() => console.error(error), [error]);
   return (
-    <div className="mx-auto flex min-h-[78svh] w-full max-w-page flex-col items-start justify-center gap-6 px-gutter pt-32 pb-20">
-      <h1 className="font-display font-semibold text-h2">{CRASHED.title}</h1>
-      <p className="max-w-[560px] text-muted text-xl leading-[1.6]">
-        {CRASHED.body}
-      </p>
+    <div className="night mx-auto flex min-h-[78svh] w-full max-w-page flex-col items-start justify-center gap-6 px-gutter pt-32 pb-20">
+      <h1 className="font-display font-medium text-h2">{CRASHED.title}</h1>
+      <p className="max-w-[560px] text-body text-muted">{CRASHED.body}</p>
       <button
         type="button"
         onClick={() => retry()}

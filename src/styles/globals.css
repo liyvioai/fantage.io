@@ -1,14 +1,17 @@
 @import "tailwindcss";
 @import "./motion.css";
 
-/* Styles for shorter desktop screens, where the hero has to tighten. */
-/* The hero puts its copy beside the scene, or on top of it. The first query
-   is also in features/hero/layout.ts. */
+/* The film puts its words beside the scene, or on top of it. The first query
+   is also in features/journey/layout.ts. `panorama` has room for a third
+   column. The last one is for short desktops. */
 @custom-variant beside (
   @media (min-width: 901px) and (min-aspect-ratio: 6 / 5)
 );
 @custom-variant stacked (
   @media not all and (min-width: 901px) and (min-aspect-ratio: 6 / 5)
+);
+@custom-variant panorama (
+  @media (min-width: 1100px) and (min-aspect-ratio: 3 / 2)
 );
 @custom-variant short (@media (max-height: 900px) and (min-width: 901px));
 
@@ -16,19 +19,37 @@
   /* Surfaces */
   --color-*: initial;
   --color-white: #fff;
-  --color-bg: #070809;
-  --color-band: #0a0d0d;
-  --color-surface: #0c0f10;
-  --color-surface-2: #121817;
   --color-line: #1a2020;
-  --color-line-soft: #151a1a;
+
+  /* The night, and the day that follows it */
+  --color-night: #051017;
+  --color-night-2: #0b2029;
+  --color-mist: #edf3f2;
+  --color-mist-2: #dfe9e7;
+  --color-paper: #ffffff;
+  --color-ink-deep: #0c2320;
+  --color-viridian: #007358;
+  --color-lamp: #ffcf9a;
+  /* An unlit window in the footer's skyline */
+  --color-pane: #005f48;
+  --color-field: #7c918c;
+  --color-alert: #a34a1c;
+  /* The bakery in the website example */
+  --color-oven: #f7e3cb;
+  --color-crust: #6b2f14;
+  --color-loaf: #c9793a;
+  --color-crumb: #f1c58b;
+  /* The steps between white and viridian */
+  --color-stair-2: #d3e6e0;
+  --color-stair-3: #a9d2c5;
+  --color-gain: #6ee7b7;
+  --color-loss: #ffcf9a;
 
   /* Text */
   --color-text: #f2f5f3;
   --color-text-body: #ecefed;
   --color-muted: #a3ada9;
   --color-dim: #7e8a86;
-  --color-quiet: #66726e;
 
   /* Brand */
   --color-emerald: #10b981;
@@ -55,34 +76,8 @@
   --color-glass-line: rgb(255 255 255 / 0.09);
   --color-glass-line-hover: rgb(255 255 255 / 0.28);
   --color-dashed-line: rgb(255 255 255 / 0.26);
-  --color-rule: #1f2626;
-  --color-rule-soft: #171c1c;
   --color-soft: #c9d1ce;
-  --color-lead: #a9b3af;
-  --color-statement-quiet: #5f6b67;
-  --color-watermark: #0f1716;
-  --color-mint-soft: #a7f3d0;
 
-  /* Dark emerald and grey fills inside cards */
-  --color-tint: #0a1411;
-  --color-tint-2: #0b1512;
-  --color-tint-track: #12201b;
-  --color-tint-bar: #1f3a2e;
-  --color-bubble: #121a18;
-  --color-bubble-line: #1f2e29;
-  --color-frame: #2a3533;
-  --color-leak: #4a5552;
-  --color-leak-tag: #f0ba59;
-  --color-leak-line: #3a3020;
-
-  /* Hero overlay */
-  --color-value: #e6ebe8;
-  --color-tag: #aeb8b4;
-  --color-tag-dot: #8e9995;
-  --color-tag-line: rgb(255 255 255 / 0.12);
-  --color-tag-fill: rgb(10 12 13 / 0.82);
-  --color-gold: #d7a84a;
-  --color-gold-soft: #e9cf95;
   --color-gloss: rgb(255 255 255 / 0.4);
   --color-sheen: rgb(255 255 255 / 0.65);
 
@@ -97,31 +92,40 @@
   --radius-inner: 20px;
   --container-page: 1328px;
   --spacing-gutter: clamp(20px, 4vw, 56px);
-  --spacing-section: 140px;
+  --spacing-section: clamp(80px, 11.5vh, 140px);
 
   /* Type */
   --font-display: var(--font-funnel-display), sans-serif;
   --font-sans: var(--font-funnel-sans), sans-serif;
-  --font-mono: var(--font-martian-mono), monospace;
   --text-xs--line-height: normal;
   --text-sm--line-height: normal;
   --text-base--line-height: normal;
   --text-lg--line-height: normal;
   --text-xl--line-height: normal;
   --text-2xl--line-height: normal;
-  --text-hero: clamp(46px, 5vw, 74px);
-  --text-hero--line-height: 0.95;
+  --text-hero: clamp(42px, min(6.6vw, 12vh), 112px);
+  --text-hero--line-height: 0.98;
   --text-hero--letter-spacing: -0.045em;
-  --text-h2: clamp(38px, 5vw, 68px);
-  --text-h2--line-height: 1.02;
-  --text-h2--letter-spacing: -0.035em;
-  --text-statement: clamp(52px, 9vw, 140px);
-  --text-statement--line-height: 0.92;
-  --text-statement--letter-spacing: -0.05em;
-  --text-eyebrow: 11.5px;
-  --text-eyebrow--letter-spacing: 0.12em;
-  --text-label: 9.5px;
-  --text-label--letter-spacing: 0.08em;
+  --text-chapter: clamp(36px, min(4.7vw, 8.4vh), 76px);
+  --text-chapter--line-height: 1.02;
+  --text-chapter--letter-spacing: -0.035em;
+  --text-body: clamp(17px, 1.35vw, 20px);
+  --text-body--line-height: 1.55;
+  --text-h2: clamp(38px, min(5vw, 9.2vh), 82px);
+  --text-h2--line-height: 1;
+  --text-h2--letter-spacing: -0.042em;
+  --text-sentence: clamp(27px, min(2.8vw, 5.4vh), 48px);
+  --text-sentence--line-height: 1.2;
+  --text-sentence--letter-spacing: -0.03em;
+  --text-sum: clamp(60px, min(7.4vw, 14vh), 120px);
+  --text-sum--line-height: 0.92;
+  --text-sum--letter-spacing: -0.05em;
+  --text-problem: clamp(26px, min(2.5vw, 4.3vh), 38px);
+  --text-problem--line-height: 1.1;
+  --text-problem--letter-spacing: -0.03em;
+  --text-step: clamp(24px, 2.2vw, 34px);
+  --text-step--line-height: 1.12;
+  --text-step--letter-spacing: -0.025em;
 
   /* Light on emerald buttons and the active chip */
   --shadow-*: initial;
@@ -132,12 +136,10 @@
   --shadow-button-hover:
     0 0 0 1px rgb(110 231 183 / 0.7), 0 14px 44px rgb(16 185 129 / 0.55);
   --shadow-chip: 0 8px 24px rgb(242 245 243 / 0.14);
-  --shadow-sealed: 0 30px 80px rgb(16 185 129 / 0.08);
-  --shadow-picked: 0 0 0 4px rgb(16 185 129 / 0.1);
-  --shadow-flow:
-    0 0 0 6px rgb(16 185 129 / 0.15), 0 0 18px rgb(16 185 129 / 0.6);
+  --shadow-window:
+    0 1px 2px rgb(12 35 32 / 0.06), 0 14px 34px rgb(12 35 32 / 0.09);
+  --shadow-float: 0 40px 90px rgb(3 12 16 / 0.35);
   --shadow-console: 0 24px 60px rgb(0 0 0 / 0.5);
-  --shadow-tag: 0 0 24px rgb(16 185 129 / 0.5);
   --shadow-switch: 0 0 34px rgb(16 185 129 / 0.22);
   --shadow-thumb:
     inset 0 -3px 8px rgb(0 0 0 / 0.18), 0 6px 22px rgb(16 185 129 / 0.45);
@@ -159,16 +161,18 @@
     @media (max-width: 767px) {
       --spacing-section: 96px;
     }
-
-    @media (max-height: 900px) and (min-width: 901px) {
-      --text-hero: clamp(42px, min(5vw, 7.1vh), 66px);
-    }
   }
 
   body {
-    background: var(--color-bg);
+    background: var(--color-night);
     color: var(--color-text-body);
     line-height: normal;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--color-text);
   }
 
   button {
@@ -201,8 +205,372 @@
   }
 }
 
+/* Everything inside takes its colours from the time of day. */
+@utility day {
+  --color-text: var(--color-ink-deep);
+  --color-text-body: #1d3531;
+  --color-muted: #47605b;
+  --color-dim: #5a716c;
+  --color-line: #c9d8d5;
+  --color-gain: var(--color-viridian);
+  --color-loss: #a34a1c;
+  --color-logo-grey: #1d3531;
+  color-scheme: light;
+  color: var(--color-text-body);
+
+  :focus-visible {
+    outline-color: var(--color-viridian);
+  }
+}
+
+@utility night {
+  --color-text: #f3f6f5;
+  --color-text-body: #e6eceb;
+  --color-muted: #c2ced0;
+  --color-dim: #93a4a7;
+  --color-line: rgb(255 255 255 / 0.13);
+  --color-gain: #6ee7b7;
+  --color-loss: var(--color-lamp);
+  --color-logo-grey: #dddddd;
+  color-scheme: dark;
+  color: var(--color-text-body);
+
+  :focus-visible {
+    outline-color: var(--color-mint);
+  }
+}
+
 @utility glass {
   background-color: var(--color-glass);
   border: 1px solid var(--color-glass-line);
   backdrop-filter: blur(16px) saturate(140%);
+}
+
+/* The header is wide and clear at the top, then shrinks into a pane of glass.
+   Its tint and its text follow the part of the page behind it. */
+.site-nav-bar {
+  width: 100%;
+  max-width: var(--container-page);
+  border: 1px solid transparent;
+  color: var(--color-text-body);
+  transition:
+    max-width 0.7s var(--ease-slide),
+    background-color 0.5s ease,
+    border-color 0.5s ease,
+    box-shadow 0.5s ease;
+
+  [data-scrolled] > & {
+    max-width: 812px;
+    border-color: rgb(255 255 255 / 0.17);
+    background-color: rgb(9 30 38 / 0.34);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.16),
+      0 16px 44px rgb(3 12 16 / 0.18);
+    backdrop-filter: blur(20px) saturate(170%);
+  }
+
+  .day[data-scrolled] > & {
+    border-color: rgb(255 255 255 / 0.65);
+    background-color: rgb(255 255 255 / 0.4);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.7),
+      0 16px 44px rgb(12 35 32 / 0.1);
+  }
+}
+
+/* One hour after the other, along the bottom of the film. */
+.night-clock {
+  --along: 0;
+  position: absolute;
+  top: calc(100svh - 30px);
+  right: var(--spacing-gutter);
+  left: var(--spacing-gutter);
+  height: 1px;
+  background-color: rgb(255 255 255 / 0.22);
+  color: var(--color-text);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+
+  &[data-shown="true"] {
+    opacity: 1;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: scaleX(var(--along));
+    transform-origin: left;
+    background-color: var(--color-lamp);
+  }
+
+  & time {
+    position: absolute;
+    bottom: 10px;
+    left: calc(var(--along) * 100%);
+    transform: translateX(calc(var(--along) * -100%));
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+}
+
+/* The words of a chapter come in with it, stand still, and leave with it. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .chapter {
+      view-timeline: --chapter block;
+    }
+
+    .chapter-text {
+      animation:
+        chapter-in linear both,
+        chapter-out linear forwards;
+      animation-timeline: --chapter, --chapter;
+      animation-range:
+        entry 55% entry 100%,
+        exit 0% exit 38%;
+    }
+
+    .chapter:first-child .chapter-text {
+      animation: chapter-out linear forwards;
+      animation-timeline: --chapter;
+      animation-range: exit 0% exit 38%;
+    }
+  }
+}
+
+@keyframes chapter-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes chapter-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* The six systems share one place. The one in front of the camera shows. */
+.machine {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+
+  &[data-active="true"] {
+    opacity: 1;
+    transform: none;
+    transition-duration: 0.45s;
+    transition-delay: 0.15s;
+  }
+}
+
+/* An answer that opens under its question. */
+.unfold {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.45s var(--ease-slide),
+    opacity 0.3s ease;
+
+  & > * {
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  &[data-open="true"] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}
+
+/* The example systems play their steps one after the other when they open. */
+.step {
+  animation: step 0.6s var(--ease-out-soft) var(--at, 0s) both;
+}
+
+.fill {
+  transform-origin: left;
+  animation: grow 0.9s var(--ease-out-soft) var(--at, 0s) both;
+}
+
+.chain::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 27px;
+  left: 0;
+  width: 2px;
+  background-color: var(--color-viridian);
+  transform-origin: top;
+  animation: chain 1.7s var(--ease-flow) 0.3s both;
+}
+
+.chain > li::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -28px;
+  width: 28px;
+  height: 2px;
+  background-color: var(--color-viridian);
+}
+
+@keyframes step {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
+@keyframes chain {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/* A sliding coin on a thin line. */
+.slider {
+  height: 44px;
+  appearance: none;
+  background: none;
+  cursor: grab;
+
+  &::-webkit-slider-runnable-track {
+    height: 3px;
+    border-radius: 3px;
+    background-color: rgb(255 255 255 / 0.4);
+  }
+
+  &::-moz-range-track {
+    height: 3px;
+    border-radius: 3px;
+    background-color: rgb(255 255 255 / 0.4);
+  }
+
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 28px;
+    height: 28px;
+    margin-top: -12.5px;
+    border-radius: 50%;
+    background-color: var(--color-lamp);
+  }
+
+  &::-moz-range-thumb {
+    width: 28px;
+    height: 28px;
+    border: 0;
+    border-radius: 50%;
+    background-color: var(--color-lamp);
+  }
+
+  &:focus-visible {
+    outline-color: var(--color-white);
+  }
+}
+
+/* The photo of the sky ends in the colour of the night below it. */
+.sky {
+  mask-image: linear-gradient(#000 62%, transparent);
+}
+
+/* The vault fades into the night where the words are. */
+.vault-picture {
+  mask-image: linear-gradient(#000 55%, transparent);
+
+  @media (min-width: 901px) and (min-aspect-ratio: 6 / 5) {
+    mask-image: linear-gradient(90deg, transparent 30%, #000 72%);
+  }
+}
+
+/* The island floats in the page: its sky has no edges. */
+.island-picture {
+  mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
+}
+
+/* draw-skyline.ts reads its colours from here. */
+.skyline {
+  --wall: var(--color-viridian);
+  --pane: var(--color-pane);
+  --light: var(--color-lamp);
+}
+
+/* A stack of coins, one tile per coin. */
+.coins {
+  --coin: clamp(9px, 1.75vh, 15px);
+  height: calc(var(--coin) * var(--coins));
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 14' preserveAspectRatio='none'%3E%3Crect y='1' width='60' height='12' rx='5' fill='%23dca545'/%3E%3Crect x='3' y='2.4' width='54' height='2.6' rx='1.3' fill='%23ffe2a4'/%3E%3Crect x='2' y='10' width='56' height='2.6' rx='1.3' fill='%23a87422'/%3E%3C/svg%3E")
+    bottom / 100% var(--coin) repeat-y;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .coins {
+      animation: stack linear both;
+      animation-timeline: view();
+      animation-range: entry calc(20% + var(--month) * 4%) entry
+        calc(110% + var(--month) * 7%);
+    }
+  }
+}
+
+@keyframes stack {
+  from {
+    clip-path: inset(100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* The label rolls up, and the same label follows it. */
+.roll {
+  position: relative;
+  display: block;
+  overflow: hidden;
+
+  & > span {
+    display: block;
+    transition: transform 0.45s var(--ease-slide);
+  }
+
+  & > span::after {
+    content: attr(data-label) / "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    white-space: nowrap;
+  }
+
+  @media (hover: hover) {
+    :is(a, button):hover > & > span {
+      transform: translateY(-100%);
+    }
+  }
+}
+
+/* A line from each founder to their floor of the island. */
+.founder {
+  position: relative;
+
+  @media (min-width: 1100px) and (min-aspect-ratio: 3 / 2) {
+    &::before {
+      content: "";
+      position: absolute;
+      top: 18px;
+      right: calc(100% + 16px);
+      width: 4.5vw;
+      height: 1px;
+      background-color: var(--color-text);
+    }
+  }
 }

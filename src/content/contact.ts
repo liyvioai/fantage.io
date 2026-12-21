@@ -1,8 +1,6 @@
 export const CONTACT = {
-  eyebrow: "Ready when you are",
-  title: "Stop losing leads.",
-  accent: "Start growing.",
-  sub: "Book a free 20-minute call. We'll show you exactly where customers slip away, and what we'd build to fix it.",
+  title: "Your next customer is already looking.",
+  sub: "Book a free 20-minute call. We'll show you where money slips through your business, and what we'd build to keep it.",
 } as const;
 
 export const BOOKING = {
@@ -14,7 +12,7 @@ export const BOOKING = {
 /** `error` shows under a field that is empty or wrong. */
 export const CONTACT_FORM = {
   title: "Book your free call",
-  body: "Tell us what slows you down. We'll reply by email to set a time.",
+  body: "Tell us what should grow. We'll reply by email to set a time.",
   fields: {
     name: { label: "Your name", error: "Please add your name." },
     email: {
@@ -23,8 +21,8 @@ export const CONTACT_FORM = {
     },
     business: { label: "Business", error: "Please add your business." },
     problem: {
-      label: "What's the problem?",
-      error: "Please describe the problem in a sentence or two.",
+      label: "What should we fix or build?",
+      error: "Please tell us in a sentence or two.",
     },
   },
   submit: "Send message",

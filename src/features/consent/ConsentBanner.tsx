@@ -22,9 +22,9 @@ export function ConsentBanner({ current, onChoose }: ConsentBannerProps) {
   return (
     <section
       aria-label={CONSENT.label}
-      className="fixed inset-x-3 bottom-3 z-60 flex animate-appear flex-col gap-3.5 rounded-card border border-line bg-surface p-4 pl-5 text-sm shadow-console sm:right-auto sm:bottom-5 sm:left-5 sm:max-w-[420px]"
+      className="night fixed inset-x-3 bottom-3 z-60 flex animate-appear flex-col gap-3 rounded-inner border border-line bg-night-2 p-4 text-[14px] shadow-float sm:right-auto sm:bottom-5 sm:left-5 sm:max-w-[400px]"
     >
-      <p className="text-soft leading-[1.5]">
+      <p className="leading-[1.45]">
         {CONSENT.body}{" "}
         <a href={privacy.href} className="underline hover:text-text">
           {privacy.label}

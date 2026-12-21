@@ -1,20 +1,32 @@
-import { Eyebrow } from "@/components/ui/Eyebrow";
-import { Section } from "@/components/ui/Section";
+import { Container } from "@/components/ui/Section";
 import { CALCULATOR } from "@/content/home";
 import { LeadCalculator } from "@/features/calculator/LeadCalculator";
+import { BESIDE } from "@/features/journey/layout";
 
+/** Down in the vault: what the visitor's own business is missing. */
 export function Calculator() {
   return (
-    <Section id="roi" joined>
-      <div className="reveal grid gap-x-12 gap-y-7 rounded-panel border border-line bg-surface p-[clamp(24px,4vw,56px)] lg:grid-rows-[auto_1fr] lg:grid-cols-[minmax(0,1.07fr)_minmax(0,1fr)]">
-        <div className="flex flex-col gap-7">
-          <Eyebrow>{CALCULATOR.eyebrow}</Eyebrow>
-          <h2 className="font-display font-semibold text-[clamp(32px,4vw,52px)] leading-[1.05] tracking-[-0.03em]">
-            {CALCULATOR.title}
-          </h2>
-        </div>
+    <section
+      id="calculator"
+      data-tone="night"
+      className="night relative overflow-hidden rounded-panel bg-night"
+    >
+      <picture>
+        <source media={BESIDE} srcSet="/hero/vault-wide.avif" />
+        <img
+          src="/hero/vault-tall.avif"
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="vault-picture absolute inset-x-0 top-0 h-[430px] w-full object-cover object-[50%_18%] beside:h-full beside:object-right"
+        />
+      </picture>
+      <Container className="relative flex flex-col justify-center py-section stacked:pt-[330px] desk:min-h-svh desk:pb-[clamp(44px,7vh,110px)]">
+        <h2 className="mb-3 font-medium text-body text-lamp">
+          {CALCULATOR.title}
+        </h2>
         <LeadCalculator />
-      </div>
-    </Section>
+      </Container>
+    </section>
   );
 }

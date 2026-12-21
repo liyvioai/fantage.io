@@ -1,30 +1,34 @@
-import { Button } from "@/components/ui/Button";
-import { Eyebrow } from "@/components/ui/Eyebrow";
+import { DuskSky } from "@/components/ui/DuskSky";
 import { Container } from "@/components/ui/Section";
 import { CONTACT } from "@/content/contact";
-import { PRIMARY_CTA, SITE } from "@/content/site";
+import { SITE } from "@/content/site";
 import { Booking } from "@/features/contact/Booking";
 
+/** Dusk again: the next night starts, this time with a system running. */
 export function Contact() {
   return (
-    <section id="contact" className="border-line-soft border-t">
-      <Container className="flex flex-col items-center gap-8 pt-28 pb-24 text-center md:pt-[150px] md:pb-[130px]">
-        <Eyebrow>{CONTACT.eyebrow}</Eyebrow>
-        <h2 className="reveal font-display font-semibold text-statement">
-          {CONTACT.title}
-          <br />
-          <span className="text-emerald">{CONTACT.accent}</span>
-        </h2>
-        <p className="max-w-[600px] text-muted text-xl leading-[1.6]">
-          {CONTACT.sub}
-        </p>
-        <div className="flex flex-wrap justify-center gap-3">
-          <Button href="#booking" size="lg" className="text-[17px]!">
-            {PRIMARY_CTA}
-          </Button>
-          <Button href={`mailto:${SITE.email}`} variant="glass" size="lg">
-            {SITE.email}
-          </Button>
+    <section
+      id="contact"
+      data-tone="night"
+      className="night -mt-9 relative overflow-hidden rounded-t-panel bg-night"
+    >
+      <DuskSky />
+      <Container className="relative grid items-center gap-x-16 gap-y-12 pt-24 pb-16 desk:min-h-svh desk:grid-cols-[1fr_1.05fr]">
+        <div>
+          <h2 className="text-balance font-display font-medium text-[clamp(42px,min(5.6vw,11vh),96px)] leading-none tracking-[-0.045em]">
+            {CONTACT.title}
+          </h2>
+          <p className="mt-7 max-w-[460px] text-body text-text">
+            {CONTACT.sub}
+          </p>
+          <p className="mt-5 text-body">
+            <a
+              href={`mailto:${SITE.email}`}
+              className="text-text underline decoration-text/40 underline-offset-[5px] hover:decoration-text"
+            >
+              {SITE.email}
+            </a>
+          </p>
         </div>
         <Booking />
       </Container>

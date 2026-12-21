@@ -3,19 +3,17 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { ICON_NAMES, Icon } from "@/components/ui/Icon";
 import { Logo } from "@/components/ui/Logo";
-import { Grain } from "@/features/hero/Grain";
 import { cn } from "@/lib/cn";
 import { ChipDemo } from "./ChipDemo";
 import { MotionDemo } from "./MotionDemo";
 import { PseudoStates } from "./PseudoStates";
 import { SwitchDemo } from "./SwitchDemo";
 import {
-  BRIEF_COLORS,
-  DESIGN_COLORS,
+  CONTROL_COLORS,
   LOGO_COLORS,
+  PAGE_COLORS,
   RADII,
   SHADOWS,
 } from "./tokens";
@@ -40,14 +38,28 @@ const BUTTONS = [
 
 const SIZES = ["sm", "md", "lg"] as const;
 
-const MARQUEE = ["Lead follow-up", "AI receptionists", "Custom software"];
-
-const BARS = [
-  { height: "h-[45%]", color: "bg-line", delay: "" },
-  { height: "h-[70%]", color: "bg-line", delay: "[animation-delay:.2s]" },
-  { height: "h-[85%]", color: "bg-emerald", delay: "[animation-delay:.6s]" },
-  { height: "h-full", color: "bg-emerald", delay: "[animation-delay:1s]" },
-];
+const TYPE = [
+  {
+    name: "hero",
+    className: "font-display font-medium text-hero",
+    text: "You run the business.",
+  },
+  {
+    name: "chapter",
+    className: "font-display font-medium text-chapter",
+    text: "So we build you a night shift.",
+  },
+  {
+    name: "sentence",
+    className: "font-display font-medium text-sentence",
+    text: "Every month, 120 people ask about your business.",
+  },
+  {
+    name: "body",
+    className: "text-body",
+    text: "It knows your prices, your stock and your calendar, and it doesn't sleep.",
+  },
+] as const;
 
 function KitSection({
   id,
@@ -61,11 +73,9 @@ function KitSection({
   return (
     <section
       id={id}
-      className="flex flex-col gap-10 border-line-soft border-t py-16"
+      className="flex flex-col gap-10 border-line border-t py-16"
     >
-      <h2 className="font-display font-semibold text-[34px] tracking-[-0.03em]">
-        {title}
-      </h2>
+      <h2 className="font-display font-medium text-step">{title}</h2>
       {children}
     </section>
   );
@@ -74,7 +84,7 @@ function KitSection({
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-4">
-      <p className="font-mono text-dim text-eyebrow uppercase">{label}</p>
+      <p className="text-dim text-sm">{label}</p>
       {children}
     </div>
   );
@@ -83,7 +93,7 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
 function Swatches({
   colors,
 }: {
-  colors: typeof BRIEF_COLORS | typeof DESIGN_COLORS | typeof LOGO_COLORS;
+  colors: typeof PAGE_COLORS | typeof CONTROL_COLORS | typeof LOGO_COLORS;
 }) {
   return (
     <ul className="grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-4">
@@ -93,7 +103,7 @@ function Swatches({
             data-swatch={value}
             className={cn("h-20 rounded-inner border border-line", className)}
           />
-          <p className="mt-3 flex justify-between font-mono text-xs">
+          <p className="mt-3 flex justify-between text-sm">
             {name}
             <span className="text-dim">{value}</span>
           </p>
@@ -117,11 +127,10 @@ export default function KitPage() {
   if (process.env.VERCEL_ENV === "production") notFound();
 
   return (
-    <main className="mx-auto max-w-page px-gutter pb-section">
+    <main className="night mx-auto max-w-page px-gutter pb-28">
       <PseudoStates />
       <header className="flex flex-col gap-5 py-16">
-        <Eyebrow>Internal</Eyebrow>
-        <h1 className="font-display font-semibold text-h2">Fantage kit</h1>
+        <h1 className="font-display font-medium text-h2">Fantage kit</h1>
         <p className="max-w-[620px] text-lg text-muted leading-relaxed">
           Every token, and every Button, Chip and Switch state. The controls are
           live: hover, press and tab through them.
@@ -239,11 +248,11 @@ export default function KitPage() {
       </KitSection>
 
       <KitSection id="color" title="Colour">
-        <Row label="From the brief">
-          <Swatches colors={BRIEF_COLORS} />
+        <Row label="Night, day and brand">
+          <Swatches colors={PAGE_COLORS} />
         </Row>
-        <Row label="Added from the design file, for these components">
-          <Swatches colors={DESIGN_COLORS} />
+        <Row label="Buttons, chips and the switch">
+          <Swatches colors={CONTROL_COLORS} />
         </Row>
         <Row label="From the brand guide">
           <Swatches colors={LOGO_COLORS} />
@@ -251,39 +260,11 @@ export default function KitPage() {
       </KitSection>
 
       <KitSection id="type" title="Type">
-        <Row label="hero: Funnel Display 600">
-          <p className="font-display font-semibold text-hero text-text">
-            You run
-            <br />
-            the business.
-          </p>
-        </Row>
-        <Row label="h2: Funnel Display 600, with the accent word">
-          <p className="max-w-[880px] font-display font-semibold text-h2 text-text">
-            Your leads aren't the problem.{" "}
-            <span className="text-emerald">The leaks are.</span>
-          </p>
-        </Row>
-        <Row label="statement: Funnel Display 600">
-          <p className="font-display font-semibold text-statement text-text">
-            Grow <span className="text-emerald">2x.</span>
-          </p>
-        </Row>
-        <Row label="body: Funnel Sans 400 and 500">
-          <p className="max-w-[700px] text-[19px] text-muted leading-[1.6]">
-            Most businesses lose customers between the first message and the
-            follow-up.
-          </p>
-          <p className="font-medium text-base">
-            Priced per project, agreed before we build
-          </p>
-        </Row>
-        <Row label="eyebrow: Martian Mono 11.5px">
-          <Eyebrow>The real problem</Eyebrow>
-        </Row>
-        <Row label="label: Martian Mono 9.5px">
-          <p className="font-mono text-dim text-label">REVENUE / MO</p>
-        </Row>
+        {TYPE.map(({ name, className, text }) => (
+          <Row key={name} label={name}>
+            <p className={cn("max-w-[1000px] text-text", className)}>{text}</p>
+          </Row>
+        ))}
       </KitSection>
 
       <KitSection id="shape" title="Shape, layout and light">
@@ -294,11 +275,11 @@ export default function KitPage() {
                 <div
                   data-radius={value}
                   className={cn(
-                    "h-24 w-40 border border-line bg-surface",
+                    "h-24 w-40 border border-line bg-night-2",
                     className,
                   )}
                 />
-                <p className="mt-3 flex justify-between font-mono text-xs">
+                <p className="mt-3 flex justify-between text-sm">
                   {name}
                   <span className="text-dim">{value}</span>
                 </p>
@@ -310,7 +291,7 @@ export default function KitPage() {
           <ul className="flex flex-col gap-2 text-muted">
             <li>Page container: 1328px</li>
             <li>Gutter: 20px to 56px, 4% of the width</li>
-            <li>Section padding: 140px, or 96px under 768px</li>
+            <li>Hero, menu and film switch to their desktop layout at 901px</li>
           </ul>
         </Row>
         <Row label="Shadows">
@@ -318,85 +299,15 @@ export default function KitPage() {
             {SHADOWS.map(({ name, className }) => (
               <li key={name}>
                 <div className={cn("h-14 w-32 rounded-pill", className)} />
-                <p className="mt-8 font-mono text-xs">{name}</p>
+                <p className="mt-8 text-sm">{name}</p>
               </li>
             ))}
           </ul>
-        </Row>
-        <Row label="Grain: hero stage only">
-          <div className="relative h-40 overflow-hidden rounded-card bg-surface-2">
-            <Grain />
-          </div>
         </Row>
       </KitSection>
 
       <KitSection id="motion" title="Motion">
         <MotionDemo />
-        <Row label="marquee">
-          <div className="overflow-hidden">
-            <div className="flex w-max animate-marquee gap-[52px]">
-              {[...MARQUEE, ...MARQUEE, ...MARQUEE, ...MARQUEE].map(
-                (service, index) => (
-                  <span
-                    // biome-ignore lint/suspicious/noArrayIndexKey: static repeats
-                    key={index}
-                    className="flex items-center gap-[52px] whitespace-nowrap font-display font-semibold text-[34px] text-quiet"
-                  >
-                    {service}
-                    <span className="size-2.5 rounded-full bg-emerald" />
-                  </span>
-                ),
-              )}
-            </div>
-          </div>
-        </Row>
-        <div className="grid gap-10 md:grid-cols-4">
-          <Row label="flow">
-            <div className="relative mt-4 h-0.5 bg-line">
-              <span className="-top-1 absolute size-2.5 animate-flow rounded-full bg-emerald" />
-            </div>
-          </Row>
-          <Row label="bar">
-            <div className="flex h-20 items-end gap-2">
-              {BARS.map(({ height, color, delay }) => (
-                <span
-                  key={height}
-                  className={cn(
-                    "flex-1 origin-bottom animate-bar rounded-[6px]",
-                    height,
-                    color,
-                    delay,
-                  )}
-                />
-              ))}
-            </div>
-          </Row>
-          <Row label="dot">
-            <div className="flex gap-1.5 pt-2">
-              {["", "[animation-delay:.15s]", "[animation-delay:.3s]"].map(
-                (delay) => (
-                  <span
-                    key={delay}
-                    className={cn(
-                      "size-2 animate-dot rounded-full bg-emerald-2 opacity-40",
-                      delay,
-                    )}
-                  />
-                ),
-              )}
-            </div>
-          </Row>
-          <Row label="pulse">
-            <span className="size-3 animate-pulse rounded-full bg-emerald" />
-          </Row>
-        </div>
-        <Row label="reveal and grow: driven by scroll">
-          <div className="reveal rounded-card border border-line bg-surface p-9">
-            <div className="h-2.5 rounded-pill bg-line">
-              <div className="grow h-full rounded-pill bg-emerald" />
-            </div>
-          </div>
-        </Row>
       </KitSection>
 
       <KitSection id="icons" title="Icons">

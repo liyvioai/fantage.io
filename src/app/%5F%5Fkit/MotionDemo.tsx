@@ -6,8 +6,7 @@ import { cn } from "@/lib/cn";
 import { EASINGS } from "./tokens";
 
 const ENTRANCES = [
-  { name: "rise", use: "Hero intro", className: "animate-rise" },
-  { name: "tick", use: "New ticker event", className: "animate-tick" },
+  { name: "tick", use: "Menu opens", className: "animate-tick" },
   { name: "pop", use: "Chip selected", className: "animate-pop" },
 ] as const;
 
@@ -23,9 +22,9 @@ export function MotionDemo() {
       <div className="grid w-full gap-x-12 gap-y-5 md:grid-cols-2">
         {EASINGS.map(({ name, use, className }) => (
           <div key={name} className="flex flex-col gap-3">
-            <p className="flex justify-between font-mono text-eyebrow">
+            <p className="flex justify-between text-sm">
               {name}
-              <span className="text-dim tracking-normal">{use}</span>
+              <span className="text-dim">{use}</span>
             </p>
             <div className="relative mr-5 h-0.5 bg-line">
               <span
@@ -45,11 +44,11 @@ export function MotionDemo() {
           <div
             key={`${name}-${run}`}
             className={cn(
-              "w-52 rounded-inner border border-line bg-surface p-5",
+              "w-52 rounded-inner border border-line bg-night-2 p-5",
               className,
             )}
           >
-            <p className="font-mono text-eyebrow">{name}</p>
+            <p className="text-sm">{name}</p>
             <p className="mt-2 text-muted text-sm">{use}</p>
           </div>
         ))}

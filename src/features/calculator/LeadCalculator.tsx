@@ -13,115 +13,93 @@ const USD = {
   maximumFractionDigits: 0,
 } as const;
 
-type SliderProps = {
-  label: string;
-  value: number;
-  display: string;
-  min: number;
-  max: number;
-  step: number;
-  onChange: (value: number) => void;
-};
+const RANGES = {
+  leads: { min: 20, max: 2000, step: 10 },
+  percent: { min: 5, max: 80, step: 5 },
+  value: { min: 20, max: 5000, step: 10 },
+} as const;
 
-function Slider({ label, display, onChange, ...range }: SliderProps) {
-  return (
-    <label className="flex flex-col gap-2 text-[15px] text-muted">
-      <span className="flex justify-between">
-        {label}
-        <strong className="font-mono text-text">{display}</strong>
-      </span>
-      <input
-        type="range"
-        aria-valuetext={display}
-        className="h-7 pointer-coarse:h-11"
-        onChange={(event) => onChange(event.target.valueAsNumber)}
-        {...range}
-      />
-    </label>
-  );
-}
+type Name = keyof typeof RANGES;
+const NAMES = ["leads", "percent", "value"] as const;
 
+/** One sentence with three gaps, a slider for each, and what it adds up to. */
 export function LeadCalculator() {
-  const [leads, setLeads] = useState(300);
-  const [percent, setPercent] = useState(40);
-  const [value, setValue] = useState(300);
+  const [inputs, setInputs] = useState({ leads: 300, percent: 40, value: 300 });
   const touched = useRef(false);
 
   // Waits until the visitor stops dragging.
   useEffect(() => {
     if (!touched.current) return;
+    const { leads, percent: pct, value } = inputs;
     const timer = setTimeout(
-      () => track("calculator_change", { leads, pct: percent, value }),
+      () => track("calculator_change", { leads, pct, value }),
       800,
     );
     return () => clearTimeout(timer);
-  }, [leads, percent, value]);
+  }, [inputs]);
 
-  const change = (set: (value: number) => void) => (next: number) => {
+  const change = (name: Name, next: number) => {
     touched.current = true;
-    set(next);
+    setInputs((now) => ({ ...now, [name]: next }));
   };
 
-  const { lost, perMonth, perYear } = estimate({ leads, percent, value });
+  const shown: Record<Name, string> = {
+    leads: inputs.leads.toLocaleString("en-US"),
+    percent: `${inputs.percent}%`,
+    value: `$${inputs.value.toLocaleString("en-US")}`,
+  };
+  const { perMonth, perYear } = estimate(inputs);
 
   return (
     <>
-      <div className="flex flex-col gap-7">
-        <Slider
-          label="Leads per month"
-          value={leads}
-          display={String(leads)}
-          min={20}
-          max={2000}
-          step={10}
-          onChange={change(setLeads)}
-        />
-        <Slider
-          label="Leads that never get a proper follow-up"
-          value={percent}
-          display={`${percent}%`}
-          min={5}
-          max={80}
-          step={5}
-          onChange={change(setPercent)}
-        />
-        <Slider
-          label="Average value of one customer (USD)"
-          value={value}
-          display={`$${value}`}
-          min={20}
-          max={5000}
-          step={10}
-          onChange={change(setValue)}
-        />
-        <p className="font-mono text-dim text-eyebrow tracking-normal">
-          {CALCULATOR.note}
-        </p>
+      <p className="max-w-[clamp(560px,46vw,820px)] text-balance font-display text-sentence text-text">
+        {NAMES.map((name) => {
+          const { before, after } = CALCULATOR[name];
+          return (
+            <span key={name}>
+              {before && `${before} `}
+              <span className="text-lamp tabular-nums underline decoration-[0.05em] decoration-lamp/45 underline-offset-[0.14em]">
+                {shown[name]}
+              </span>
+              {after.length > 1 ? ` ${after} ` : after}
+            </span>
+          );
+        })}
+      </p>
+      <div className="mt-[clamp(20px,4vh,56px)] grid max-w-[640px] gap-x-9 gap-y-4 md:grid-cols-3">
+        {NAMES.map((name) => (
+          <label key={name} className="flex flex-col gap-2 text-[15.5px]">
+            {CALCULATOR.labels[name]}
+            <input
+              type="range"
+              aria-valuetext={shown[name]}
+              value={inputs[name]}
+              onChange={({ target }) => change(name, target.valueAsNumber)}
+              className="slider"
+              {...RANGES[name]}
+            />
+          </label>
+        ))}
       </div>
-      <output className="col-start-1 flex min-w-0 flex-col justify-center gap-3.5 rounded-card border border-tint-bar bg-bg p-7 md:p-10 lg:col-start-2 lg:row-span-2 lg:row-start-1">
-        <span className="text-base text-muted">
-          Leads slipping away every month
-        </span>
-        <strong className="font-display font-semibold text-5xl leading-none tracking-[-0.03em]">
-          <LiveNumber value={lost} />
-        </strong>
-        <span className="pt-3 text-base text-muted">
-          Revenue you could win back
-        </span>
-        <strong className="whitespace-nowrap font-display font-semibold text-[clamp(40px,5vw,68px)] text-emerald-2 leading-none tracking-[-0.04em]">
-          <LiveNumber value={perMonth} format={USD} />
-          <span className="text-[0.4em] text-muted tracking-normal">
-            {" "}
-            / month
+      <div className="mt-[clamp(20px,4vh,56px)] flex max-w-[640px] flex-col gap-7">
+        <output className="block">
+          <strong className="block font-display font-medium text-lamp text-sum tabular-nums">
+            <LiveNumber value={perMonth} format={USD} />
+          </strong>
+          <span className="mt-3 block text-body text-text">
+            {CALCULATOR.result}. That's{" "}
+            <LiveNumber value={perYear} format={USD} /> {CALCULATOR.year}.
           </span>
-        </strong>
-        <span className="text-[15px] text-muted">
-          That's <LiveNumber value={perYear} format={USD} /> a year.
-        </span>
-        <Button href="#contact" className="mt-3 self-start">
-          {CALCULATOR.cta}
-        </Button>
-      </output>
+        </output>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+          <Button href="#contact" size="lg">
+            {CALCULATOR.cta}
+          </Button>
+          <p className="max-w-[300px] text-[14px] text-muted leading-[1.5]">
+            {CALCULATOR.note}
+          </p>
+        </div>
+      </div>
     </>
   );
 }

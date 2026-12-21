@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Funnel_Display, Funnel_Sans, Martian_Mono } from "next/font/google";
+import { Funnel_Display, Funnel_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 import { Magnetic } from "@/components/layout/Magnetic";
 import { SITE } from "@/content/site";
@@ -19,12 +19,6 @@ const funnelSans = Funnel_Sans({
   variable: "--font-funnel-sans",
 });
 
-const martianMono = Martian_Mono({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-martian-mono",
-});
-
 export const metadata: Metadata = {
   metadataBase: new URL(env.NEXT_PUBLIC_SITE_URL),
   title: { default: SITE.title, template: `%s | ${SITE.name}` },
@@ -35,19 +29,12 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: "dark",
-  themeColor: "#070809",
+  themeColor: "#051017",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={cn(
-        funnelDisplay.variable,
-        funnelSans.variable,
-        martianMono.variable,
-      )}
-    >
+    <html lang="en" className={cn(funnelDisplay.variable, funnelSans.variable)}>
       <body>
         {children}
         <Magnetic />

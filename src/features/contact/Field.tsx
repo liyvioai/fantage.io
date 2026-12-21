@@ -22,7 +22,7 @@ type FieldProps = {
 );
 
 const CONTROL =
-  "w-full rounded-inner border bg-bg px-4 py-3 text-base text-text transition-colors focus-visible:border-emerald focus-visible:outline-offset-0";
+  "w-full rounded-inner border bg-paper px-4 py-3 text-base text-text transition-colors focus-visible:border-emerald focus-visible:outline-offset-0";
 
 /** A label, its input, and the message for a wrong value. The browser checks. */
 export function Field({
@@ -43,7 +43,7 @@ export function Field({
     required: true,
     "aria-invalid": invalid,
     "aria-describedby": invalid ? errorId : undefined,
-    className: cn(CONTROL, invalid ? "border-amber" : "border-quiet"),
+    className: cn(CONTROL, invalid ? "border-alert" : "border-field"),
     // Our own message replaces the browser's bubble.
     onInvalid: (event: FormEvent<Control>) => {
       event.preventDefault();
@@ -73,10 +73,7 @@ export function Field({
         <input {...shared} {...(rest as ComponentProps<"input">)} />
       )}
       {invalid && (
-        <p
-          id={errorId}
-          className="flex items-center gap-2 text-amber-soft text-sm"
-        >
+        <p id={errorId} className="flex items-center gap-2 text-alert text-sm">
           <Icon name="alert" size={14} strokeWidth={2.4} />
           {error}
         </p>

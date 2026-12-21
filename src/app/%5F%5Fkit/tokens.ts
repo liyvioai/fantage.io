@@ -1,52 +1,42 @@
 /** Expected values. The e2e tests check that the rendered tokens match them. */
-export const BRIEF_COLORS = [
-  { name: "bg", value: "#070809", use: "Page background", className: "bg-bg" },
+export const PAGE_COLORS = [
+  { name: "night", value: "#051017", use: "Night", className: "bg-night" },
   {
-    name: "band",
-    value: "#0A0D0D",
-    use: "Alternating section band",
-    className: "bg-band",
+    name: "night-2",
+    value: "#0B2029",
+    use: "Panels at night",
+    className: "bg-night-2",
   },
-  { name: "surface", value: "#0C0F10", use: "Cards", className: "bg-surface" },
+  { name: "mist", value: "#EDF3F2", use: "Day", className: "bg-mist" },
   {
-    name: "surface-2",
-    value: "#121817",
-    use: "Inner panels, image slots",
-    className: "bg-surface-2",
+    name: "mist-2",
+    value: "#DFE9E7",
+    use: "Panels by day",
+    className: "bg-mist-2",
   },
-  { name: "line", value: "#1A2020", use: "Card borders", className: "bg-line" },
   {
-    name: "line-soft",
-    value: "#151A1A",
-    use: "Section dividers",
-    className: "bg-line-soft",
+    name: "ink-deep",
+    value: "#0C2320",
+    use: "Headings by day",
+    className: "bg-ink-deep",
   },
-  { name: "text", value: "#F2F5F3", use: "Headings", className: "bg-text" },
   {
-    name: "text-body",
-    value: "#ECEFED",
-    use: "Body on dark",
-    className: "bg-text-body",
+    name: "viridian",
+    value: "#007358",
+    use: "Brand by day",
+    className: "bg-viridian",
   },
-  { name: "muted", value: "#A3ADA9", use: "Paragraphs", className: "bg-muted" },
-  { name: "dim", value: "#7E8A86", use: "Mono labels", className: "bg-dim" },
   {
-    name: "quiet",
-    value: "#66726E",
-    use: "Large type only, 30px and up",
-    className: "bg-quiet",
+    name: "lamp",
+    value: "#FFCF9A",
+    use: "Lamplight, missed messages",
+    className: "bg-lamp",
   },
   {
     name: "emerald",
     value: "#10B981",
-    use: "Brand, primary buttons",
+    use: "Primary buttons",
     className: "bg-emerald",
-  },
-  {
-    name: "emerald-2",
-    value: "#34D399",
-    use: "Eyebrows, stat numbers",
-    className: "bg-emerald-2",
   },
   {
     name: "mint",
@@ -60,15 +50,9 @@ export const BRIEF_COLORS = [
     use: "Text on emerald",
     className: "bg-ink",
   },
-  {
-    name: "amber",
-    value: "#F5A524",
-    use: "Without Fantage only",
-    className: "bg-amber",
-  },
 ] as const;
 
-export const DESIGN_COLORS = [
+export const CONTROL_COLORS = [
   { name: "nav", value: "#AEB7B4", use: "Ghost button", className: "bg-nav" },
   { name: "chip", value: "#C3CBC8", use: "Chip text", className: "bg-chip" },
   {
@@ -135,10 +119,10 @@ export const SHADOWS = [
 ] as const;
 
 export const EASINGS = [
-  { name: "out-soft", use: "Hovers, hero intro", className: "ease-out-soft" },
+  { name: "out-soft", use: "Hovers, steps", className: "ease-out-soft" },
   { name: "spring", use: "Magnetic spring-back", className: "ease-spring" },
   { name: "jelly", use: "Button wobble, chip pop", className: "ease-jelly" },
   { name: "thumb", use: "Switch slide", className: "ease-thumb" },
-  { name: "flow", use: "Dot on a flow line", className: "ease-flow" },
+  { name: "flow", use: "Line of a chain", className: "ease-flow" },
   { name: "slide", use: "Button arrow slide", className: "ease-slide" },
 ] as const;

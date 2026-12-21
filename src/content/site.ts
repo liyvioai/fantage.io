@@ -1,10 +1,10 @@
 export const SITE = {
   name: "Fantage",
   email: "hello@fantage.io",
-  tagline: "AI systems & custom software for growing businesses",
-  title: "Fantage: AI systems & custom software for growing businesses",
+  tagline: "Growth systems for ambitious businesses",
+  title: "Fantage: AI, apps and software that grow your profit",
   description:
-    "AI agents, automations, apps, websites and custom software that answer every customer, reach thousands more and run the busywork, so revenue keeps climbing.",
+    "Websites, AI agents, apps, automations and custom software, built as one system that brings customers in, lowers your costs and leaves more profit.",
 } as const;
 
 export const NAV = [
@@ -15,6 +15,11 @@ export const NAV = [
 ] as const;
 
 export const FOOTER_NAV = [...NAV, { label: "FAQ", href: "#faq" }] as const;
+
+export const FOOTER = {
+  statement: "The business is yours. We build the machine underneath.",
+  place: "Working remotely with businesses worldwide",
+} as const;
 
 export const LEGAL = [
   { label: "Privacy", href: "/privacy", placeholder: "[PRIVACY POLICY]" },

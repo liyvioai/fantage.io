@@ -37,8 +37,8 @@ export function NavLinks() {
           href={`/${href}`}
           aria-current={current === href ? "true" : undefined}
           className={cn(
-            "jelly rounded-pill px-[15px] py-[9px] text-[14.5px] hover:bg-white/8 hover:text-text",
-            current === href ? "bg-white/6 text-text" : "text-nav",
+            "jelly rounded-pill px-[15px] py-[9px] text-[14.5px] hover:bg-text/8 hover:text-text",
+            current === href ? "bg-text/10 text-text" : "text-text/85",
           )}
         >
           {label}

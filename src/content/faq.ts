@@ -1,8 +1,13 @@
+export const FAQ_INTRO = {
+  title: "Questions",
+  body: "Is yours not here? Write to us:",
+} as const;
+
 export const FAQ = [
   {
     question: "Can you build something custom?",
     answer:
-      "Yes. If it is a digital problem, from a WhatsApp AI to a mobile app or a full ERP, we build it.",
+      "Yes. If it is a digital problem, from an AI sales agent to a mobile app or a full ERP, we build it.",
   },
   {
     question: "How long does a build take?",

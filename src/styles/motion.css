@@ -8,8 +8,6 @@
   --ease-slide: cubic-bezier(0.6, 0, 0.2, 1);
 
   --animate-*: initial;
-  --animate-rise: rise 1.1s var(--ease-out-soft) both;
-  --animate-fade: fade 0.2s ease-out;
   --animate-appear: fade 0.4s ease-out;
   --animate-tick: tick 0.6s var(--ease-out-soft);
   --animate-pop: pop 0.65s var(--ease-jelly) both;
@@ -17,19 +15,7 @@
   --animate-thumb-off: thumb-off 0.75s var(--ease-thumb) both;
   --animate-pulse: pulse 1.6s ease-in-out infinite;
   --animate-invite: invite 1.6s ease-in-out infinite;
-  --animate-marquee: marquee 36s linear infinite;
-  --animate-flow: flow 2.4s var(--ease-flow) infinite;
-  --animate-bar: bar 2.2s ease-in-out infinite alternate;
-  --animate-dot: dot 1.2s infinite;
   --animate-spinner: spinner 0.8s linear infinite;
-
-  @keyframes rise {
-    from {
-      opacity: 0;
-      transform: translateY(26px);
-      filter: blur(10px);
-    }
-  }
 
   @keyframes fade {
     from {
@@ -100,34 +86,6 @@
     }
   }
 
-  @keyframes marquee {
-    to {
-      transform: translateX(-50%);
-    }
-  }
-
-  @keyframes flow {
-    from {
-      left: 0;
-    }
-    to {
-      left: calc(100% - 10px);
-    }
-  }
-
-  @keyframes bar {
-    from {
-      transform: scaleY(0.3);
-    }
-  }
-
-  @keyframes dot {
-    30% {
-      transform: translateY(-5px);
-      opacity: 1;
-    }
-  }
-
   @keyframes spinner {
     to {
       transform: rotate(360deg);
@@ -167,17 +125,6 @@
   100% {
     left: 130%;
     opacity: 0;
-  }
-}
-
-@keyframes reveal {
-  from {
-    opacity: 0;
-    transform: translateY(56px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
   }
 }
 
@@ -252,60 +199,6 @@
     &:hover::before {
       animation: sheen 0.85s ease-out;
     }
-  }
-}
-
-/* Scroll-driven. Browsers without scroll timelines show the final state at once. */
-@utility reveal {
-  animation: reveal linear both;
-  animation-timeline: view();
-  animation-range: entry 0% cover 26%;
-}
-
-@utility grow {
-  transform-origin: left;
-  animation: grow linear both;
-  animation-timeline: view();
-  animation-range: entry 15% cover 45%;
-}
-
-/* lib/cross-fade.ts fades only the elements that have a name of their own. */
-::view-transition {
-  pointer-events: none;
-}
-
-::view-transition-old(root) {
-  display: none;
-}
-
-::view-transition-new(root) {
-  animation: none;
-}
-
-::view-transition-group(*) {
-  animation-duration: 0.25s;
-}
-
-@keyframes footer-rise {
-  from {
-    transform: translateY(40px);
-  }
-}
-
-@utility footer-rise {
-  animation: footer-rise linear both;
-  animation-timeline: view();
-  animation-range: entry;
-}
-
-/* The bar at the top of the page. ScrollProgress.tsx covers browsers without scroll timelines. */
-@utility scroll-progress {
-  transform: scaleX(0);
-  transform-origin: left;
-
-  @supports (animation-timeline: scroll()) {
-    animation: grow linear both;
-    animation-timeline: scroll(root);
   }
 }
 

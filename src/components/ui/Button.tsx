@@ -106,7 +106,7 @@ export function Button({
         >
           <span
             className={cn(
-              "grid place-items-center rounded-full bg-ink text-text",
+              "grid place-items-center rounded-full bg-ink text-white",
               arrow.disc,
             )}
           >

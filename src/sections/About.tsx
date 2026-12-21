@@ -1,49 +1,57 @@
-import { Card } from "@/components/ui/Card";
-import { CheckItem } from "@/components/ui/CheckItem";
-import { Heading } from "@/components/ui/Heading";
-import { Section } from "@/components/ui/Section";
+import { Container } from "@/components/ui/Section";
 import { FOUNDERS } from "@/content/founders";
 import { ABOUT } from "@/content/home";
 
+/** Room for text on both sides of the island: as `panorama` in globals.css. */
+const PANORAMA = "(min-width: 1100px) and (min-aspect-ratio: 3/2)";
+
+/**
+ * The island as the company: one founder looks after the business on top, the
+ * other after the machine underneath. Each name points to its floor.
+ */
 export function About() {
   return (
-    <Section id="about" band>
-      <div className="flex flex-wrap items-start gap-14">
-        <div className="reveal flex min-w-0 flex-[1_1_300px] flex-col gap-6 md:flex-[1_1_400px]">
-          <Heading
-            eyebrow={ABOUT.eyebrow}
-            title={ABOUT.title}
-            accent={ABOUT.accent}
-            className="gap-6"
-          />
-          <p className="max-w-[520px] text-[19px] text-muted leading-[1.6]">
-            {ABOUT.sub}
-          </p>
-          <ul className="flex flex-col gap-3 text-base text-soft">
-            {ABOUT.points.map((point) => (
-              <CheckItem key={point}>{point}</CheckItem>
-            ))}
-          </ul>
+    <section id="about" className="relative overflow-hidden panorama:min-h-svh">
+      <picture>
+        <source media={PANORAMA} srcSet="/hero/island-day-wide.avif" />
+        <img
+          src="/hero/island-day.avif"
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="island-picture inset-0 w-full object-cover aspect-square max-h-[72svh] panorama:aspect-auto panorama:max-h-none panorama:absolute panorama:h-full"
+        />
+      </picture>
+      <Container className="relative grid panorama:max-w-[1680px] gap-y-10 pb-section panorama:pb-0 panorama:min-h-svh panorama:grid-cols-[minmax(0,1fr)_68svh_minmax(0,1fr)] panorama:gap-x-[2.5vw]">
+        <div className="self-center">
+          <h2 className="text-balance font-display font-medium text-h2">
+            {ABOUT.title}
+          </h2>
+          <p className="mt-6 max-w-[400px] text-body">{ABOUT.sub}</p>
         </div>
-        <div className="grid min-w-0 flex-[1.2_1_300px] grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-5 md:flex-[1.2_1_520px]">
-          {FOUNDERS.map(({ name, role, body, photo }) => (
-            <Card key={name} className="reveal flex flex-col gap-[18px] p-3.5">
-              <div className="grid aspect-4/5 w-full place-items-center rounded-inner bg-surface-2 text-dim text-sm">
-                {photo}
-              </div>
-              <div className="flex flex-col gap-1.5 px-2.5 pb-2.5">
-                <h3 className="font-display font-semibold text-[26px] leading-[1.25] tracking-[-0.02em]">
-                  {name}
-                </h3>
-                <p className="font-mono text-emerald-2 text-eyebrow uppercase tracking-[0.08em]">
-                  {role}
-                </p>
-                <p className="mt-1.5 text-muted leading-[1.6]">{body}</p>
-              </div>
-            </Card>
+        <div className="flex flex-col gap-9 panorama:col-start-3 panorama:gap-0">
+          {FOUNDERS.map(({ name, role, body }, index) => (
+            <article
+              key={name}
+              className={
+                index === 0
+                  ? "founder panorama:mt-[25svh]"
+                  : "founder panorama:mt-[12svh]"
+              }
+            >
+              <h3 className="font-display font-medium text-[clamp(26px,2.2vw,36px)] leading-[1.08] tracking-[-0.03em]">
+                {name}
+              </h3>
+              <p className="mt-1.5 font-medium text-[16.5px] text-viridian">
+                {role}
+              </p>
+              <p className="mt-2.5 max-w-[340px] text-[16.5px] leading-[1.55]">
+                {body}
+              </p>
+            </article>
           ))}
         </div>
-      </div>
-    </Section>
+      </Container>
+    </section>
   );
 }

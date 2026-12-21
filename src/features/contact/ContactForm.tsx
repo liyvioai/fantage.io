@@ -30,7 +30,7 @@ function Sent() {
       <span className="grid size-14 place-items-center rounded-full bg-emerald text-ink">
         <Icon name="check" size={26} strokeWidth={2.4} />
       </span>
-      <h3 className="font-display font-semibold text-[28px]">
+      <h3 className="font-display font-medium text-step text-text">
         {CONTACT_FORM.success.title}
       </h3>
       <p className="max-w-[420px] text-muted leading-[1.6]">
@@ -97,7 +97,7 @@ export function ContactForm({ botProtection }: { botProtection: boolean }) {
       <Field
         {...field("problem")}
         multiline
-        rows={4}
+        rows={3}
         maxLength={2000}
         className="md:col-span-2"
       />
@@ -118,7 +118,7 @@ export function ContactForm({ botProtection }: { botProtection: boolean }) {
         >
           {CONTACT_FORM.submit}
         </Button>
-        <p aria-live="polite" className="text-[15px] text-amber-soft">
+        <p aria-live="polite" className="text-[15px] text-alert">
           {sending && <span className="sr-only">{CONTACT_FORM.sending}</span>}
           {!sending && state.status === "failed" && (
             <>

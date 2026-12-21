@@ -11,35 +11,15 @@ export function Container({ className, children }: ContainerProps) {
   );
 }
 
-type SectionProps = {
-  id?: string;
-  /** Full-width band with a slightly lighter background and hairlines. */
-  band?: boolean;
-  /** Continues the section above, so it has no top padding of its own. */
-  joined?: boolean;
-  className?: string;
-  children: ReactNode;
-};
+type SectionProps = { id: string; className?: string; children: ReactNode };
 
-export function Section({
-  id,
-  band = false,
-  joined = false,
-  className,
-  children,
-}: SectionProps) {
+/** Fills the screen on a computer, with its content in the middle. */
+export function Section({ id, className, children }: SectionProps) {
   return (
-    <section
-      id={id}
-      className={cn(
-        band && "border-line-soft border-y bg-band",
-        joined && "scroll-mt-28",
-      )}
-    >
+    <section id={id}>
       <Container
         className={cn(
-          "flex flex-col pb-section",
-          !joined && "pt-section",
+          "flex flex-col justify-center py-section desk:min-h-svh desk:pb-[clamp(44px,7vh,110px)]",
           className,
         )}
       >

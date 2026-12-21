@@ -1,5 +1,4 @@
 export const NOT_FOUND = {
-  eyebrow: "404",
   title: "This page doesn't exist.",
   body: "The link may be old, or the address has a typo.",
   action: "Back to the homepage",
@@ -13,6 +12,6 @@ export const CRASHED = {
 
 /** `body` is a placeholder until the real text is written. */
 export const LEGAL_PAGES = {
-  privacy: { eyebrow: "Legal", title: "Privacy", body: "[PRIVACY POLICY]" },
-  terms: { eyebrow: "Legal", title: "Terms", body: "[TERMS]" },
+  privacy: { title: "Privacy", body: "[PRIVACY POLICY]" },
+  terms: { title: "Terms", body: "[TERMS]" },
 } as const;
