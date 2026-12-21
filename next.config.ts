@@ -1,8 +1,11 @@
+import { withBotId } from "botid/next/config";
 import type { NextConfig } from "next";
+import { securityHeaders } from "./src/lib/security-headers";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  poweredByHeader: false,
   reactCompiler: true,
   turbopack: {
     rules: {
@@ -12,6 +15,15 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  headers: async () => [
+    {
+      source: "/:path*",
+      headers: securityHeaders({
+        posthogHost: process.env.NEXT_PUBLIC_POSTHOG_HOST,
+        tagManager: process.env.NEXT_PUBLIC_GTM_ID,
+      }),
+    },
+  ],
 };
 
-export default nextConfig;
+export default withBotId(nextConfig);
