@@ -30,6 +30,9 @@ const toAvif = async (png: Buffer, maxKB: number) => {
   throw new Error(`Cannot get the poster below ${maxKB} KB`);
 };
 
+/** The scene behind the share image, which cannot read AVIF. */
+const SHARE_SCENE = "src/app/share-scene.jpg";
+
 const { CHROMIUM_PATH } = process.env;
 const browser = await chromium.launch({
   args: ["--use-angle=d3d11", "--ignore-gpu-blocklist", "--enable-gpu"],
@@ -60,6 +63,12 @@ for (const { name, width, height, scale, maxKB } of POSTERS) {
   const file = `${FOLDER}/poster-${name}.avif`;
   await writeFile(file, avif);
   console.log(file, `${Math.round(avif.length / 1024)} KB`, `q${quality}`);
+  if (name === "1440") {
+    await sharp(png)
+      .resize(1200, 630, { position: "right" })
+      .jpeg({ quality: 82 })
+      .toFile(SHARE_SCENE);
+  }
   await page.close();
 }
 await browser.close();

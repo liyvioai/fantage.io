@@ -1,5 +1,12 @@
+/** The mark: also used by the share image. */
+export const MARK = {
+  green:
+    "M0 13.3H77.14L69.44 26.62H23L30.69 39.94H61.76L54.06 53.27H38.38L46.22 66.84L38.68 79.91Z",
+  grey: "M23.22 0H100.42L92.73 13.3H30.91ZM38.6 26.65H85.04L77.35 39.97H46.29ZM53.98 53.29H69.66L61.82 66.87Z",
+};
+
 /** Shapes traced from the vectors in the brand guide. */
-const LETTERS = [
+export const LETTERS = [
   "M120.1 37.6L138 37.6L138 43L120.1 43ZM109.4 57.7L109.4 22.3L139.4 22.3L139.4 28.5L115.5 28.5L115.5 57.7Z",
   "M175.9 57.7L170.6 48.8L153.8 48.8L156.8 43.8L167.6 43.8L159.7 30.5L143.7 57.7L136.6 57.7L157 23.8C157.7 22.6 158.6 21.8 160 21.8C161.3 21.8 162.2 22.6 163 23.8L183.4 57.7Z",
   "M192.9 31.8L192.9 57.7L187 57.7L187 25.5C187 23.3 188.2 21.8 190.2 21.8C191.1 21.8 191.9 22.2 192.8 23.1L217.8 47.9L217.8 22L223.7 22L223.7 54.4C223.7 56.8 222.4 58.1 220.6 58.1C219.6 58.1 218.7 57.7 217.8 56.8Z",
@@ -18,14 +25,8 @@ export function Logo({ className }: { className?: string }) {
       viewBox="0 0 376.4 80"
       className={className}
     >
-      <path
-        className="fill-logo-green"
-        d="M0 13.3H77.14L69.44 26.62H23L30.69 39.94H61.76L54.06 53.27H38.38L46.22 66.84L38.68 79.91Z"
-      />
-      <path
-        className="fill-logo-grey"
-        d="M23.22 0H100.42L92.73 13.3H30.91ZM38.6 26.65H85.04L77.35 39.97H46.29ZM53.98 53.29H69.66L61.82 66.87Z"
-      />
+      <path className="fill-logo-green" d={MARK.green} />
+      <path className="fill-logo-grey" d={MARK.grey} />
       <path className="fill-logo-grey" d={LETTERS} />
     </svg>
   );

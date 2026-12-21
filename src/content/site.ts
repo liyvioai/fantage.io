@@ -2,6 +2,7 @@ export const SITE = {
   name: "Fantage",
   email: "hello@fantage.io",
   tagline: "AI systems & custom software for growing businesses",
+  title: "Fantage: AI systems & custom software for growing businesses",
   description:
     "AI agents, automations, apps, websites and custom software that answer every customer, reach thousands more and run the busywork, so revenue keeps climbing.",
 } as const;
