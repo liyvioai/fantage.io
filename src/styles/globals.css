@@ -26,7 +26,6 @@
   --color-night-2: #0b2029;
   --color-mist: #edf3f2;
   --color-mist-2: #dfe9e7;
-  --color-paper: #ffffff;
   --color-ink-deep: #0c2320;
   --color-viridian: #007358;
   --color-lamp: #ffcf9a;
@@ -34,16 +33,16 @@
   --color-pane: #005f48;
   --color-field: #7c918c;
   --color-alert: #a34a1c;
-  /* The bakery in the website example */
-  --color-oven: #f7e3cb;
-  --color-crust: #6b2f14;
-  --color-loaf: #c9793a;
-  --color-crumb: #f1c58b;
-  /* The steps between white and viridian */
-  --color-stair-2: #d3e6e0;
-  --color-stair-3: #a9d2c5;
   --color-gain: #6ee7b7;
   --color-loss: #ffcf9a;
+
+  /* The page, a panel on it, a tint of it, and what stands out. These follow
+     the theme: see `themed` below. */
+  --color-page: var(--color-night);
+  --color-raised: var(--color-night-2);
+  --color-wash: rgb(255 255 255 / 0.07);
+  --color-accent: var(--color-mint);
+  --color-money: var(--color-lamp);
 
   /* Text */
   --color-text: #f2f5f3;
@@ -53,7 +52,6 @@
 
   /* Brand */
   --color-emerald: #10b981;
-  --color-emerald-2: #34d399;
   --color-mint: #6ee7b7;
   --color-ink: #04110b;
   --color-amber: #f5a524;
@@ -139,7 +137,6 @@
   --shadow-window:
     0 1px 2px rgb(12 35 32 / 0.06), 0 14px 34px rgb(12 35 32 / 0.09);
   --shadow-float: 0 40px 90px rgb(3 12 16 / 0.35);
-  --shadow-console: 0 24px 60px rgb(0 0 0 / 0.5);
   --shadow-switch: 0 0 34px rgb(16 185 129 / 0.22);
   --shadow-thumb:
     inset 0 -3px 8px rgb(0 0 0 / 0.18), 0 6px 22px rgb(16 185 129 / 0.45);
@@ -215,6 +212,20 @@
   --color-gain: var(--color-viridian);
   --color-loss: #a34a1c;
   --color-logo-grey: #1d3531;
+  --color-page: var(--color-mist);
+  --color-raised: var(--color-white);
+  --color-wash: rgb(12 35 32 / 0.07);
+  --color-accent: var(--color-viridian);
+  --color-money: #8a5a00;
+  --color-field: #7c918c;
+  --color-alert: #a34a1c;
+  --dot: #6b8a83;
+  --dot-accent: #008265;
+  --dot-money: #d08a10;
+  --pane-fill: rgb(255 255 255 / 0.42);
+  --pane-line: rgb(255 255 255 / 0.65);
+  --pane-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7), 0 16px 44px rgb(12 35 32 / 0.1);
   color-scheme: light;
   color: var(--color-text-body);
 
@@ -232,12 +243,46 @@
   --color-gain: #6ee7b7;
   --color-loss: var(--color-lamp);
   --color-logo-grey: #dddddd;
+  --color-page: var(--color-night);
+  --color-raised: var(--color-night-2);
+  --color-wash: rgb(255 255 255 / 0.07);
+  --color-accent: var(--color-mint);
+  --color-money: var(--color-lamp);
+  --color-field: #6d868b;
+  --color-alert: #ffb48f;
+  --dot: #55747b;
+  --dot-accent: #34d399;
+  --dot-money: #ffcf9a;
+  --pane-fill: rgb(9 30 38 / 0.34);
+  --pane-line: rgb(255 255 255 / 0.17);
+  --pane-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.16), 0 16px 44px rgb(3 12 16 / 0.18);
   color-scheme: dark;
   color: var(--color-text-body);
 
   :focus-visible {
     outline-color: var(--color-mint);
   }
+}
+
+/* The visitor's choice: day, or night. */
+@utility themed {
+  @apply day;
+
+  :root[data-theme="dark"] & {
+    @apply night;
+  }
+}
+
+/* On the brand's green, in both themes. */
+@utility brand {
+  @apply night;
+  --color-text: var(--color-white);
+  --color-text-body: var(--color-white);
+  --color-muted: #d9eee8;
+  --color-line: rgb(255 255 255 / 0.24);
+  --color-page: var(--color-viridian);
+  --dot: rgb(255 255 255);
 }
 
 @utility glass {
@@ -260,22 +305,84 @@
     box-shadow 0.5s ease;
 
   [data-scrolled] > & {
-    max-width: 812px;
-    border-color: rgb(255 255 255 / 0.17);
-    background-color: rgb(9 30 38 / 0.34);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.16),
-      0 16px 44px rgb(3 12 16 / 0.18);
+    max-width: 960px;
+    border-color: var(--pane-line);
+    background-color: var(--pane-fill);
+    box-shadow: var(--pane-shadow);
     backdrop-filter: blur(20px) saturate(170%);
   }
+}
 
-  .day[data-scrolled] > & {
-    border-color: rgb(255 255 255 / 0.65);
-    background-color: rgb(255 255 255 / 0.4);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.7),
-      0 16px 44px rgb(12 35 32 / 0.1);
+/* The button for the theme comes in once the film is over. Until then the
+   page has its own time of day. */
+.theme-toggle {
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s,
+    margin-right 0.5s var(--ease-slide),
+    scale 0.5s var(--ease-spring);
+
+  :root:has(#top) .site-nav:not([data-past-film]) & {
+    visibility: hidden;
+    margin-right: -50px;
+    opacity: 0;
+    scale: 0.4;
   }
+
+  & svg {
+    grid-area: 1 / 1;
+    transition:
+      rotate 0.6s var(--ease-spring),
+      scale 0.4s ease;
+  }
+
+  &[aria-checked="false"] svg:last-child,
+  &[aria-checked="true"] svg:first-child {
+    rotate: 90deg;
+    scale: 0;
+  }
+}
+
+/* On a phone the letters of the logo make room for it. */
+.site-nav .logo-letters {
+  transition: opacity 0.3s ease;
+
+  @media (max-width: 900px) {
+    :is([data-past-film], :root:not(:has(#top)) *) & {
+      opacity: 0;
+    }
+  }
+}
+
+.site-nav .logo {
+  @media (max-width: 900px) {
+    :is([data-past-film], :root:not(:has(#top)) *) & {
+      margin-right: -84px;
+    }
+  }
+}
+
+/* The new theme spreads over the page from the button. */
+::view-transition-old(root) {
+  animation: none;
+}
+
+::view-transition-new(root) {
+  animation: spread 0.75s var(--ease-slide);
+}
+
+@keyframes spread {
+  from {
+    clip-path: circle(0 at var(--from));
+  }
+  to {
+    clip-path: circle(150% at var(--from));
+  }
+}
+
+/* The film ends in a white sky. This turns it into the page below. */
+.horizon {
+  background: linear-gradient(transparent, var(--color-page) 82%);
 }
 
 /* One hour after the other, along the bottom of the film. */
@@ -317,6 +424,13 @@
   }
 }
 
+/* Without scripts it stays dusk, and the words of the morning are dark. */
+@media (scripting: none) {
+  .chapter.day {
+    background: var(--color-mist);
+  }
+}
+
 /* The words of a chapter come in with it, stand still, and leave with it. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
@@ -354,6 +468,58 @@
   }
 }
 
+/* A name for a part of the shape that the dots take. */
+.dot-label {
+  position: absolute;
+  bottom: 6px;
+  transform: translateX(-50%);
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background-color: color-mix(in srgb, var(--color-page) 72%, transparent);
+  color: var(--color-text);
+  font-weight: 500;
+  font-size: 14.5px;
+  white-space: nowrap;
+}
+
+/* The row of stages: only while the dots are there to follow it. */
+.system-steps {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.4s ease,
+    visibility 0.4s;
+
+  [data-ready][data-now]:not([data-now="0"]) & {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  & a::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    margin-right: 9px;
+    border-radius: 50%;
+    background-color: currentColor;
+    opacity: 0.45;
+    transition:
+      opacity 0.3s ease,
+      scale 0.4s var(--ease-spring),
+      background-color 0.3s ease;
+
+    @media (max-width: 767px) {
+      display: none;
+    }
+  }
+
+  & a[aria-current]::before {
+    background-color: var(--dot-accent);
+    opacity: 1;
+    scale: 1.7;
+  }
+}
+
 /* The six systems share one place. The one in front of the camera shows. */
 .machine {
   grid-area: 1 / 1;
@@ -368,71 +534,6 @@
     transform: none;
     transition-duration: 0.45s;
     transition-delay: 0.15s;
-  }
-}
-
-/* An answer that opens under its question. */
-.unfold {
-  display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  transition:
-    grid-template-rows 0.45s var(--ease-slide),
-    opacity 0.3s ease;
-
-  & > * {
-    overflow: hidden;
-    min-height: 0;
-  }
-
-  &[data-open="true"] {
-    grid-template-rows: 1fr;
-    opacity: 1;
-  }
-}
-
-/* The example systems play their steps one after the other when they open. */
-.step {
-  animation: step 0.6s var(--ease-out-soft) var(--at, 0s) both;
-}
-
-.fill {
-  transform-origin: left;
-  animation: grow 0.9s var(--ease-out-soft) var(--at, 0s) both;
-}
-
-.chain::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 27px;
-  left: 0;
-  width: 2px;
-  background-color: var(--color-viridian);
-  transform-origin: top;
-  animation: chain 1.7s var(--ease-flow) 0.3s both;
-}
-
-.chain > li::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: -28px;
-  width: 28px;
-  height: 2px;
-  background-color: var(--color-viridian);
-}
-
-@keyframes step {
-  from {
-    opacity: 0;
-    transform: translateY(12px) scale(0.98);
-  }
-}
-
-@keyframes chain {
-  from {
-    transform: scaleY(0);
   }
 }
 
@@ -477,58 +578,67 @@
   }
 }
 
-/* The photo of the sky ends in the colour of the night below it. */
-.sky {
-  mask-image: linear-gradient(#000 62%, transparent);
-}
-
-/* The vault fades into the night where the words are. */
-.vault-picture {
-  mask-image: linear-gradient(#000 55%, transparent);
-
-  @media (min-width: 901px) and (min-aspect-ratio: 6 / 5) {
-    mask-image: linear-gradient(90deg, transparent 30%, #000 72%);
-  }
-}
-
-/* The island floats in the page: its sky has no edges. */
-.island-picture {
-  mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
-}
-
-/* draw-skyline.ts reads its colours from here. */
+/* sketch/skyline.ts reads its colours from here. */
 .skyline {
   --wall: var(--color-viridian);
   --pane: var(--color-pane);
   --light: var(--color-lamp);
 }
 
-/* A stack of coins, one tile per coin. */
-.coins {
-  --coin: clamp(9px, 1.75vh, 15px);
-  height: calc(var(--coin) * var(--coins));
+/* An area made of dots, like the crowd they stand for. */
+.dotted {
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 14' preserveAspectRatio='none'%3E%3Crect y='1' width='60' height='12' rx='5' fill='%23dca545'/%3E%3Crect x='3' y='2.4' width='54' height='2.6' rx='1.3' fill='%23ffe2a4'/%3E%3Crect x='2' y='10' width='56' height='2.6' rx='1.3' fill='%23a87422'/%3E%3C/svg%3E")
-    bottom / 100% var(--coin) repeat-y;
+    radial-gradient(circle, currentColor 2.6px, transparent 3.1px) 50% 100% /
+    13px 13px;
+  mask-image: linear-gradient(#000 30%, rgb(0 0 0 / 0.25));
+  transition:
+    clip-path 0.8s var(--ease-slide),
+    color 0.5s ease;
 }
 
+.result-line path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  transition:
+    d 0.8s var(--ease-slide),
+    color 0.5s ease;
+}
+
+/* Each step of our work lights up as the page reaches it. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .coins {
-      animation: stack linear both;
+    .lights-up {
+      animation: light-up linear both;
       animation-timeline: view();
-      animation-range: entry calc(20% + var(--month) * 4%) entry
-        calc(110% + var(--month) * 7%);
+      animation-range: entry 90% cover 34%;
+    }
+
+    .struck {
+      animation: strike linear both;
+      animation-timeline: view();
+      animation-range: cover 26% cover 42%;
     }
   }
 }
 
-@keyframes stack {
+.struck {
+  background:
+    linear-gradient(var(--color-loss), var(--color-loss)) 0 56% / 100% 1.5px
+    no-repeat;
+}
+
+@keyframes light-up {
   from {
-    clip-path: inset(100% 0 0);
+    opacity: 0.22;
   }
-  to {
-    clip-path: inset(0);
+}
+
+@keyframes strike {
+  from {
+    background-size: 0 1.5px;
   }
 }
 
@@ -554,23 +664,6 @@
   @media (hover: hover) {
     :is(a, button):hover > & > span {
       transform: translateY(-100%);
-    }
-  }
-}
-
-/* A line from each founder to their floor of the island. */
-.founder {
-  position: relative;
-
-  @media (min-width: 1100px) and (min-aspect-ratio: 3 / 2) {
-    &::before {
-      content: "";
-      position: absolute;
-      top: 18px;
-      right: calc(100% + 16px);
-      width: 4.5vw;
-      height: 1px;
-      background-color: var(--color-text);
     }
   }
 }

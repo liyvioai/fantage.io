@@ -1,11 +1,11 @@
 import { cacheLife } from "next/cache";
 import type { ReactNode } from "react";
+import { Sketch } from "@/components/sketch/Sketch";
 import { Button } from "@/components/ui/Button";
 import { Wordmark } from "@/components/ui/Logo";
 import { Container } from "@/components/ui/Section";
 import { CONSENT } from "@/content/consent";
 import { FOOTER, FOOTER_NAV, LEGAL, PRIMARY_CTA, SITE } from "@/content/site";
-import { Skyline } from "./Skyline";
 
 async function Year() {
   "use cache";
@@ -35,9 +35,12 @@ function Column({ label, children }: { label: string; children: ReactNode }) {
 /** `cookieSettings` is for sites that set cookies which need a yes. */
 export function Footer({ cookieSettings }: { cookieSettings: boolean }) {
   return (
-    <footer data-tone="night" className="night overflow-hidden bg-night">
-      <Skyline className="skyline block h-[clamp(190px,33vh,330px)] w-full" />
-      <div className="bg-viridian text-white">
+    <footer data-tone="theme" className="themed overflow-hidden bg-page">
+      <Sketch
+        name="skyline"
+        className="skyline block h-[clamp(190px,33vh,330px)] w-full"
+      />
+      <div data-tone="night" className="brand bg-viridian text-white">
         <Container className="pt-8">
           <div className="grid grid-cols-2 gap-x-10 gap-y-12 desk:grid-cols-[minmax(0,2.3fr)_1fr_1fr]">
             <div className="max-desk:col-span-2">

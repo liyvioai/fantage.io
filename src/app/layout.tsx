@@ -5,6 +5,7 @@ import { Magnetic } from "@/components/layout/Magnetic";
 import { SITE } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { env } from "@/lib/env";
+import { RESTORE_THEME } from "@/lib/theme";
 import "@/styles/globals.css";
 
 const funnelDisplay = Funnel_Display({
@@ -34,7 +35,17 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={cn(funnelDisplay.variable, funnelSans.variable)}>
+    <html
+      lang="en"
+      className={cn(funnelDisplay.variable, funnelSans.variable)}
+      suppressHydrationWarning
+    >
+      <head>
+        <script
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: our own constant
+          dangerouslySetInnerHTML={{ __html: RESTORE_THEME }}
+        />
+      </head>
       <body>
         {children}
         <Magnetic />

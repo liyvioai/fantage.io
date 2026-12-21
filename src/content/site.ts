@@ -2,15 +2,16 @@ export const SITE = {
   name: "Fantage",
   email: "hello@fantage.io",
   tagline: "Growth systems for ambitious businesses",
-  title: "Fantage: AI, apps and software that grow your profit",
+  title: "Fantage: go-to-market, AI and software that grow your profit",
   description:
-    "Websites, AI agents, apps, automations and custom software, built as one system that brings customers in, lowers your costs and leaves more profit.",
+    "Go-to-market strategy, marketing, websites, AI agents, apps and custom software, built as one system that brings customers in and leaves more profit.",
 } as const;
 
 export const NAV = [
-  { label: "What we build", href: "#build" },
-  { label: "How it works", href: "#how" },
+  { label: "What we build", href: "#system" },
+  { label: "Go-to-market", href: "#gtm" },
   { label: "Results", href: "#results" },
+  { label: "How it works", href: "#how" },
   { label: "About", href: "#about" },
 ] as const;
 

@@ -10,7 +10,7 @@ export function Booking() {
   return (
     <div
       id="booking"
-      className="day w-full scroll-mt-28 overflow-hidden rounded-panel bg-paper shadow-float"
+      className="w-full scroll-mt-28 overflow-hidden rounded-panel bg-raised"
     >
       {link ? <BookingCalendar link={link} fallback={form} /> : form}
     </div>

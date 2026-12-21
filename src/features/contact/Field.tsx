@@ -22,7 +22,7 @@ type FieldProps = {
 );
 
 const CONTROL =
-  "w-full rounded-inner border bg-paper px-4 py-3 text-base text-text transition-colors focus-visible:border-emerald focus-visible:outline-offset-0";
+  "w-full rounded-inner border bg-transparent px-4 py-3 text-base text-text transition-colors focus-visible:border-emerald focus-visible:outline-offset-0";
 
 /** A label, its input, and the message for a wrong value. The browser checks. */
 export function Field({

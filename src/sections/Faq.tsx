@@ -15,7 +15,7 @@ export function Faq() {
             {FAQ_INTRO.body}{" "}
             <a
               href={`mailto:${SITE.email}`}
-              className="text-viridian underline decoration-viridian/35 underline-offset-[5px] hover:decoration-viridian"
+              className="text-accent underline decoration-accent/35 underline-offset-[5px] hover:decoration-accent"
             >
               {SITE.email}
             </a>

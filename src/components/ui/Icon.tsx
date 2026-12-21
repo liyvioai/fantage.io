@@ -12,6 +12,13 @@ const PATHS = {
   "arrow-right": <path d="M5 12h14M13 6l6 6-6 6" />,
   "arrow-down": <path d="M12 5v13M6 12l6 6 6-6" />,
   plus: <path d="M12 5v14M5 12h14" />,
+  sun: (
+    <>
+      <circle cx="12" cy="12" r="4.2" />
+      <path d="M12 3v1.6M12 19.4V21M3 12h1.6M19.4 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1" />
+    </>
+  ),
+  moon: <path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z" />,
   menu: <path d="M4 8h16M4 16h16" />,
   close: <path d="M6 6l12 12M18 6L6 18" />,
   restaurant: (

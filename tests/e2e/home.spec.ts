@@ -1,6 +1,8 @@
-import { expect, test } from "@playwright/test";
-import { BUILD } from "@/content/home";
+import { expect, type Locator, type Page, test } from "@playwright/test";
+import { RESULTS } from "@/content/home";
 import { NIGHT } from "@/content/journey";
+import { LAUNCH, WEEKS } from "@/content/launch";
+import { STAGES } from "@/content/system";
 
 /** Pictures instead of the 3D scene, so the tests also run without a GPU. */
 test.beforeEach(async ({ page }) => {
@@ -23,10 +25,10 @@ test("every section fits on a laptop screen", async ({ page, isMobile }) => {
   test.skip(isMobile, "Phones scroll");
   await page.setViewportSize({ width: 1536, height: 730 });
   for (const id of [
-    "build",
+    "gtm",
     "calculator",
-    "how",
     "results",
+    "how",
     "about",
     "faq",
     "contact",
@@ -36,21 +38,57 @@ test("every section fits on a laptop screen", async ({ page, isMobile }) => {
   }
 });
 
+const SOON = { timeout: 1000 };
+
+/** Tries again until the code of a section has loaded and answers. */
+const whenLive = (attempt: () => Promise<void>) => expect(attempt).toPass();
+
+/** Playwright scrolls the page when it clicks a button that is still moving. */
+const settled = (button: Locator) =>
+  button.evaluate((element) =>
+    Promise.all(
+      element.getAnimations({ subtree: true }).map(({ finished }) => finished),
+    ).then(() => {}),
+  );
+
+/** Puts the top of a section at the top of the screen. */
+const jumpTo = (page: Page, id: string) =>
+  page.evaluate(
+    (id) =>
+      document.getElementById(id)?.scrollIntoView({ behavior: "instant" }),
+    id,
+  );
+
 test("the header is clear at the top, then glass that fits the page", async ({
   page,
 }) => {
   const header = page.locator("header.site-nav");
   await expect(header).not.toHaveAttribute("data-scrolled");
-  await page.locator("#how").scrollIntoViewIfNeeded();
-  await page.evaluate(() =>
-    document.querySelector("#how")?.scrollIntoView({ behavior: "instant" }),
-  );
+  await jumpTo(page, "how");
   await expect(header).toHaveAttribute("data-scrolled");
-  await expect(header).toHaveClass(/\bday\b/);
-  await page.evaluate(() =>
-    document.querySelector("#contact")?.scrollIntoView({ behavior: "instant" }),
-  );
-  await expect(header).not.toHaveClass(/\bday\b/);
+  await expect(header).toHaveClass(/\bthemed\b/);
+  await jumpTo(page, "calculator");
+  await expect(header).not.toHaveClass(/\bthemed\b/);
+});
+
+test("the theme button comes after the film, and remembers the choice", async ({
+  page,
+}) => {
+  const theme = page.getByRole("switch", { name: "Dark theme" });
+  await expect(theme).toBeHidden();
+  await jumpTo(page, "system");
+  await expect(theme).toBeVisible();
+  await expect(theme).not.toBeChecked();
+  await settled(theme);
+  await theme.click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await jumpTo(page, "system");
+  await expect(theme).toBeChecked();
+  await settled(theme);
+  await theme.click();
+  await expect(page.locator("html")).not.toHaveAttribute("data-theme", "dark");
 });
 
 test("the switch turns profit into loss and back", async ({ page }) => {
@@ -69,18 +107,48 @@ test("the switch turns profit into loss and back", async ({ page }) => {
   await expect(kept).toHaveClass(/text-gain/);
 });
 
-test("each goal shows what we would build for it", async ({ page }) => {
-  for (const { label, build } of BUILD.goals) {
-    await page.getByRole("button", { name: label, exact: true }).click();
-    await expect(page.getByText(build)).toBeVisible();
+test("every stage of the system says what we build", async ({ page }) => {
+  for (const { id, title, builds } of STAGES) {
+    const stage = page.locator(`#${id}`);
+    await expect(stage.getByRole("heading", { name: title })).toBeAttached();
+    await expect(stage.getByRole("listitem")).toHaveCount(builds.length);
+  }
+});
+
+test("the launch plan shows the week the visitor picks", async ({ page }) => {
+  const plan = page.locator("#gtm");
+  const week = WEEKS[8];
+  await plan.scrollIntoViewIfNeeded();
+  await whenLive(async () => {
+    await plan.getByLabel(LAUNCH.slider).fill("8");
+    await plan.getByLabel(LAUNCH.slider).fill("9");
+    await expect(plan.getByText(week?.news ?? "")).toBeVisible(SOON);
+  });
+  await expect(plan).toContainText(`Search ${week?.split?.[0]}%`);
+});
+
+test("the results show what the visitor asks for", async ({ page }) => {
+  const results = page.locator("#results");
+  await results.scrollIntoViewIfNeeded();
+  for (const { name, unit } of RESULTS.measures) {
+    const button = results.getByRole("button", { name });
+    await whenLive(async () => {
+      await button.click();
+      await expect(button).toHaveAttribute("aria-pressed", "true", SOON);
+    });
+    await expect(results).toContainText(unit);
   }
 });
 
 test("the calculator follows its sliders", async ({ page }) => {
   const result = page.locator("#calculator output");
   await expect(result).toContainText("$7,200");
-  await page.getByLabel("Lost on the way").fill("80");
-  await expect(page.locator("#calculator")).toContainText("80%");
+  await result.scrollIntoViewIfNeeded();
+  await whenLive(async () => {
+    await page.getByLabel("Lost on the way").fill("40");
+    await page.getByLabel("Lost on the way").fill("80");
+    await expect(page.locator("#calculator")).toContainText("80%", SOON);
+  });
 });
 
 test("an empty form names what is missing", async ({ page }) => {

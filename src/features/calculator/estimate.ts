@@ -5,6 +5,7 @@ const LEADS_PER_CUSTOMER = 5;
 
 export function estimate({ leads, percent, value }: LeadInputs) {
   const lost = Math.round((leads * percent) / 100);
+  const won = Math.round(lost / LEADS_PER_CUSTOMER);
   const perMonth = (lost / LEADS_PER_CUSTOMER) * value;
-  return { lost, perMonth, perYear: perMonth * 12 };
+  return { lost, won, perMonth, perYear: perMonth * 12 };
 }

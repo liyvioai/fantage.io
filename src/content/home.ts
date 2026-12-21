@@ -1,64 +1,3 @@
-/** Each goal, and the system we would build for it. */
-export const BUILD = {
-  title: "What should grow first?",
-  sub: "Pick a goal. This is what we'd build for it.",
-  cta: "Build this for me",
-  example: "Example of a finished system",
-  next: {
-    title: "Go-to-market",
-    when: "Coming next",
-    body: "Soon we'll plan and run your launch too.",
-  },
-  other: {
-    cta: "Tell us your plans",
-  },
-  goals: [
-    {
-      demo: "website",
-      label: "More customers",
-      diagnosis: "People look for what you sell and end up somewhere else.",
-      build:
-        "A fast website or app that gets found and turns visitors into orders.",
-      change: "Every order lands straight in your system.",
-    },
-    {
-      demo: "deals",
-      label: "More sales",
-      diagnosis:
-        "Interest comes in from everywhere, and much of it cools down before anyone follows up.",
-      build:
-        "An AI sales engine that answers, qualifies, sends the offer and follows up.",
-      change: "Nobody who wants to buy has to wait for you.",
-    },
-    {
-      demo: "loyalty",
-      label: "Customers who return",
-      diagnosis: "You win a customer once, then never hear from them again.",
-      build:
-        "Your own app: order again in two taps, collect rewards, get reminded in time.",
-      change: "The next sale no longer starts from zero.",
-    },
-    {
-      demo: "chain",
-      label: "Lower costs",
-      diagnosis:
-        "Hours go into data entry, invoices and copying between tools.",
-      build: "Automations that connect your tools and run the busywork.",
-      change: "Your team gets its hours back for work that earns.",
-    },
-    {
-      demo: "dashboard",
-      label: "Control over profit",
-      diagnosis:
-        "Orders, stock and costs live in notebooks, chats and spreadsheets.",
-      build: "A custom ERP built around how you actually work.",
-      change: "One place to see what you earn, what it costs and what stays.",
-    },
-  ],
-} as const;
-
-export type DemoName = (typeof BUILD.goals)[number]["demo"];
-
 /** The sentence has a gap for each number the visitor can move. */
 export const CALCULATOR = {
   title: "What is slipping through worth?",
@@ -74,6 +13,7 @@ export const CALCULATOR = {
   year: "a year",
   note: "An estimate. It assumes 1 in 5 of the people you win back becomes a customer.",
   cta: "Win it back",
+  crowd: { stay: "stay", lost: "leave", won: "you could win back" },
 } as const;
 
 /** The four steps, each next to what we do not do. */
@@ -114,23 +54,37 @@ export type ClientCase = {
 /** Add finished projects here, with the client's OK. They show at once. */
 export const CASES: readonly ClientCase[] = [];
 
+/** Twelve months of an example business. The system goes live in month five. */
 export const RESULTS = {
   title: "Results, not promises.",
   body: "Before we build, we write down where you stand. Once your system is live, we measure the same three things again.",
+  live: "Your system goes live",
+  month: "Month",
+  from: "from",
+  note: "Simulated numbers, for an example business",
   measures: [
-    { name: "Leads", body: "How many ask, and how many buy" },
-    { name: "Time", body: "Hours your team spends by hand" },
-    { name: "Revenue", body: "What comes in, and what stays" },
+    {
+      name: "Sales",
+      unit: "orders a month",
+      money: false,
+      months: [210, 198, 205, 190, 240, 310, 365, 420, 470, 505, 540, 580],
+    },
+    {
+      name: "Time",
+      unit: "hours of manual work a week",
+      money: false,
+      months: [46, 48, 47, 49, 38, 27, 20, 15, 12, 10, 9, 8],
+    },
+    {
+      name: "Profit",
+      unit: "left over every month",
+      money: true,
+      months: [
+        6200, 5800, 5100, 4900, 7500, 11200, 14800, 18100, 21500, 24600, 27200,
+        30100,
+      ],
+    },
   ],
-  chart: {
-    title: "Profit, month by month",
-    before: "Before",
-    after: "Your system is live",
-    note: "Simulated numbers, for an example business",
-    /** Coins in each month's stack. */
-    monthsBefore: [4, 3, 3, 2],
-    monthsAfter: [4, 7, 10, 13, 16, 18, 19, 20],
-  },
 } as const;
 
 export const ABOUT = {

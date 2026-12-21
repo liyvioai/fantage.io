@@ -6,7 +6,6 @@ export type Events = {
   nav_click: { target: string };
   power_toggle: { on: boolean; auto: boolean };
   industry_select: { industry: string; source: "chip" | "island" | "auto" };
-  diagnose_pick: { problem: string };
   calculator_change: { leads: number; pct: number; value: number };
   faq_open: { question: string };
   section_view: { id: string };

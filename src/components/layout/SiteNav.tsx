@@ -4,6 +4,7 @@ import { PRIMARY_CTA } from "@/content/site";
 import { MobileMenu } from "./MobileMenu";
 import { NavLinks } from "./NavLinks";
 import { NavShrink } from "./NavShrink";
+import { ThemeToggle } from "./ThemeToggle";
 
 /** Open and clear at the top of a page. A compact pill once it scrolls. */
 export function SiteNav() {
@@ -17,6 +18,7 @@ export function SiteNav() {
           </a>
           <NavLinks />
           <div className="flex items-center gap-1.5">
+            <ThemeToggle />
             <Button
               href="/#contact"
               size="sm"

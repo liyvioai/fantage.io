@@ -25,11 +25,11 @@ function Skeleton() {
       className="absolute inset-0 grid animate-pulse grid-cols-1 gap-8 p-10 md:grid-cols-[1fr_1.6fr]"
     >
       <div className="flex flex-col gap-4">
-        <div className="h-7 w-2/3 rounded-pill bg-mist-2" />
-        <div className="h-4 w-1/2 rounded-pill bg-mist-2" />
-        <div className="h-4 w-1/3 rounded-pill bg-mist-2" />
+        <div className="h-7 w-2/3 rounded-pill bg-wash" />
+        <div className="h-4 w-1/2 rounded-pill bg-wash" />
+        <div className="h-4 w-1/3 rounded-pill bg-wash" />
       </div>
-      <div className="hidden rounded-inner bg-mist-2 md:block" />
+      <div className="hidden rounded-inner bg-wash md:block" />
     </div>
   );
 }

@@ -4,30 +4,32 @@ import { SCENE_DESCRIPTION } from "@/content/journey";
 import { Journey } from "@/features/journey/Journey";
 import { getHeroCopy } from "@/lib/hero-copy";
 import { About } from "@/sections/About";
-import { Build } from "@/sections/Build";
 import { Calculator } from "@/sections/Calculator";
 import { Contact } from "@/sections/Contact";
 import { Faq } from "@/sections/Faq";
+import { Launch } from "@/sections/Launch";
 import { Process } from "@/sections/Process";
 import { Results } from "@/sections/Results";
+import { System } from "@/sections/System";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-/** One night at a business, the bright day after it, and dusk again. */
+/** One night at a business, then the system behind it, dot by dot. */
 export default async function HomePage() {
   return (
     <>
       <StructuredData />
       <Journey copy={await getHeroCopy()} description={SCENE_DESCRIPTION} />
-      <div data-tone="day" className="day bg-mist pb-9">
-        <Build />
+      <div data-tone="theme" className="themed bg-page">
+        <System />
+        <Launch />
         <Calculator />
-        <Process />
         <Results />
+        <Process />
         <About />
         <Faq />
+        <Contact />
       </div>
-      <Contact />
     </>
   );
 }

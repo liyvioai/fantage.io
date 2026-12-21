@@ -75,10 +75,10 @@ export function Journey({ copy, description }: JourneyProps) {
               </span>
             ))}
           </h1>
-          <p className="mt-6 max-w-[520px] text-balance text-body text-text/85">
+          <p className="mt-6 max-w-[620px] text-balance text-body text-text/85 stacked:mt-4">
             {copy.sub}
           </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <div className="mt-8 flex flex-wrap justify-center gap-3 stacked:mt-5 stacked:gap-2">
             <Button href="#contact" size="lg">
               {copy.cta}
             </Button>
@@ -191,7 +191,11 @@ export function Journey({ copy, description }: JourneyProps) {
           </Words>
         </Chapter>
         {/* The camera sinks into the mist, and the page goes on in daylight. */}
-        <div data-stops={stopIndex("day")} data-tone="day" className="h-svh" />
+        <div
+          data-stops={stopIndex("day")}
+          data-tone="day"
+          className="horizon themed h-svh"
+        />
       </div>
     </section>
   );

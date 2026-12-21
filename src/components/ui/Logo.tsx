@@ -1,3 +1,5 @@
+import { cn } from "@/lib/cn";
+
 /** The mark: also used by the share image. */
 export const MARK = {
   green:
@@ -23,11 +25,11 @@ export function Logo({ className }: { className?: string }) {
       role="img"
       aria-label="Fantage"
       viewBox="0 0 376.4 80"
-      className={className}
+      className={cn("logo", className)}
     >
       <path className="fill-logo-green" d={MARK.green} />
       <path className="fill-logo-grey" d={MARK.grey} />
-      <path className="fill-logo-grey" d={LETTERS} />
+      <path className="logo-letters fill-logo-grey" d={LETTERS} />
     </svg>
   );
 }

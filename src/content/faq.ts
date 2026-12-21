@@ -5,6 +5,11 @@ export const FAQ_INTRO = {
 
 export const FAQ = [
   {
+    question: "Do you also run the marketing?",
+    answer:
+      "Yes. We plan your go-to-market, build the pages, campaigns and tracking, and move the budget to what brings buyers. It runs on the same system as your sales.",
+  },
+  {
     question: "Can you build something custom?",
     answer:
       "Yes. If it is a digital problem, from an AI sales agent to a mobile app or a full ERP, we build it.",

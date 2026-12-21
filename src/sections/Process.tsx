@@ -1,44 +1,34 @@
 import { Section } from "@/components/ui/Section";
 import { PROCESS } from "@/content/home";
-import { cn } from "@/lib/cn";
 
-/** Each step stands higher than the one before it. */
-const STAIRS = [
-  "desk:mt-[calc(var(--rise)*3)] bg-paper",
-  "desk:mt-[calc(var(--rise)*2)] bg-stair-2",
-  "desk:mt-[var(--rise)] bg-stair-3",
-  "night bg-viridian",
-];
-
-/** Four steps in order, each with the habit it replaces. */
+/** Four steps in order, each with the habit it replaces. They light up. */
 export function Process() {
   return (
     <Section id="how">
-      <h2 className="max-w-[1000px] text-balance font-display font-medium text-h2">
+      <h2 className="max-w-[1100px] text-balance font-display font-medium text-h2">
         {PROCESS.title}
       </h2>
-      <ol className="mt-10 grid gap-3 [--rise:clamp(26px,5.4vh,60px)] desk:mt-[calc(var(--rise)*-0.6)] desk:grid-cols-4">
+      <ol className="mt-[clamp(22px,4vh,64px)]">
         {PROCESS.steps.map(({ title, body, them }, index) => (
           <li
             key={title}
-            className={cn(
-              "flex flex-col rounded-card p-6 desk:min-h-[clamp(270px,40vh,400px)] desk:p-7",
-              STAIRS[index],
-            )}
+            className="lights-up group grid items-baseline gap-x-10 gap-y-2 border-line border-t py-[clamp(14px,2.35vh,34px)] desk:grid-cols-[3.4rem_minmax(0,1.3fr)_minmax(0,1.1fr)_minmax(0,0.7fr)]"
           >
             <span
               aria-hidden="true"
-              className="font-display font-medium text-[clamp(34px,3.4vw,52px)] text-text leading-none tracking-[-0.04em]"
+              className="font-display font-medium text-[clamp(27px,2.7vw,46px)] text-accent leading-none tracking-[-0.04em]"
             >
               {index + 1}
             </span>
-            <h3 className="mt-5 font-display font-medium text-step">{title}</h3>
-            <p className="mt-2.5 text-[16px] text-text-body leading-[1.5]">
+            <h3 className="font-display font-medium text-[clamp(27px,2.7vw,46px)] leading-[1.02] tracking-[-0.035em]">
+              {title}
+            </h3>
+            <p className="max-w-[420px] text-[clamp(16px,1.2vw,18px)] text-text-body leading-[1.5]">
               {body}
             </p>
-            <p className="mt-auto pt-6 text-[14.5px] text-text-body leading-[1.45] line-through decoration-loss">
+            <p className="text-[clamp(15px,1.1vw,17px)] text-dim leading-[1.5]">
               <span className="sr-only">{PROCESS.others}: </span>
-              {them}
+              <span className="struck">{them}</span>
             </p>
           </li>
         ))}

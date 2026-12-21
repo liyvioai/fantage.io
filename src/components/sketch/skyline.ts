@@ -1,3 +1,5 @@
+import type { Draw } from "./Sketch";
+
 /** Seconds until the lights have reached the right end. */
 const SPREAD = 2.6;
 /** Pixels around the pointer in which every window lights up. */
@@ -65,7 +67,8 @@ function plan(columns: number, rows: number) {
   return { back, front, windows, loose };
 }
 
-export function drawSkyline(canvas: HTMLCanvasElement, signal: AbortSignal) {
+/** The top edge of the footer: a small city that grows from left to right. */
+export const draw: Draw = (canvas, signal) => {
   const context = canvas.getContext("2d");
   if (!context) return;
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -79,15 +82,15 @@ export function drawSkyline(canvas: HTMLCanvasElement, signal: AbortSignal) {
   let city = plan(1, 1);
   const pointer = { x: -999, y: -999 };
 
-  const draw = (seconds: number) => {
+  const paint = (seconds: number) => {
     const { width, height } = size;
     const top = (y: number) => height - (y + 1) * cell;
     context.clearRect(0, 0, width, height);
-    for (const [buildings, paint] of [
+    for (const [buildings, color] of [
       [city.back, off],
       [city.front, wall],
     ] as const) {
-      context.fillStyle = paint;
+      context.fillStyle = color;
       for (const { start, width: wide, height: tall } of buildings) {
         // Half a pixel wider, so there is no gap between two buildings.
         context.fillRect(
@@ -131,7 +134,7 @@ export function drawSkyline(canvas: HTMLCanvasElement, signal: AbortSignal) {
     cell = width < 700 ? 9 : 12;
     // Room above the towers for the loose blocks.
     city = plan(Math.ceil(width / cell), Math.floor(height / cell) - 4);
-    draw(elapsed());
+    paint(elapsed());
   });
   resize.observe(canvas);
 
@@ -140,7 +143,7 @@ export function drawSkyline(canvas: HTMLCanvasElement, signal: AbortSignal) {
     clearInterval(timer);
     if (!entry?.isIntersecting || still) return;
     started ||= performance.now();
-    timer = window.setInterval(() => draw(elapsed()), FRAME);
+    timer = window.setInterval(() => paint(elapsed()), FRAME);
   });
   visible.observe(canvas);
 
@@ -150,7 +153,7 @@ export function drawSkyline(canvas: HTMLCanvasElement, signal: AbortSignal) {
       const box = canvas.getBoundingClientRect();
       pointer.x = clientX - box.left;
       pointer.y = clientY - box.top;
-      if (still) draw(elapsed());
+      if (still) paint(elapsed());
     },
     { signal, passive: true },
   );
@@ -159,4 +162,4 @@ export function drawSkyline(canvas: HTMLCanvasElement, signal: AbortSignal) {
     resize.disconnect();
     visible.disconnect();
   });
-}
+};

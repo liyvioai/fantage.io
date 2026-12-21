@@ -1,57 +1,47 @@
-import { Container } from "@/components/ui/Section";
+import { Sketch } from "@/components/sketch/Sketch";
+import { Section } from "@/components/ui/Section";
 import { FOUNDERS } from "@/content/founders";
 import { ABOUT } from "@/content/home";
 
-/** Room for text on both sides of the island: as `panorama` in globals.css. */
-const PANORAMA = "(min-width: 1100px) and (min-aspect-ratio: 3/2)";
-
-/**
- * The island as the company: one founder looks after the business on top, the
- * other after the machine underneath. Each name points to its floor.
- */
+/** The two founders, drawn with the same dots as their customers. */
 export function About() {
   return (
-    <section id="about" className="relative overflow-hidden panorama:min-h-svh">
-      <picture>
-        <source media={PANORAMA} srcSet="/hero/island-day-wide.avif" />
-        <img
-          src="/hero/island-day.avif"
-          alt=""
-          loading="lazy"
-          decoding="async"
-          className="island-picture inset-0 w-full object-cover aspect-square max-h-[72svh] panorama:aspect-auto panorama:max-h-none panorama:absolute panorama:h-full"
-        />
-      </picture>
-      <Container className="relative grid panorama:max-w-[1680px] gap-y-10 pb-section panorama:pb-0 panorama:min-h-svh panorama:grid-cols-[minmax(0,1fr)_68svh_minmax(0,1fr)] panorama:gap-x-[2.5vw]">
-        <div className="self-center">
-          <h2 className="text-balance font-display font-medium text-h2">
-            {ABOUT.title}
-          </h2>
-          <p className="mt-6 max-w-[400px] text-body">{ABOUT.sub}</p>
-        </div>
-        <div className="flex flex-col gap-9 panorama:col-start-3 panorama:gap-0">
-          {FOUNDERS.map(({ name, role, body }, index) => (
-            <article
-              key={name}
-              className={
-                index === 0
-                  ? "founder panorama:mt-[25svh]"
-                  : "founder panorama:mt-[12svh]"
-              }
-            >
-              <h3 className="font-display font-medium text-[clamp(26px,2.2vw,36px)] leading-[1.08] tracking-[-0.03em]">
-                {name}
-              </h3>
-              <p className="mt-1.5 font-medium text-[16.5px] text-viridian">
-                {role}
-              </p>
-              <p className="mt-2.5 max-w-[340px] text-[16.5px] leading-[1.55]">
+    <Section id="about">
+      <div className="grid items-end gap-x-14 gap-y-5 desk:grid-cols-[1.25fr_1fr]">
+        <h2 className="text-balance font-display font-medium text-h2">
+          {ABOUT.title}
+        </h2>
+        <p className="max-w-[500px] text-pretty text-body text-muted">
+          {ABOUT.sub}
+        </p>
+      </div>
+      <div className="mt-[clamp(20px,4vh,56px)] grid gap-3 md:grid-cols-2">
+        {FOUNDERS.map(({ name, initials, role, body }) => (
+          <article
+            key={name}
+            className="flex flex-col overflow-hidden rounded-panel bg-raised"
+          >
+            <Sketch
+              name="initials"
+              data-text={initials}
+              className="block h-[clamp(200px,35vh,420px)] w-full"
+            />
+            <div className="grid gap-x-8 gap-y-2.5 p-[clamp(20px,2.2vw,34px)] pt-0 desk:grid-cols-[auto_minmax(0,1fr)] desk:items-start">
+              <div>
+                <h3 className="font-display font-medium text-[clamp(26px,2.3vw,36px)] leading-[1.08] tracking-[-0.03em]">
+                  {name}
+                </h3>
+                <p className="mt-1 font-medium text-[16px] text-accent">
+                  {role}
+                </p>
+              </div>
+              <p className="text-[16px] text-muted leading-[1.5] desk:justify-self-end desk:max-w-[300px]">
                 {body}
               </p>
-            </article>
-          ))}
-        </div>
-      </Container>
-    </section>
+            </div>
+          </article>
+        ))}
+      </div>
+    </Section>
   );
 }
