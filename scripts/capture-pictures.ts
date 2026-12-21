@@ -1,12 +1,12 @@
 /**
  * Makes the still pictures of the film: one per chapter for visitors without
- * the 3D scene, the sky behind the contact form, and the share image.
+ * the 3D scene, and the share image.
  * Start `pnpm dev`, then run `node scripts/capture-pictures.ts`. Needs a
  * graphics card. Set CHROMIUM_PATH to use another browser.
  */
 import { mkdir, writeFile } from "node:fs/promises";
 import { chromium } from "@playwright/test";
-import sharp, { type Region } from "sharp";
+import sharp from "sharp";
 
 const PAGE = process.env.PAGE ?? "http://localhost:3000";
 const FOLDER = "public/hero";
@@ -27,7 +27,6 @@ type Picture = {
   /** Where the camera is, and seconds into the scene. */
   stop: number;
   time: number;
-  crop?: Region;
   maxKB: number;
 };
 
@@ -41,50 +40,6 @@ const PICTURES: Picture[] = [
       { file: `${name}-tall.avif`, screen: TALL, stop, time, maxKB: 60 },
     ];
   }),
-  {
-    file: `${FOLDER}/dusk-sky.avif`,
-    screen: { width: 3400, height: 1100, scale: 1 },
-    stop: 0.95,
-    time: 3,
-    crop: { left: 0, top: 0, width: 1340, height: 1100 },
-    maxKB: 60,
-  },
-  {
-    file: `${FOLDER}/day-sky.avif`,
-    screen: { width: 3400, height: 1100, scale: 1 },
-    stop: 8,
-    time: 3,
-    crop: { left: 0, top: 0, width: 1500, height: 1100 },
-    maxKB: 60,
-  },
-  {
-    file: `${FOLDER}/island-day.avif`,
-    screen: { width: 1100, height: 1100, scale: 1 },
-    stop: 20,
-    time: 26,
-    maxKB: 110,
-  },
-  {
-    file: `${FOLDER}/island-day-wide.avif`,
-    screen: { width: 2160, height: 900, scale: 1 },
-    stop: 20,
-    time: 26,
-    maxKB: 120,
-  },
-  {
-    file: `${FOLDER}/vault-wide.avif`,
-    screen: { width: 1920, height: 960, scale: 1 },
-    stop: 21,
-    time: 26,
-    maxKB: 90,
-  },
-  {
-    file: `${FOLDER}/vault-tall.avif`,
-    screen: { width: 460, height: 1000, scale: 1.5 },
-    stop: 21,
-    time: 26,
-    maxKB: 60,
-  },
   {
     file: SHARE_SCENE,
     screen: { width: 1200, height: 630, scale: 1 },
@@ -102,7 +57,7 @@ const toAvif = async (png: Buffer, maxKB: number) => {
   throw new Error(`Cannot get the picture below ${maxKB} KB`);
 };
 
-/** `node scripts/capture-pictures.ts dusk` only makes files with that name. */
+/** `node scripts/capture-pictures.ts night-3` only makes files with that name. */
 const only = process.argv[2] ?? "";
 const { CHROMIUM_PATH } = process.env;
 const browser = await chromium.launch({
@@ -112,7 +67,7 @@ const browser = await chromium.launch({
 await mkdir(FOLDER, { recursive: true });
 
 for (const picture of PICTURES) {
-  const { file, screen, stop, time, crop, maxKB } = picture;
+  const { file, screen, stop, time, maxKB } = picture;
   if (!file.includes(only)) continue;
   const { width, height, scale } = screen;
   const page = await browser.newPage({
@@ -128,8 +83,7 @@ for (const picture of PICTURES) {
     content: `body * { visibility: hidden !important }
       [data-stage] canvas { visibility: visible !important }`,
   });
-  let png = await page.screenshot({ animations: "disabled" });
-  if (crop) png = await sharp(png).extract(crop).png().toBuffer();
+  const png = await page.screenshot({ animations: "disabled" });
   const image = file.endsWith(".avif")
     ? await toAvif(png, maxKB)
     : await sharp(png).jpeg({ quality: 84 }).toBuffer();

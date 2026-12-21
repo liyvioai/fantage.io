@@ -129,7 +129,7 @@ export function createWorld(options: Options) {
         door.copy(shop.door).add(SHOP);
         rings.ring(door, time);
         shop.onSale(time);
-        if (view.shot().hour === undefined) vault.pour(door, time);
+        vault.pour(door, time);
         sales += 1;
         if (shop.exit && sales % 2 === 0) walkers.send(time, door, shop.exit);
       },
@@ -180,9 +180,7 @@ export function createWorld(options: Options) {
       const since = power.since();
       const { lit } = power;
 
-      const { hour = hourAt(view.position()) } = view.shot();
-      // Pictures for the page have words on top: nobody flies through them.
-      customers.crowd.visible = view.shot().hour === undefined;
+      const hour = hourAt(view.position());
       const night = 1 - smooth((hour - 29.8) / 1.1);
       look.at(hour);
       lights.follow(look.now);

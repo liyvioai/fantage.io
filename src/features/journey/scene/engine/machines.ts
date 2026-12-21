@@ -1,4 +1,5 @@
 import {
+  CircleGeometry,
   CubicBezierCurve3,
   Group,
   Mesh,
@@ -43,11 +44,11 @@ type Design = {
 
 type Body = {
   group: Group;
-  /** Puts a lit picture on the front of the machine. */
+  /** Puts a lit picture on the front of the machine: a screen, or a dial. */
   show: (
     parent: Object3D,
     picture: Picture,
-    size: Vec2,
+    size: Vec2 | number,
     position: Vec3,
   ) => void;
   /** The parts that move over a picture. */
@@ -152,12 +153,27 @@ const automations: Builder = ({ rounded, cylinder, mats }, { group }) => {
   };
 };
 
-/** A phone with a loyalty card: customers come back to it. */
-const apps: Builder = ({ rounded, mats }, { group, show, display }) => {
-  rounded(group, mats.porcelain, [0.52, 0.07, 0.3], [0, 0.115, 0.02], 0.03);
+/** A laptop with a shop's page on it, and the shop's app beside it. */
+const websites: Builder = ({ rounded, mats }, { group, show, display }) => {
+  const laptop = new Group();
+  laptop.position.set(-0.06, 0.02, -0.05);
+  laptop.scale.setScalar(0.95);
+  group.add(laptop);
+  rounded(laptop, mats.porcelain, [0.78, 0.035, 0.44], [0, 0.08, 0.06], 0.018);
+  const lid = new Group();
+  lid.position.set(0, 0.095, -0.15);
+  lid.rotation.x = -0.26;
+  laptop.add(lid);
+  rounded(lid, mats.dark, [0.78, 0.53, 0.024], [0, 0.265, 0], 0.02);
+  show(lid, "website", [0.72, 0.456], [0, 0.27, 0.0135]);
+  const cards = [-0.227, 0, 0.227].map((x) =>
+    rounded(lid, display, [0.2, 0.13, 0.008], [x, 0.125, 0.02], 0.01),
+  );
+
   const phone = new Group();
-  phone.position.set(0, 0.15, 0);
-  phone.rotation.x = -0.2;
+  phone.position.set(0.31, 0.08, 0.2);
+  phone.rotation.set(-0.16, -0.16, 0);
+  phone.scale.setScalar(0.62);
   group.add(phone);
   rounded(phone, mats.dark, [0.4, 0.78, 0.045], [0, 0.39, 0], 0.06);
   show(phone, "app", [0.355, 0.722], [0, 0.39, 0.0245]);
@@ -167,9 +183,13 @@ const apps: Builder = ({ rounded, mats }, { group, show, display }) => {
     return rounded(phone, display, [0.14, 0.125, 0.012], [x, y, 0.03], 0.02);
   });
   return {
-    top: 0.96,
-    moving: products,
+    top: 0.7,
+    moving: [...cards, ...products],
     animate(time, _delta, work) {
+      for (const [k, card] of cards.entries()) {
+        const lift = Math.max(0, Math.sin(time * 4.5 - k * 0.9)) * work;
+        card.position.y = 0.125 + lift * 0.025;
+      }
       for (const [k, tile] of products.entries()) {
         const size = 1 + Math.max(0, Math.sin(time * 5 - k * 0.9)) * work * 0.2;
         tile.scale.set(size, size, 1);
@@ -178,86 +198,110 @@ const apps: Builder = ({ rounded, mats }, { group, show, display }) => {
   };
 };
 
-/** A laptop with a shop's page on it. */
-const websites: Builder = ({ rounded, mats }, { group, show, display }) => {
-  rounded(group, mats.porcelain, [0.78, 0.035, 0.44], [0, 0.1, 0.06], 0.018);
-  const lid = new Group();
-  lid.position.set(0, 0.115, -0.15);
-  lid.rotation.x = -0.26;
-  group.add(lid);
-  rounded(lid, mats.dark, [0.78, 0.53, 0.024], [0, 0.265, 0], 0.02);
-  show(lid, "website", [0.72, 0.456], [0, 0.27, 0.0135]);
-  const cards = [-0.227, 0, 0.227].map((x) =>
-    rounded(lid, display, [0.2, 0.13, 0.008], [x, 0.125, 0.02], 0.01),
+/** Where the best buyers are on the dial: angle, distance and size. */
+const BUYERS = [
+  [0.75, 0.2, 1],
+  [1.02, 0.26, 0.8],
+  [0.5, 0.27, 0.7],
+  [2.7, 0.24, 0.6],
+  [4.3, 0.17, 0.6],
+] as const;
+
+/** A radar over the market: the arm goes round and finds the best buyers. */
+const market: Builder = (
+  { rounded, cylinder, mats },
+  { group, show, gold },
+) => {
+  cylinder(group, mats.graphiteLight, [0.05, 0.09, 0.3], [0, 0.2, -0.08], 20);
+  const dial = new Group();
+  dial.position.set(0, 0.64, 0);
+  dial.rotation.x = -0.2;
+  group.add(dial);
+  const rim = cylinder(dial, mats.porcelain, [0.43, 0.4, 0.09], [0, 0, 0], 56);
+  rim.rotation.x = Math.PI / 2;
+  const glass = cylinder(
+    dial,
+    mats.dark,
+    [0.385, 0.385, 0.02],
+    [0, 0, 0.04],
+    56,
   );
+  glass.rotation.x = Math.PI / 2;
+  show(dial, "market", 0.37, [0, 0, 0.052]);
+  const arm = rounded(dial, gold, [0.35, 0.012, 0.008], [0, 0, 0.06], 0.004);
+  arm.geometry = arm.geometry.clone().translate(0.175, 0, 0);
+  const finds = BUYERS.map(([angle, distance]) => {
+    const pin = cylinder(
+      dial,
+      gold,
+      [0.024, 0.024, 0.016],
+      [Math.cos(angle) * distance, Math.sin(angle) * distance, 0.062],
+      20,
+    );
+    pin.rotation.x = Math.PI / 2;
+    return pin;
+  });
+  let turn = 0;
   return {
-    top: 0.7,
-    moving: cards,
-    animate(time, _delta, work) {
-      for (const [k, card] of cards.entries()) {
-        const lift = Math.max(0, Math.sin(time * 4.5 - k * 0.9)) * work;
-        card.position.y = 0.125 + lift * 0.025;
+    top: 1.1,
+    moving: [arm, ...finds],
+    animate(_time, delta, work, power) {
+      turn += power * (1 + 1.4 * work) * delta;
+      arm.rotation.z = -turn;
+      arm.scale.x = visibleScale(power);
+      for (const [k, pin] of finds.entries()) {
+        const [angle, , size] = BUYERS[k] ?? BUYERS[0];
+        // How far the arm has gone since it passed this buyer.
+        const behind = (((-turn - angle) % 6.283) + 6.283) % 6.283;
+        const seen = 1 - behind / 6.283;
+        pin.scale.setScalar(
+          visibleScale(power * size * (0.75 + 0.7 * seen ** 6)),
+        );
       }
     },
   };
 };
 
-/** A server, and the day's orders on a screen beside it. */
-const software: Builder = (
-  { rounded, cylinder, sphere, mats },
+/** A lit billboard with a megaphone: the budget moves between the channels. */
+const marketing: Builder = (
+  { rounded, cylinder, mats },
   { group, show, display },
 ) => {
-  rounded(group, mats.graphite, [0.46, 1.02, 0.42], [-0.12, 0.59, 0], 0.05);
-  const leds = [0, 1, 2, 3, 4, 5].map((k) => {
-    const y = 0.2 + k * 0.15;
-    rounded(
+  for (const x of [-0.27, 0.27]) {
+    cylinder(group, mats.graphiteLight, [0.022, 0.022, 0.4], [x, 0.26, 0], 10);
+  }
+  rounded(group, mats.porcelain, [0.92, 0.56, 0.05], [0, 0.72, 0], 0.03);
+  show(group, "campaign", [0.86, 0.5], [0, 0.72, 0.0265]);
+  const channels = [0, 1, 2, 3].map((k) => {
+    const bar = rounded(
       group,
-      mats.graphiteLight,
-      [0.4, 0.11, 0.015],
-      [-0.12, y, 0.212],
+      display,
+      [0.36, 0.045, 0.01],
+      [0.02, 0.845 - k * 0.0855, 0.032],
       0.012,
     );
-    const light = statusLight();
-    const led = sphere(group, light, 0.016, [0.01, y, 0.224], 8, 6);
-    led.castShadow = false;
-    return light;
+    bar.geometry = bar.geometry.clone().translate(0.18, 0, 0);
+    return bar;
   });
-  const pane = new Group();
-  pane.position.set(0.24, 0.68, 0.24);
-  pane.rotation.y = -0.2;
-  group.add(pane);
-  rounded(pane, mats.dark, [0.44, 0.6, 0.02], [0, 0, 0], 0.025);
-  show(pane, "board", [0.4, 0.561], [0, 0, 0.0115]);
-  const lines = [0.2, 0.14, 0.22, 0.17, 0.2, 0.12].map((width, k) => {
-    const line = rounded(
-      pane,
-      display,
-      [width, 0.02, 0.006],
-      [-0.165, 0.158 - k * 0.0764, 0.016],
-      0.006,
-    );
-    // Grow from the left end, not from the middle.
-    line.geometry = line.geometry.clone().translate(width / 2, 0, 0);
-    return line;
-  });
-  cylinder(
-    group,
-    mats.graphiteLight,
-    [0.01, 0.01, 0.36],
-    [0.24, 0.24, 0.22],
-    6,
-  );
+
+  const horn = new Group();
+  horn.position.set(-0.3, 1.1, 0.02);
+  horn.rotation.z = -1.15;
+  group.add(horn);
+  cylinder(horn, mats.porcelain, [0.13, 0.04, 0.22], [0, 0.1, 0], 28);
+  cylinder(horn, mats.dark, [0.112, 0.112, 0.012], [0, 0.206, 0], 28);
+  cylinder(horn, mats.graphite, [0.045, 0.045, 0.1], [0, -0.05, 0], 20);
+  rounded(horn, mats.graphite, [0.035, 0.09, 0.035], [0.055, 0.01, 0], 0.012);
   return {
-    top: 1.16,
-    moving: lines,
+    top: 1.25,
+    moving: [horn, ...channels],
     animate(time, _delta, work, power) {
-      for (const [k, led] of leds.entries()) {
-        const on = Math.sin(time * (3 + work * 9) + k * 1.7) > 0.3;
-        led.emissiveIntensity = power * (0.25 + (on ? 1.6 : 0.2));
-      }
-      const typed = (time * 2.2) % 7;
-      for (const [k, line] of lines.entries()) {
-        line.scale.x = visibleScale(work > 0.05 ? clamp01(typed - k) : 1);
+      horn.rotation.z = -1.15 + Math.sin(time * 22) * 0.05 * work * power;
+      for (const [k, bar] of channels.entries()) {
+        // Search and ads win, the others give their budget away.
+        const share = [0.96, 0.72, 0.4, 0.28][k] ?? 0.5;
+        const move = Math.sin(time * 0.9 + k * 2.1) * 0.08;
+        bar.scale.x = visibleScale(lerp(0.12, share + move, power));
       }
     },
   };
@@ -299,11 +343,11 @@ const erp: Builder = (
 
 /** Each machine with its place on the floor: x and z. */
 const LAYOUT = [
-  [websites, -2.95, 1.55],
-  [agents, -1.98, 1.95],
-  [apps, -0.9, 2.2],
-  [automations, 0.9, 2.2],
-  [software, 1.88, 1.95],
+  [market, -2.95, 1.55],
+  [marketing, -1.98, 1.95],
+  [websites, -0.9, 2.2],
+  [agents, 0.9, 2.2],
+  [automations, 1.88, 1.95],
   [erp, 2.92, 1.55],
 ] as const;
 
@@ -324,7 +368,11 @@ export function createMachines(kit: Kit, island: Object3D) {
     const pictures: MeshStandardMaterial[] = [];
     const show: Body["show"] = (parent, picture, size, position) => {
       const material = mats.machinePicture(screenTexture(picture));
-      const mesh = new Mesh(new PlaneGeometry(...size), material);
+      const shape =
+        typeof size === "number"
+          ? new CircleGeometry(size, 48)
+          : new PlaneGeometry(...size);
+      const mesh = new Mesh(shape, material);
       mesh.position.set(...position);
       pictures.push(material);
       parent.add(mesh);

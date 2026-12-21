@@ -74,7 +74,7 @@ type Options = {
   events: CustomerEvents;
 };
 
-function createTokens({ rounded, sphere, cylinder, mats }: Kit, crowd: Group) {
+function createTokens({ rounded, sphere, cylinder, mats }: Kit, scene: Scene) {
   const handle = new TorusGeometry(0.075, 0.012, 8, 20, Math.PI);
   return Array.from({ length: 10 }, (): Token => {
     const skin = new MeshPhysicalMaterial({
@@ -87,7 +87,7 @@ function createTokens({ rounded, sphere, cylinder, mats }: Kit, crowd: Group) {
     const [person, bag, card] = [new Group(), new Group(), new Group()];
     group.add(person, bag, card);
     group.visible = false;
-    crowd.add(group);
+    scene.add(group);
 
     const disc = cylinder(person, skin, [0.2, 0.2, 0.045], [0, 0, 0], 40);
     disc.rotation.x = Math.PI / 2;
@@ -120,9 +120,7 @@ function createTokens({ rounded, sphere, cylinder, mats }: Kit, crowd: Group) {
 /** Customers: they fly to the shop, and are served or lost. */
 export function createCustomers(options: Options) {
   const { kit, scene, camera, island, machines, pulses, events } = options;
-  const crowd = new Group();
-  scene.add(crowd);
-  const tokens = createTokens(kit, crowd);
+  const tokens = createTokens(kit, scene);
   const customers = new Set<Customer>();
   let next = 0.3;
   let machine = 0;
@@ -313,5 +311,5 @@ export function createCustomers(options: Options) {
     }
   };
 
-  return { crowd, update };
+  return { update };
 }

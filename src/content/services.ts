@@ -1,24 +1,39 @@
 /** The six machines under the shop, from left to right. */
 export const MACHINES = [
-  { name: "Websites", job: "bring customers in." },
-  { name: "AI agents", job: "close the sale." },
-  { name: "Mobile apps", job: "bring them back." },
+  { name: "Go-to-market", job: "finds your buyers." },
+  { name: "Marketing", job: "brings them in." },
+  { name: "Websites and apps", job: "turn them into customers." },
+  { name: "AI agents", job: "sell while you sleep." },
   { name: "Automations", job: "cut the cost." },
-  { name: "Custom software", job: "runs the work." },
-  { name: "Dashboards", job: "show the profit." },
+  { name: "Custom software", job: "shows the profit." },
 ] as const;
 
 /** `slug` is the future /services/[slug] page. */
 export const SERVICES = [
   {
-    slug: "ai-lead-engine",
-    title: "AI Lead Engine",
-    body: "Replies, qualifies and follows up on every lead across WhatsApp, Instagram and your website.",
+    slug: "go-to-market",
+    title: "Go-to-market strategy",
+    body: "Market research, ideal customers, offer, price and a launch plan with a budget and targets.",
   },
   {
-    slug: "ai-receptionist",
-    title: "AI Receptionist",
-    body: "Answers, books and reminds, day and night.",
+    slug: "marketing",
+    title: "Marketing engine",
+    body: "Search, ads, social, email and outbound, run as one campaign and measured down to the sale.",
+  },
+  {
+    slug: "websites",
+    title: "Websites that sell",
+    body: "Fast, modern sites and stores that turn visitors into orders and send them straight into your system.",
+  },
+  {
+    slug: "ai-sales-agents",
+    title: "AI sales agents",
+    body: "Answer, qualify, book and follow up across WhatsApp, Instagram and your website, day and night.",
+  },
+  {
+    slug: "mobile-apps",
+    title: "Mobile apps",
+    body: "For your customers or your team, built to your process.",
   },
   {
     slug: "automations",
@@ -27,17 +42,7 @@ export const SERVICES = [
   },
   {
     slug: "erp-dashboards",
-    title: "ERP & Dashboards",
-    body: "Orders, stock, staff and customers in one place.",
-  },
-  {
-    slug: "mobile-apps",
-    title: "Mobile Apps",
-    body: "For your customers or your team, built to your process.",
-  },
-  {
-    slug: "websites",
-    title: "Websites that sell",
-    body: "Fast, modern sites that turn visitors into inquiries and send them straight into your system.",
+    title: "ERP and dashboards",
+    body: "Orders, stock, staff, customers and profit in one place.",
   },
 ] as const;

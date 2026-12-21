@@ -21,8 +21,6 @@ export type Shot = {
   shade: readonly [left: number, bottom: number];
   /** The bottom of the picture turns into the bright page below it. */
   mist: number;
-  /** For a still: the hour it shows, whatever its place in the film. */
-  hour?: number;
 };
 
 /** One for each stop in stops.ts. */
@@ -166,50 +164,11 @@ export const SHOTS: readonly Shot[] = [
   },
 ];
 
-/**
- * Not in the film: shots for the pictures further down the page. The capture
- * script asks for them with these positions.
- */
-export const STILLS: Readonly<Record<number, Shot>> = {
-  // The whole island in the sun, from the other side.
-  20: {
-    at: [0, -1.1, 0],
-    distance: 30,
-    turn: -0.4,
-    tilt: 0.12,
-    lens: 27,
-    shift: [0, 0],
-    upright: [0, 11, 0],
-    deck: -4.4,
-    part: 0.4,
-    shade: [0, 0],
-    mist: 0,
-    hour: 31,
-  },
-  // Coins, close up.
-  21: {
-    at: [0.35, -3.74, 2.2],
-    distance: 4.3,
-    turn: 0.42,
-    tilt: 0.07,
-    lens: 27,
-    shift: [0.3, 0],
-    upright: [-0.2, 2.6, 0],
-    deck: 1.2,
-    part: 1.4,
-    shade: [0.5, 0],
-    mist: 0,
-    hour: 26,
-  },
-};
-
 const mix = (from: readonly number[], to: readonly number[], k: number) =>
   from.map((value, i) => lerp(value, to[i] ?? value, k));
 
 /** The shot at a position between two stops. It rests a little at each one. */
 export function shotAt(position: number): Shot {
-  const still = STILLS[position];
-  if (still) return still;
   const index = Math.max(0, Math.min(SHOTS.length - 2, Math.floor(position)));
   const from = SHOTS[index];
   const to = SHOTS[index + 1];

@@ -115,16 +115,49 @@ const PICTURES = {
       text(g, "Order again", [62, 451], 20);
     },
   },
-  /** The day's work in one list. */
-  board: {
-    size: [288, 404],
+  /** Everyone who could buy, and the part of the market that will. */
+  market: {
+    size: [360, 360],
     draw(g: Context) {
-      box(g, DARK, [0, 0, 288, 404], 0);
-      text(g, "Orders", [20, 44], 26);
-      for (let i = 0; i < 6; i++) {
-        const y = 66 + i * 55;
-        box(g, DEEP, [14, y, 260, 45], 8);
-        box(g, i < 4 ? GREEN : GOLD, [226, y + 14, 34, 17], 8);
+      box(g, DARK, [0, 0, 360, 360], 0);
+      g.lineWidth = 2;
+      g.strokeStyle = "#1E6B54";
+      for (const radius of [58, 112, 166]) {
+        g.beginPath();
+        g.arc(180, 180, radius, 0, Math.PI * 2);
+        g.stroke();
+      }
+      box(g, "#123F31", [179, 8, 2, 344], 0);
+      box(g, "#123F31", [8, 179, 344, 2], 0);
+      g.fillStyle = "#1E6B54";
+      g.beginPath();
+      g.moveTo(180, 180);
+      g.arc(180, 180, 166, -1.25, -0.25);
+      g.fill();
+      for (let i = 0; i < 90; i++) {
+        const angle = i * 2.39996;
+        const radius = 17 * Math.sqrt(i);
+        const x = 180 + Math.cos(angle) * radius;
+        const y = 180 + Math.sin(angle) * radius;
+        g.fillStyle = angle % 6.283 > 5.03 ? MINT : "#3E8F75";
+        g.beginPath();
+        g.arc(x, y, 3.6, 0, Math.PI * 2);
+        g.fill();
+      }
+    },
+  },
+  /** One offer, and how much of the budget each channel gets. */
+  campaign: {
+    size: [560, 326],
+    draw(g: Context) {
+      box(g, DARK, [0, 0, 560, 326], 0);
+      box(g, GREEN, [20, 20, 226, 286], 14);
+      text(g, "New", [42, 92], 56);
+      text(g, "offer", [42, 150], 56);
+      box(g, GOLD, [42, 246, 118, 36], 18);
+      for (const [i, label] of ["Search", "Ads", "Social", "Email"].entries()) {
+        text(g, label, [272, 44 + i * 55.7], 19, MINT);
+        box(g, DEEP, [293, 53 + i * 55.7, 236, 29], 8);
       }
     },
   },

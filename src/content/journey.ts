@@ -9,7 +9,7 @@ export type HeroCopyText = {
 
 export const HERO_COPY: HeroCopyText = {
   headline: ["You run the business.", "We build what grows it."],
-  sub: "Websites, AI, apps and software that work as one system: more customers in, lower costs, more profit left over.",
+  sub: "Go-to-market, marketing, websites, AI and software, built as one system. More customers in, lower costs, more profit left over.",
   cta: PRIMARY_CTA,
 };
 
@@ -28,7 +28,7 @@ export const NIGHT = {
   },
   room: {
     title: "So we build the machine underneath.",
-    body: "One system, made for your business. It knows your prices, your stock and your calendar, and every part of it works on the same number: your profit.",
+    body: "One system, from the first ad to the last invoice. Strategy, marketing, sales and software share the same data and work on the same number: your profit.",
   },
   machines: { title: "Six parts, one system" },
   vault: {
@@ -46,4 +46,4 @@ export const NIGHT = {
 
 /** The film in words, for people who cannot see it. Only the server uses it. */
 export const SCENE_DESCRIPTION =
-  "An animated 3D film of one night. It opens at dusk on a small island above the clouds, where the visitor's business stands: a restaurant, a shop, a clinic, a warehouse, a house for sale or a gym. Night falls. Customers, orders and payments rise out of the clouds, but the shop is closed, and most of them fall past it. The camera sinks below the street into a machine room, where a lever is thrown and six machines light up: websites, AI agents, mobile apps, automations, custom software and profit dashboards. Now every customer is served, and each sale drops a gold coin into the vault below, where the profit stacks up month by month. Then the sun rises over a sea of clouds, and the whole island stands in the morning light.";
+  "An animated 3D film of one night. It opens at dusk on a small island above the clouds, where the visitor's business stands: a restaurant, a shop, a clinic, a warehouse, a house for sale or a gym. Night falls. Customers, orders and payments rise out of the clouds, but the shop is closed, and most of them fall past it. The camera sinks below the street into a machine room, where a lever is thrown and six machines light up: go-to-market, marketing, websites and apps, AI agents, automations and custom software. Now every customer is served, and each sale drops a gold coin into the vault below, where the profit stacks up month by month. Then the sun rises over a sea of clouds, and the whole island stands in the morning light.";
