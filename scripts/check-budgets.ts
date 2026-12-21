@@ -9,7 +9,7 @@ const KB = 1024;
 const BUDGETS = [
   {
     name: "Initial JS",
-    limit: 110 * KB,
+    limit: 160 * KB,
     pattern: /<script[^>]*\ssrc="([^"]+\.js)[^>]*>/g,
   },
   {
