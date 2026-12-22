@@ -1,8 +1,8 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
-import { fromBookingMetadata } from "@/lib/attribution";
 import { env } from "@/lib/env";
 import { submitLead } from "@/lib/leads";
+import { fromBookingMetadata } from "@/lib/leads/attribution";
 
 /** The parts of Cal.com's BOOKING_CREATED message that make a lead. */
 const answer = z.object({ value: z.unknown() });

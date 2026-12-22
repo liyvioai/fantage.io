@@ -1,4 +1,4 @@
-import type { Start } from "@/lib/use-near";
+import type { Start } from "@/hooks/use-near";
 
 /** The part of the scroll in which the cube turns. The first founder has more. */
 const FROM = 0.44;

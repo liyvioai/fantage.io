@@ -3,12 +3,12 @@
 import { checkBotId } from "botid/server";
 import { cookies } from "next/headers";
 import type { ContactField } from "@/content/contact";
+import { messageSchema, submitLead } from "@/lib/leads";
 import {
   ATTRIBUTION_COOKIE,
   parseAttribution,
   toBookingMetadata,
-} from "@/lib/attribution";
-import { messageSchema, submitLead } from "@/lib/leads";
+} from "@/lib/leads/attribution";
 
 export type ContactState = {
   status: "idle" | "invalid" | "failed" | "sent";

@@ -24,7 +24,7 @@ vi.mock("posthog-node", () => ({
   },
 }));
 
-const steps = await import("@/lib/lead-steps");
+const steps = await import("@/lib/leads/steps");
 
 const lead: Lead = {
   id: "0b1c",

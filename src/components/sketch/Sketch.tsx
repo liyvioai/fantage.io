@@ -1,7 +1,7 @@
 "use client";
 
 import { type ComponentProps, useRef } from "react";
-import { type Start, useNear } from "@/lib/use-near";
+import { type Start, useNear } from "@/hooks/use-near";
 
 /** Draws on the canvas until the signal is aborted. */
 export type Draw = Start<HTMLCanvasElement>;

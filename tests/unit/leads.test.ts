@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import * as steps from "@/lib/lead-steps";
 import { messageSchema, submitLead } from "@/lib/leads";
+import * as steps from "@/lib/leads/steps";
 
-vi.mock("@/lib/lead-steps", () => ({
+vi.mock("@/lib/leads/steps", () => ({
   saveLead: vi.fn(),
   notifyTeam: vi.fn(),
   sendWebhook: vi.fn(),

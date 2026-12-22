@@ -6,7 +6,7 @@ import {
   readTouch,
   serializeAttribution,
   toBookingMetadata,
-} from "@/lib/attribution";
+} from "@/lib/leads/attribution";
 
 const NOW = new Date("2026-12-21T10:00:00Z");
 const LATER = new Date("2026-12-24T10:00:00Z");

@@ -11,9 +11,9 @@ import {
 } from "react";
 import { Button } from "@/components/ui/Button";
 import { BOOKING } from "@/content/contact";
+import { useConsent } from "@/lib/analytics/consent";
 import { track } from "@/lib/analytics/events";
 import { cn } from "@/lib/cn";
-import { useConsent } from "@/lib/consent";
 
 const CalEmbed = lazy(() => import("./CalEmbed"));
 

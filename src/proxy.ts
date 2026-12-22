@@ -5,7 +5,7 @@ import {
   parseAttribution,
   readTouch,
   serializeAttribution,
-} from "@/lib/attribution";
+} from "@/lib/leads/attribution";
 
 const NINETY_DAYS = 60 * 60 * 24 * 90;
 

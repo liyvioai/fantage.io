@@ -5,9 +5,9 @@ import { Resend } from "resend";
 import { SITE } from "@/content/site";
 import { LeadConfirmation } from "@/emails/LeadConfirmation";
 import { LeadNotification } from "@/emails/LeadNotification";
-import { env } from "./env";
-import type { Lead, LeadStep } from "./leads";
-import { posthog } from "./posthog";
+import { posthog } from "@/lib/analytics/posthog";
+import { env } from "@/lib/env";
+import type { Lead, LeadStep } from "./index";
 
 const UNIQUE_VIOLATION = "23505";
 

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { StructuredData } from "@/components/layout/StructuredData";
 import { SCENE_DESCRIPTION } from "@/content/journey";
 import { Journey } from "@/features/journey/Journey";
-import { getHeroCopy } from "@/lib/hero-copy";
+import { getHeroCopy } from "@/lib/analytics/hero-copy";
 import { About } from "@/sections/About";
 import { Calculator } from "@/sections/Calculator";
 import { Contact } from "@/sections/Contact";

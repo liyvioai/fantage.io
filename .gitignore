@@ -1,14 +1,63 @@
+# Dependencies
 node_modules
+.pnpm-store
+
+# Builds
 .next
 out
+dist
+build
+*.tsbuildinfo
+next-env.d.ts
+
+# Test and audit results
 coverage
 test-results
 playwright-report
+blob-report
 .lighthouseci
-.vercel
+
+# Secrets: only .env.example, which holds no values, is saved
 .env*
 !.env.example
-*.tsbuildinfo
-next-env.d.ts
-.DS_Store
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.crt
+*.cer
+credentials*.json
+service-account*.json
+secrets.*
+.npmrc
+.netrc
+
+# Services on this computer
+.vercel
+supabase/.branches
+supabase/.temp
+supabase/.env*
+*.dump
+*.sqlite
+*.db
+
+# Private notes and design files
 *.md
+.claude
+.mcp.json
+design-source
+graphify-out
+
+# Logs
+*.log
+logs
+
+# Editors and operating systems
+.idea
+.vscode
+.cursor
+*.swp
+.DS_Store
+Thumbs.db
+Desktop.ini

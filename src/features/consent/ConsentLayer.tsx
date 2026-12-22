@@ -1,6 +1,6 @@
 import { GoogleTagManager } from "@next/third-parties/google";
 import { lazy, Suspense, useEffect, useState } from "react";
-import { saveConsent, useConsent } from "@/lib/consent";
+import { saveConsent, useConsent } from "@/lib/analytics/consent";
 import { ConsentBanner } from "./ConsentBanner";
 import type { Vendors } from "./vendors";
 

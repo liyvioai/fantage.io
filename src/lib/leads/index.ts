@@ -8,7 +8,7 @@ import {
   postToSlack,
   saveLead,
   sendWebhook,
-} from "./lead-steps";
+} from "./steps";
 
 const line = (max: number) => z.string().trim().min(1).max(max);
 

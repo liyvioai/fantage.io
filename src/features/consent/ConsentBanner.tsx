@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { CONSENT } from "@/content/consent";
 import { LEGAL } from "@/content/site";
-import type { Consent } from "@/lib/consent";
+import type { Consent } from "@/lib/analytics/consent";
 
 const PURPOSES = ["analytics", "marketing"] as const;
 

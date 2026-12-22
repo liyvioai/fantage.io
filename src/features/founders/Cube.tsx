@@ -1,7 +1,7 @@
 "use client";
 
 import { type ReactNode, useRef } from "react";
-import { useNear } from "@/lib/use-near";
+import { useNear } from "@/hooks/use-near";
 
 const load = async () => (await import("./turn")).turn;
 
