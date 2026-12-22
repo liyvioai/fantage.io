@@ -122,6 +122,8 @@ export function createCustomers(options: Options) {
   const { kit, scene, camera, island, machines, pulses, events } = options;
   const tokens = createTokens(kit, scene);
   const customers = new Set<Customer>();
+  /** Where outreach has just found somebody. They come from there. */
+  const replies: Vector3[] = [];
   let next = 0.3;
   let machine = 0;
   let turnedAway = 0;
@@ -145,11 +147,13 @@ export function createCustomers(options: Options) {
     // They rise out of the clouds, from every side but the front.
     const angle = -0.55 + Math.random() * 4.1;
     const radius = 8 + Math.random() * 3;
-    const from = new Vector3(
-      SHOP.x + Math.cos(angle) * radius,
-      -1.6 + Math.random() * 1.8,
-      SHOP.z - Math.sin(angle) * radius * 0.8,
-    );
+    const from =
+      replies.shift() ??
+      new Vector3(
+        SHOP.x + Math.cos(angle) * radius,
+        -1.6 + Math.random() * 1.8,
+        SHOP.z - Math.sin(angle) * radius * 0.8,
+      );
     group.position.copy(from);
     group.rotation.set(0, 0, 0);
     group.scale.setScalar(visibleScale(0));
@@ -311,5 +315,11 @@ export function createCustomers(options: Options) {
     }
   };
 
-  return { update };
+  return {
+    update,
+    reply(place: Vector3) {
+      // Only the newest: a customer must not come back long after the letter.
+      replies[0] = place;
+    },
+  };
 }

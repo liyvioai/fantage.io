@@ -11,6 +11,7 @@ import { buildMachineRoom } from "./machine-room";
 import { createCore, createMachines } from "./machines";
 import { createMaterials } from "./materials";
 import { clamp01, smooth } from "./math";
+import { createOutreach } from "./outreach";
 import { createPower } from "./power";
 import { buildShops, SHOP } from "./shops";
 import { createShopStage } from "./shops/stage";
@@ -136,6 +137,14 @@ export function createWorld(options: Options) {
     },
   });
 
+  const outreach = createOutreach({
+    kit,
+    scene,
+    camera,
+    island,
+    onArrive: customers.reply,
+  });
+
   const tintWindow = () => {
     lights.shopWindow.color.set(stage.current().light);
   };
@@ -200,6 +209,7 @@ export function createWorld(options: Options) {
         level = finished.level;
         vault.freeze(finished.profits);
       } else {
+        outreach.update(time, shop, on);
         customers.update(time, shop, on);
         walkers.update(time, door, on);
         rings.update(time);
