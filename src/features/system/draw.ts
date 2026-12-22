@@ -1,45 +1,11 @@
 import type { Draw } from "@/components/sketch/Sketch";
 import { findMarks, positionAt } from "@/features/journey/marks";
 import { onTheme } from "@/lib/theme";
+import { compile, toRgb } from "@/lib/webgl";
 import { FRAGMENT, VERTEX } from "./shaders";
 import { cameraAt, project } from "./views";
 
 const BESIDE = "(min-width: 901px) and (min-aspect-ratio: 6/5)";
-
-/** Compiles beside the page, not in its way: that can take half a second. */
-async function compile(gl: WebGL2RenderingContext) {
-  const parallel = gl.getExtension("KHR_parallel_shader_compile");
-  const program = gl.createProgram();
-  for (const [type, source] of [
-    [gl.VERTEX_SHADER, VERTEX],
-    [gl.FRAGMENT_SHADER, FRAGMENT],
-  ] as const) {
-    const shader = gl.createShader(type);
-    if (!shader) return null;
-    gl.shaderSource(shader, source);
-    gl.compileShader(shader);
-    gl.attachShader(program, shader);
-  }
-  gl.linkProgram(program);
-  while (
-    parallel &&
-    !gl.isContextLost() &&
-    !gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR)
-  ) {
-    await new Promise(requestAnimationFrame);
-  }
-  if (gl.getProgramParameter(program, gl.LINK_STATUS)) return program;
-  if (!gl.isContextLost()) {
-    console.warn("The dots did not start.", gl.getProgramInfoLog(program));
-  }
-  return null;
-}
-
-/** "#0a1b2c" becomes three numbers from 0 to 1. */
-const toRgb = (hex: string) => {
-  const value = Number.parseInt(hex.trim().slice(1), 16);
-  return [(value >> 16) / 255, ((value >> 8) & 255) / 255, (value & 255) / 255];
-};
 
 /**
  * The dots behind the stages of the system. The scrollbar decides which shape
@@ -48,7 +14,7 @@ const toRgb = (hex: string) => {
 export const draw: Draw = async (canvas, signal) => {
   const root = canvas.closest<HTMLElement>("[data-system]");
   const gl = canvas.getContext("webgl2", { antialias: false });
-  const program = gl && (await compile(gl));
+  const program = gl && (await compile(gl, VERTEX, FRAGMENT));
   if (!root || !gl || !program || signal.aborted) return;
 
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

@@ -1,11 +1,11 @@
 export const CONTACT = {
   title: "Your next customer is already looking.",
-  sub: "Book a free 20-minute call. We'll show you where money slips through your business, and what we'd build to keep it.",
+  sub: "Book a free call. We'll show you where money slips through your business, and what we'd build to keep it.",
 } as const;
 
 export const BOOKING = {
   title: "Pick a time",
-  body: "20 minutes, free. The calendar comes from Cal.com and may set its own cookies.",
+  body: "The call is free. The calendar comes from Cal.com and may set its own cookies.",
   open: "Open the calendar",
 } as const;
 

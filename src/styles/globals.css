@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @import "./motion.css";
+@import "./founders.css" layer(components);
+@import "./footer.css" layer(components);
 @import "./cursor.css" layer(base);
 
 /* The film puts its words beside the scene, or on top of it. The first query
@@ -30,7 +32,7 @@
   --color-ink-deep: #0c2320;
   --color-viridian: #007358;
   --color-lamp: #ffcf9a;
-  /* An unlit window in the footer's skyline */
+  /* The inside of the founders' cube */
   --color-pane: #005f48;
   --color-field: #7c918c;
   --color-alert: #a34a1c;
@@ -572,13 +574,6 @@
   &:focus-visible {
     outline-color: var(--color-white);
   }
-}
-
-/* sketch/skyline.ts reads its colours from here. */
-.skyline {
-  --wall: var(--color-viridian);
-  --pane: var(--color-pane);
-  --light: var(--color-lamp);
 }
 
 /* An area made of dots, like the crowd they stand for. */

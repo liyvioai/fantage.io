@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
+import { FOUNDERS } from "@/content/founders";
 import { RESULTS } from "@/content/home";
 import { NIGHT } from "@/content/journey";
 import { LAUNCH, WEEKS } from "@/content/launch";
@@ -24,17 +25,18 @@ test("nothing makes the page scroll sideways", async ({ page }) => {
 test("every section fits on a laptop screen", async ({ page, isMobile }) => {
   test.skip(isMobile, "Phones scroll");
   await page.setViewportSize({ width: 1536, height: 730 });
-  for (const id of [
-    "gtm",
-    "calculator",
-    "results",
-    "how",
-    "about",
-    "faq",
-    "contact",
+  for (const part of [
+    "#gtm",
+    "#calculator",
+    "#results",
+    "#how",
+    ".founders-screen",
+    "#faq",
+    "#booking",
+    "footer",
   ]) {
-    const box = await page.locator(`#${id}`).boundingBox();
-    expect(Math.round(box?.height ?? 0), id).toBeLessThanOrEqual(735);
+    const box = await page.locator(part).boundingBox();
+    expect(Math.round(box?.height ?? 0), part).toBeLessThanOrEqual(735);
   }
 });
 
@@ -155,4 +157,86 @@ test("an empty form names what is missing", async ({ page }) => {
   await page.getByRole("button", { name: "Send message" }).click();
   await expect(page.getByText("Please add your name.")).toBeVisible();
   await expect(page.getByLabel("Your name")).toBeFocused();
+});
+
+/** Scrolls a number of screens past the top of a section. */
+const scrollPast = (page: Page, id: string, screens: number) =>
+  page.evaluate(
+    ([id, screens]) => {
+      const top = document.getElementById(id)?.getBoundingClientRect().top ?? 0;
+      window.scrollTo({
+        top: window.scrollY + top + screens * window.innerHeight,
+        behavior: "instant",
+      });
+    },
+    [id, screens] as const,
+  );
+
+test("the cube turns from the first founder to the second", async ({
+  page,
+}) => {
+  const [first, second] = FOUNDERS.map(({ name }) =>
+    page.getByRole("heading", { name }),
+  ) as [Locator, Locator];
+  const facing = async (name: Locator) => {
+    const box = await name.boundingBox();
+    // A face that is turned away has no height, or on a phone no width.
+    return (box?.height ?? 0) > 20 && (box?.width ?? 0) > 60;
+  };
+  await whenLive(async () => {
+    await scrollPast(page, "about", 0.2);
+    expect(await facing(first)).toBe(true);
+    expect(await facing(second)).toBe(false);
+  });
+  await whenLive(async () => {
+    await scrollPast(page, "about", 1.55);
+    expect(await facing(first)).toBe(false);
+    expect(await facing(second)).toBe(true);
+  });
+});
+
+test("the wheel glides and the cursor is ours, except in text fields", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "Touch screens keep their own scroll and no cursor");
+  await page.mouse.move(400, 300);
+  await expect(page.locator(".followers")).toBeAttached();
+  await page.mouse.wheel(0, 700);
+  await expect
+    .poll(() => page.evaluate(() => Math.round(window.scrollY)))
+    .toBeGreaterThan(690);
+
+  const cursorOf = (part: string) =>
+    page
+      .locator(part)
+      .first()
+      .evaluate((element) => getComputedStyle(element).cursor);
+  expect(await cursorOf("h1")).toContain("arrow.svg");
+  expect(await cursorOf("header a")).toContain("point.svg");
+  expect(await cursorOf("#contact textarea")).toBe("text");
+});
+
+test("a link in the header glides to its section", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "The links are in the menu");
+  await page.mouse.move(400, 300);
+  await expect(page.locator(".followers")).toBeAttached();
+  await page.getByRole("link", { name: "How it works" }).first().click();
+  await expect
+    .poll(async () => {
+      const box = await page.locator("#how").boundingBox();
+      return Math.abs(box?.y ?? 999);
+    })
+    .toBeLessThan(3);
+});
+
+test("a phone keeps its own scroll", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "Only for touch screens");
+  await jumpTo(page, "how");
+  await page.waitForTimeout(500);
+  await expect(page.locator("html")).not.toHaveClass(/lenis/);
+  await expect(page.locator(".followers")).toHaveCount(0);
 });

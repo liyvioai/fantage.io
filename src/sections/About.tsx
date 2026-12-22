@@ -1,47 +1,91 @@
 import { Sketch } from "@/components/sketch/Sketch";
-import { Section } from "@/components/ui/Section";
+import { Button } from "@/components/ui/Button";
+import { Container } from "@/components/ui/Section";
 import { FOUNDERS } from "@/content/founders";
 import { ABOUT } from "@/content/home";
+import { PRIMARY_CTA } from "@/content/site";
+import { Cube } from "@/features/founders/Cube";
+import { cn } from "@/lib/cn";
 
-/** The two founders, drawn with the same dots as their customers. */
+/** Two founders on one cube. The page turns it from the first to the second. */
 export function About() {
   return (
-    <Section id="about">
-      <div className="grid items-end gap-x-14 gap-y-5 desk:grid-cols-[1.25fr_1fr]">
-        <h2 className="text-balance font-display font-medium text-h2">
-          {ABOUT.title}
-        </h2>
-        <p className="max-w-[500px] text-pretty text-body text-muted">
-          {ABOUT.sub}
-        </p>
-      </div>
-      <div className="mt-[clamp(20px,4vh,56px)] grid gap-3 md:grid-cols-2">
-        {FOUNDERS.map(({ name, initials, role, body }) => (
-          <article
-            key={name}
-            className="flex flex-col overflow-hidden rounded-panel bg-raised"
-          >
-            <Sketch
-              name="initials"
-              data-text={initials}
-              className="block h-[clamp(200px,35vh,420px)] w-full"
-            />
-            <div className="grid gap-x-8 gap-y-2.5 p-[clamp(20px,2.2vw,34px)] pt-0 desk:grid-cols-[auto_minmax(0,1fr)] desk:items-start">
-              <div>
-                <h3 className="font-display font-medium text-[clamp(26px,2.3vw,36px)] leading-[1.08] tracking-[-0.03em]">
-                  {name}
-                </h3>
-                <p className="mt-1 font-medium text-[16px] text-accent">
-                  {role}
-                </p>
-              </div>
-              <p className="text-[16px] text-muted leading-[1.5] desk:justify-self-end desk:max-w-[300px]">
-                {body}
-              </p>
-            </div>
-          </article>
-        ))}
-      </div>
-    </Section>
+    <section id="about" className="founders">
+      <Container className="founders-screen">
+        <div className="grid items-end gap-x-14 gap-y-4 desk:grid-cols-[auto_minmax(0,1fr)]">
+          <h2 className="text-balance font-display font-medium text-h2 desk:whitespace-nowrap">
+            {ABOUT.title}
+          </h2>
+          <p className="max-w-[520px] text-pretty text-body text-muted desk:justify-self-end">
+            {ABOUT.sub}
+          </p>
+        </div>
+        <Cube>
+          {FOUNDERS.map(({ name, initials, role, body }, i) => {
+            const leads = i === 0;
+            return (
+              <article key={name} data-face={i} className="contents">
+                <div
+                  className={cn(
+                    "founder-face bg-raised",
+                    leads ? "founder-one" : "founder-two",
+                  )}
+                >
+                  <Sketch
+                    name="initials"
+                    data-text={initials}
+                    className="absolute inset-0 size-full"
+                  />
+                </div>
+                <div
+                  className={cn(
+                    "founder-face flex flex-col justify-end p-[clamp(20px,2.8vw,44px)]",
+                    leads
+                      ? "founder-two brand bg-viridian"
+                      : "founder-one bg-raised",
+                  )}
+                >
+                  <h3
+                    className={cn(
+                      "text-balance font-display font-medium leading-[1.02] tracking-[-0.035em]",
+                      leads
+                        ? "text-[clamp(34px,min(4vw,7.6vh),68px)]"
+                        : "text-[clamp(28px,min(3vw,5.8vh),50px)]",
+                    )}
+                  >
+                    {name}
+                  </h3>
+                  <p
+                    className={cn(
+                      "mt-2 font-medium",
+                      leads
+                        ? "text-[clamp(18px,1.5vw,22px)] text-white"
+                        : "text-[17px] text-accent",
+                    )}
+                  >
+                    {role}
+                  </p>
+                  <p className="mt-[clamp(10px,2vh,20px)] max-w-[440px] text-pretty text-[clamp(16px,1.2vw,18px)] text-muted leading-[1.5]">
+                    {body}
+                  </p>
+                  {leads && (
+                    <Button
+                      href="#contact"
+                      className="mt-[clamp(14px,2.8vh,28px)] self-start"
+                    >
+                      {PRIMARY_CTA}
+                    </Button>
+                  )}
+                </div>
+              </article>
+            );
+          })}
+          <span className="founder-face founder-one founder-blank bg-raised text-field" />
+          <span className="founder-face founder-two founder-blank bg-viridian text-white" />
+          <span className="founder-end founder-one" />
+          <span className="founder-end founder-two" />
+        </Cube>
+      </Container>
+    </section>
   );
 }

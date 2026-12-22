@@ -22,7 +22,7 @@ export const PROCESS = {
   others: "What you may be used to",
   steps: [
     {
-      title: "A 20-minute call",
+      title: "A free call",
       body: "We find exactly where you lose customers and time, before you have to explain it.",
       them: "Waits for you to send a brief",
     },
@@ -89,5 +89,5 @@ export const RESULTS = {
 
 export const ABOUT = {
   title: "Two founders. No handoffs.",
-  sub: "The people who scope your system are the people who build it, and they stay with it after launch. We work remotely with businesses worldwide.",
+  sub: "The people who scope your system are the people who build it, and they stay with it after launch.",
 } as const;

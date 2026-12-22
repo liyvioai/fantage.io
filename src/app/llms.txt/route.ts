@@ -31,7 +31,7 @@ ${list(FOUNDERS.map(({ name, role, body }) => `${name}, ${role}. ${body}`))}
 
 ## Contact
 
-${list([`Email: ${SITE.email}`, `Book a free 20-minute call: ${url}/#contact`, `Website: ${url}`])}
+${list([`Email: ${SITE.email}`, `Book a free call: ${url}/#contact`, `Website: ${url}`])}
 `;
   return new Response(text, {
     headers: { "Content-Type": "text/plain; charset=utf-8" },

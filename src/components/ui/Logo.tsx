@@ -34,6 +34,16 @@ export function Logo({ className }: { className?: string }) {
   );
 }
 
+/** Only the mark. Decorative. */
+export function Mark({ className }: { className?: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 100.42 79.91" className={className}>
+      <path className="fill-logo-green" d={MARK.green} />
+      <path className="fill-logo-grey" d={MARK.grey} />
+    </svg>
+  );
+}
+
 /** Only the letters, in the current text colour. Decorative. */
 export function Wordmark({ className }: { className?: string }) {
   return (

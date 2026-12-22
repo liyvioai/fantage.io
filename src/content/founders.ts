@@ -1,10 +1,10 @@
-/** `initials` are drawn in dots until there are photos. */
+/** `initials` are drawn in dots until there are photos. The first one leads. */
 export const FOUNDERS = [
   {
     name: "Abdul Rehman Ch",
     initials: "AR",
-    role: "Co-founder",
-    body: "Strategy, go-to-market and sales. Turns your problem into a clear plan and a fixed price.",
+    role: "Co-founder & COO",
+    body: "Runs the company day to day: strategy, go-to-market, sales and delivery. Turns your problem into a clear plan and a fixed price.",
   },
   {
     name: "Ahmed Raza Hassan",

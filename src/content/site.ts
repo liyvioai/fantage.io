@@ -18,7 +18,8 @@ export const NAV = [
 export const FOOTER_NAV = [...NAV, { label: "FAQ", href: "#faq" }] as const;
 
 export const FOOTER = {
-  statement: "The business is yours. We build the machine underneath.",
+  statement: ["The business is yours.", "We build the machine underneath."],
+  sub: "Strategy, marketing, sales and software, all working on one thing: your income.",
   place: "Working remotely with businesses worldwide",
 } as const;
 

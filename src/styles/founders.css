@@ -1,0 +1,152 @@
+/* A box cut into two halves that turn against each other. On a computer the cut
+   is upright and the box turns like a wheel. On a phone the halves are on top
+   of each other and turn like a door. features/founders/turn.ts sets `--turn`:
+   -1 is the blank side, 0 the first founder, 1 the second. */
+.founders-cube {
+  --turn: 0;
+  --edge: 0;
+  display: grid;
+  grid-template-columns: 57fr 43fr;
+  grid-auto-rows: minmax(clamp(300px, 46vh, 420px), auto);
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  margin-top: clamp(28px, 6vh, 76px);
+
+  @media (max-width: 767px) {
+    grid-template-columns: none;
+    grid-auto-rows: minmax(220px, auto);
+  }
+}
+
+.founders-screen {
+  padding-block: var(--spacing-section);
+}
+
+.founder-face {
+  position: relative;
+  overflow: hidden;
+}
+
+.founder-blank,
+.founder-end {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .founders {
+    height: 260svh;
+    overflow: clip;
+  }
+
+  .founders-screen {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100svh;
+    padding-top: clamp(76px, 11vh, 110px);
+    padding-bottom: clamp(20px, 4vh, 60px);
+  }
+
+  .founders-cube {
+    --round: calc(var(--radius-panel) * (1 - var(--edge)));
+    --half: calc(var(--tall) / 2);
+    --tall: clamp(320px, 58vh, 640px);
+    height: var(--tall);
+    grid-template-rows: 100%;
+    overflow: visible;
+    border-radius: 0;
+    perspective: 1900px;
+    transform-style: preserve-3d;
+
+    @media (max-width: 767px) {
+      --half: calc((100vw - 2 * var(--spacing-gutter)) / 2);
+      --tall: min(66svh, 560px);
+      grid-template-rows: 40% 60%;
+      perspective: 1100px;
+    }
+  }
+
+  .founder-one {
+    --way: 1;
+    grid-area: 1 / 1;
+    border-radius: var(--round) 0 0 var(--round);
+
+    @media (max-width: 767px) {
+      border-radius: var(--round) var(--round) 0 0;
+    }
+  }
+
+  .founder-two {
+    --way: -1;
+    grid-area: 1 / 2;
+    border-radius: 0 var(--round) var(--round) 0;
+
+    @media (max-width: 767px) {
+      grid-area: 2 / 1;
+      border-radius: 0 0 var(--round) var(--round);
+    }
+  }
+
+  .founder-face,
+  .founder-end {
+    --angle: calc((var(--turn) - var(--face, 0)) * var(--way) * 90deg);
+    --back: calc(var(--half) * -1 - var(--edge) * 330px);
+    display: block;
+    backface-visibility: hidden;
+    transform: translateZ(var(--back)) rotateX(var(--angle))
+      translateZ(var(--half));
+
+    @media (max-width: 767px) {
+      transform: translateZ(var(--back)) rotateY(var(--angle))
+        translateZ(var(--half));
+    }
+  }
+
+  [data-face="1"] > .founder-face {
+    --face: 1;
+  }
+
+  .founder-blank {
+    --face: -1;
+    background-image: radial-gradient(
+      circle,
+      currentColor 1.6px,
+      transparent 2.1px
+    );
+    background-size: 13px 13px;
+  }
+
+  /* The light comes from the visitor's side. */
+  .founder-face::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-ink-deep);
+    opacity: calc(
+      0.46 *
+      max(var(--turn) - var(--face, 0), var(--face, 0) - var(--turn))
+    );
+    pointer-events: none;
+  }
+
+  /* The cut: only seen while the halves stand at different angles. */
+  .founder-end {
+    justify-self: end;
+    width: var(--tall);
+    background: var(--color-pane);
+    transform: translateZ(var(--back)) rotateX(var(--angle)) translateX(50%)
+      rotateY(90deg);
+
+    &.founder-two {
+      justify-self: start;
+      transform: translateZ(var(--back)) rotateX(var(--angle)) translateX(-50%)
+        rotateY(-90deg);
+    }
+
+    @media (max-width: 767px) {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,85 @@
+:root {
+  /* The rows of letters between the page and the footer, 22px each. */
+  --letters: 132px;
+
+  @media (min-width: 901px) {
+    --letters: 154px;
+  }
+
+  @media (min-width: 901px) and (min-height: 860px) {
+    --letters: 198px;
+  }
+}
+
+/* It lies over the end of the page, which shows between the letters.
+   features/footer/draw.ts reads the colours from here. */
+.site-footer {
+  --footer-dot: #6b8a83;
+  --footer-accent: var(--color-viridian);
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-top: calc(var(--letters) * -1);
+  padding-top: var(--letters);
+  overflow: hidden;
+
+  :root[data-theme="dark"] & {
+    --footer-dot: #55747b;
+    --footer-accent: var(--color-mint);
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: var(--letters) 0 0;
+    background: var(--color-night);
+  }
+
+  @media (min-width: 901px) {
+    min-height: 100svh;
+  }
+}
+
+/* The mark over the letters on a phone, the whole logo in one line above it. */
+.footer-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7vw;
+  width: 88vw;
+  margin: 56px auto 22vw;
+
+  & > :first-child {
+    width: 62%;
+  }
+
+  & > :last-child {
+    width: 100%;
+  }
+
+  @media (min-width: 768px) {
+    position: relative;
+    display: block;
+    flex: none;
+    width: min(92vw, 178svh);
+    margin: clamp(10px, 2.2vh, 40px) auto clamp(6px, 1vh, 16px);
+    aspect-ratio: 376.4 / 79.91;
+
+    & > * {
+      position: absolute;
+    }
+
+    & > :first-child {
+      left: 0;
+      width: 26.68%;
+    }
+
+    & > :last-child {
+      top: 27.28%;
+      right: 0;
+      width: 70.94%;
+    }
+  }
+}
