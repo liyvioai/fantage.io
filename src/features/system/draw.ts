@@ -1,11 +1,14 @@
 import type { Draw } from "@/components/sketch/Sketch";
 import { findMarks, positionAt } from "@/features/journey/marks";
+import { findRooms } from "@/features/journey/rooms";
 import { onTheme } from "@/lib/theme";
 import { compile, toRgb } from "@/lib/webgl";
 import { FRAGMENT, VERTEX } from "./shaders";
-import { cameraAt, project } from "./views";
+import { cameraAt, type Place, placesIn, project } from "./views";
 
-const BESIDE = "(min-width: 901px) and (min-aspect-ratio: 6/5)";
+/** Down to here a label would be under the header. */
+const HEADER = 96;
+const BESIDE = "(min-width: 640px) and (min-aspect-ratio: 6/5)";
 
 /**
  * The dots behind the stages of the system. The scrollbar decides which shape
@@ -41,6 +44,7 @@ export const draw: Draw = async (canvas, signal) => {
     size: uniform("size"),
     distance: uniform("distance"),
     beside: uniform("beside"),
+    words: uniform("words"),
     pointer: uniform("pointer"),
     aspect: uniform("aspect"),
   };
@@ -57,6 +61,9 @@ export const draw: Draw = async (canvas, signal) => {
 
   let marks = findMarks(root);
   let size = { width: 1, height: 1 };
+  /** On an upright screen: a place for each shape, and where its words begin. */
+  let places: Place[] | null = null;
+  let tops: number[] = [];
   let stage = -1;
   let seconds = 0;
   let last = 0;
@@ -69,8 +76,13 @@ export const draw: Draw = async (canvas, signal) => {
     for (const { label, stage: own, at } of labels) {
       const near = Math.max(0, 1 - Math.abs(stage - own) * 5);
       const place = near > 0 && project(matrix, at);
-      // On a phone the words are below the dots.
-      const hidden = !place || (!beside.matches && place[1] > 0.4);
+      // On an upright screen: not under the header, and not on the words.
+      const hidden =
+        !place ||
+        (places &&
+          (place[1] > (tops[own] ?? 1) || place[1] * size.height < HEADER)) ||
+        // On a tablet held sideways the words reach further to the right.
+        (!places && size.width < 1.55 * size.height && place[0] < 0.52);
       label.style.opacity = hidden ? "0" : String(near);
       if (hidden) continue;
       const x = Math.max(60, Math.min(size.width - 60, place[0] * size.width));
@@ -109,12 +121,16 @@ export const draw: Draw = async (canvas, signal) => {
       turn: still ? 0 : lean.x + Math.sin(seconds * 0.2) * 0.05,
       tilt: lean.y,
       aspect,
-      beside: beside.matches,
+      places,
     });
     gl.uniformMatrix4fv(at.camera, false, matrix);
     gl.uniform1f(at.time, seconds + 20);
     gl.uniform1f(at.stage, stage);
     gl.uniform1f(at.beside, beside.matches ? 1 : 0);
+    const from = tops[Math.floor(stage)] ?? 1;
+    const to = tops[Math.floor(stage) + 1] ?? from;
+    const words = from + (to - from) * (stage % 1);
+    gl.uniform1f(at.words, 1 - 2 * words);
     gl.uniform1f(at.distance, distance);
     // Further away the dots shrink less than they should, to stay visible.
     gl.uniform1f(at.size, canvas.height * 0.034 * Math.sqrt(distance / 11));
@@ -148,6 +164,9 @@ export const draw: Draw = async (canvas, signal) => {
     const { clientWidth: width, clientHeight: height } = canvas;
     if (!width || !height) return;
     size = { width, height };
+    const rooms = findRooms(root);
+    places = beside.matches ? null : placesIn(rooms, size);
+    tops = rooms.map((room) => (room ? room.to / height : 1));
     const ratio = Math.min(1.5, window.devicePixelRatio);
     canvas.width = width * ratio;
     canvas.height = height * ratio;

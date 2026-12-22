@@ -1,40 +1,62 @@
-/** From best to lightest. Pixels cost the most, and the words are not in them. */
-export const LEVELS = [
-  { pixelRatio: 1.75, bloom: true },
-  { pixelRatio: 1.25, bloom: true },
-  { pixelRatio: 1, bloom: true },
-  { pixelRatio: 0.8, bloom: true },
-  { pixelRatio: 0.65, bloom: false },
-] as const;
+import type { Viewport } from "../protocol";
 
-/** The level after `steps`. Those a screen cannot tell apart do not count. */
-export function lowerLevel(level: number, steps: number, pixelRatio: number) {
-  const same = LEVELS.findLastIndex((it) => it.pixelRatio >= pixelRatio);
-  return Math.min(Math.max(level, same) + steps, LEVELS.length - 1);
+/** Pixels for each pixel of the page, from best to lightest. */
+const RATIOS = [1.75, 1.25, 1, 0.8, 0.65];
+/** A picture with fewer pixels than this looks blurred, on any screen. */
+const LEAST_PIXELS = 470_000;
+
+export type Level = { pixelRatio: number; bloom: boolean };
+
+/**
+ * What a screen can choose from. Pixels cost the most, but a phone has few to
+ * begin with: it gives up the glow before it gives up a sharp picture.
+ */
+export function levelsFor({
+  width,
+  height,
+  pixelRatio,
+}: Pick<Viewport, "width" | "height" | "pixelRatio">): Level[] {
+  const least = Math.min(
+    pixelRatio,
+    // A soft picture is easy to see on a sharp screen.
+    Math.max(
+      pixelRatio >= 2 ? 1 : 0.65,
+      Math.sqrt(LEAST_PIXELS / Math.max(1, width * height)),
+    ),
+  );
+  const ratios = new Set(
+    RATIOS.map((ratio) => Math.max(least, Math.min(ratio, pixelRatio))),
+  );
+  return [
+    ...[...ratios].map((ratio) => ({ pixelRatio: ratio, bloom: true })),
+    { pixelRatio: least, bloom: false },
+  ];
 }
 
 /** One measurement: this many seconds, and at least this many frames. */
 const SECONDS = 0.8;
 const FRAMES = 8;
-/** The slowest average that still looks smooth. */
+/** The slowest frame that still looks smooth. */
 const SLOW = 1 / 38;
 /** A longer gap is a hidden tab or a busy page, not a slow graphics card. */
 const PAUSE = 0.4;
 
 /** Asks for one step less when frames are slow, and two when far too slow. */
 export function createQualityGuard(lower: (steps: number) => void) {
-  let frames = 0;
+  let frames: number[] = [];
   // The first moments also load pictures and set up the page.
   let total = -SECONDS;
   return (elapsed: number) => {
     if (elapsed <= 0 || elapsed >= PAUSE) return;
     total += elapsed;
     if (total <= 0) return;
-    frames += 1;
-    if (total < SECONDS || frames < FRAMES) return;
-    const average = total / frames;
-    if (average > SLOW) lower(average > 2 * SLOW ? 2 : 1);
-    frames = 0;
+    frames.push(elapsed);
+    if (total < SECONDS || frames.length < FRAMES) return;
+    // The middle one: a busy page delays a few frames, a slow card all of them.
+    frames.sort((a, b) => a - b);
+    const typical = frames[frames.length >> 1] ?? 0;
+    if (typical > SLOW) lower(typical > 2 * SLOW ? 2 : 1);
+    frames = [];
     total = 0;
   };
 }

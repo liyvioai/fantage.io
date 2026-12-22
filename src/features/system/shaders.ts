@@ -17,6 +17,8 @@ uniform float size;
 uniform float distance;
 /** 1 when the words stand beside the dots. */
 uniform float beside;
+/** Where the words below the dots begin, from -1 to 1. */
+uniform float words;
 uniform vec2 pointer;
 uniform float aspect;
 uniform vec3 plain;
@@ -228,12 +230,12 @@ void main() {
   float far = smoothstep(distance + 10.5, distance - 1.5, gl_Position.w);
   // No dots behind the words.
   vec2 place = gl_Position.xy / gl_Position.w;
-  float words = min(stage, 1.0) * mix(
-    smoothstep(0.12, -0.1, place.y),
+  float hidden = min(stage, 1.0) * mix(
+    smoothstep(words + 0.08, words - 0.02, place.y),
     smoothstep(0.08, -0.3, place.x),
     beside
   );
-  color = vec4(mixed, clamp(dot_a.tone.z, 0.0, 1.0) * mix(0.12, 1.0, far) * (1.0 - words));
+  color = vec4(mixed, clamp(dot_a.tone.z, 0.0, 1.0) * mix(0.12, 1.0, far) * (1.0 - hidden));
 }
 `;
 

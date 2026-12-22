@@ -31,17 +31,17 @@ function Job({ name, from, to, week }: JobProps) {
     >
       <span
         className={cn(
-          "block whitespace-nowrap pb-1 text-[13.5px] text-text transition-opacity duration-500 md:hidden",
-          from > 6 && "flex justify-end",
+          "relative block w-fit whitespace-nowrap bg-page pr-1.5 pb-1 text-[13.5px] md:text-[15px] text-text transition-opacity duration-500 roomy:hidden",
+          from > 6 && "ml-auto pr-0 pl-1.5",
           done === 0 && "opacity-60",
         )}
       >
         {name}
       </span>
-      <span className="relative flex h-2.5 items-center overflow-hidden rounded-[10px] bg-wash text-[15px] text-muted md:h-[clamp(26px,3.8vh,42px)]">
+      <span className="relative flex h-2.5 items-center overflow-hidden rounded-[10px] bg-wash text-[15px] text-muted md:h-3.5 roomy:h-[clamp(26px,3.8vh,42px)]">
         <span
           aria-hidden="true"
-          className="whitespace-nowrap px-4 max-md:hidden"
+          className="whitespace-nowrap px-4 max-roomy:hidden"
         >
           {name}
         </span>
@@ -50,7 +50,7 @@ function Job({ name, from, to, week }: JobProps) {
           style={{ clipPath: `inset(0 ${(1 - done) * 100}% 0 0)` }}
           className="absolute inset-0 flex items-center bg-accent text-page transition-[clip-path] duration-700 ease-slide"
         >
-          <span className="whitespace-nowrap px-4 font-medium max-md:hidden">
+          <span className="whitespace-nowrap px-4 font-medium max-roomy:hidden">
             {name}
           </span>
         </span>
@@ -78,7 +78,13 @@ export function LaunchPlan() {
         setWeek(1);
         setPlaying(true);
       },
-      { threshold: 0.6 },
+      // On a low screen the board is never seen whole.
+      {
+        threshold: Math.min(
+          0.6,
+          (0.6 * window.innerHeight) / board.current.offsetHeight,
+        ),
+      },
     );
     observer.observe(board.current);
     return () => observer.disconnect();
@@ -131,14 +137,14 @@ export function LaunchPlan() {
             {LAUNCH.week}&nbsp;{week}
           </span>
         </label>
-        <ul className="relative flex flex-col gap-2.5 py-1 md:gap-[5px]">
+        <ul className="relative flex flex-col gap-2.5 py-1 roomy:gap-[5px]">
           {JOBS.map((job) => (
             <Job key={job.name} {...job} week={week} />
           ))}
         </ul>
       </div>
 
-      <div className="mt-[clamp(18px,3.2vh,40px)] grid items-start gap-x-12 gap-y-7 desk:grid-cols-[1.35fr_1.2fr_auto]">
+      <div className="mt-[clamp(18px,3.2vh,40px)] grid items-start gap-x-12 gap-y-7 md:grid-cols-[1.35fr_1.2fr] beside:grid-cols-[1.35fr_1.2fr_auto]">
         <div>
           <p
             key={news}

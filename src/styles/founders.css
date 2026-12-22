@@ -1,20 +1,21 @@
 /* A box cut into two halves that turn against each other. On a computer the cut
-   is upright and the box turns like a wheel. On a phone the halves are on top
-   of each other and turn like a door. features/founders/turn.ts sets `--turn`:
-   -1 is the blank side, 0 the first founder, 1 the second. */
+   is upright and the box turns like a wheel. On a phone and an upright tablet
+   the halves are on top of each other and turn like a door.
+   features/founders/turn.ts sets `--turn`: -1 is the blank side, 0 the first
+   founder, 1 the second. */
 .founders-cube {
   --turn: 0;
   --edge: 0;
   display: grid;
-  grid-template-columns: 57fr 43fr;
+  grid-template-columns: minmax(0, 57fr) minmax(0, 43fr);
   grid-auto-rows: minmax(clamp(300px, 46vh, 420px), auto);
   overflow: hidden;
   border-radius: var(--radius-panel);
   margin-top: clamp(28px, 6vh, 76px);
 
-  @media (max-width: 767px) {
-    grid-template-columns: none;
-    grid-auto-rows: minmax(220px, auto);
+  @media not all and (min-width: 640px) and (min-aspect-ratio: 6 / 5) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: minmax(clamp(220px, 34vw, 380px), auto);
   }
 }
 
@@ -58,12 +59,23 @@
     height: 100svh;
     padding-top: clamp(76px, 11vh, 110px);
     padding-bottom: clamp(20px, 4vh, 60px);
+
+    @media (max-height: 740px) and (max-width: 640px) {
+      padding-top: 70px;
+      padding-bottom: 8px;
+    }
+  }
+
+  .founders-sub {
+    @media (max-height: 740px) and (max-width: 640px), (max-height: 520px) {
+      display: none;
+    }
   }
 
   .founders-cube {
     --round: calc(var(--radius-panel) * (1 - var(--edge)));
     --half: calc(var(--tall) / 2);
-    --tall: clamp(320px, 58vh, 640px);
+    --tall: clamp(200px, 58vh, 640px);
     height: var(--tall);
     grid-template-rows: 100%;
     overflow: visible;
@@ -71,11 +83,24 @@
     perspective: 1900px;
     transform-style: preserve-3d;
 
-    @media (max-width: 767px) {
+    @media not all and (min-width: 640px) and (min-aspect-ratio: 6 / 5) {
       --half: calc((100vw - 2 * var(--spacing-gutter)) / 2);
       --tall: min(66svh, 560px);
       grid-template-rows: 40% 60%;
       perspective: 1100px;
+
+      /* A small phone: the panel needs its height for the words. */
+      @media (max-height: 740px) {
+        --tall: min(74svh, 560px);
+        grid-template-rows: minmax(0, 1fr) auto;
+        margin-top: 16px;
+      }
+
+      @media (min-width: 640px) {
+        --tall: min(66svh, 940px);
+        grid-template-rows: 50% 50%;
+        perspective: 2400px;
+      }
     }
   }
 
@@ -84,7 +109,7 @@
     grid-area: 1 / 1;
     border-radius: var(--round) 0 0 var(--round);
 
-    @media (max-width: 767px) {
+    @media not all and (min-width: 640px) and (min-aspect-ratio: 6 / 5) {
       border-radius: var(--round) var(--round) 0 0;
     }
   }
@@ -94,7 +119,7 @@
     grid-area: 1 / 2;
     border-radius: 0 var(--round) var(--round) 0;
 
-    @media (max-width: 767px) {
+    @media not all and (min-width: 640px) and (min-aspect-ratio: 6 / 5) {
       grid-area: 2 / 1;
       border-radius: 0 0 var(--round) var(--round);
     }
@@ -109,7 +134,7 @@
     transform: translateZ(var(--back)) rotateX(var(--angle))
       translateZ(var(--half));
 
-    @media (max-width: 767px) {
+    @media not all and (min-width: 640px) and (min-aspect-ratio: 6 / 5) {
       transform: translateZ(var(--back)) rotateY(var(--angle))
         translateZ(var(--half));
     }
@@ -165,7 +190,7 @@
         rotateY(-90deg);
     }
 
-    @media (max-width: 767px) {
+    @media not all and (min-width: 640px) and (min-aspect-ratio: 6 / 5) {
       display: none;
     }
   }

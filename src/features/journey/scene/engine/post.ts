@@ -123,10 +123,10 @@ export function createPost(
     },
 
     /** `glow` is 1 at night, and less when the whole sky is bright. */
-    grade({ shade, upright, mist }: Shot, glow: number, beside: boolean) {
+    grade({ shade, floor, mist }: Shot, glow: number, beside: boolean) {
       bloom.strength = STRENGTH * glow;
       if (beside) uniforms.uShade.value.set(...shade);
-      else uniforms.uShade.value.set(0, upright[2]);
+      else uniforms.uShade.value.set(0, floor);
       uniforms.uMist.value = mist;
     },
 

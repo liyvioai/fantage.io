@@ -1,4 +1,5 @@
 import { BESIDE } from "../layout";
+import { findRooms } from "../rooms";
 import { createEvent } from "./events";
 import type {
   SceneCommand,
@@ -14,6 +15,8 @@ const MIN_INTERVAL = 13;
 type Options = Omit<SceneOptions, "viewport"> & {
   /** The canvas is added here and fills it. */
   stage: HTMLElement;
+  /** Everything that stands on top of it. */
+  journey: HTMLElement;
 };
 
 export const canRunScene = () =>
@@ -21,7 +24,7 @@ export const canRunScene = () =>
   "transferControlToOffscreen" in HTMLCanvasElement.prototype;
 
 /** Starts the scene in a worker and puts its canvas on the stage. */
-export function createScene({ stage, ...options }: Options) {
+export function createScene({ stage, journey, ...options }: Options) {
   const canvas = document.createElement("canvas");
   canvas.className = "absolute inset-0 size-full animate-appear";
   const worker = new Worker(new URL("./engine/worker.ts", import.meta.url), {
@@ -33,6 +36,7 @@ export function createScene({ stage, ...options }: Options) {
     height: stage.clientHeight,
     pixelRatio: window.devicePixelRatio,
     beside: window.matchMedia(BESIDE).matches,
+    rooms: findRooms(journey),
   });
 
   const events = {

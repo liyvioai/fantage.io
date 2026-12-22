@@ -86,7 +86,7 @@ export function Factory() {
                 >
                   <span
                     data-job={peopleFor(hand)}
-                    className="block h-[76px] md:h-[clamp(128px,22vh,210px)]"
+                    className="block h-[76px] md:h-[clamp(128px,22vh,210px)] stacked:md:h-[clamp(118px,15.5vw,176px)]"
                   />
                   <span className="block md:mt-2">
                     <span className="block font-medium text-[clamp(15.5px,1.2vw,18px)] text-text">
@@ -111,8 +111,8 @@ export function Factory() {
         </ul>
       </div>
 
-      <div className="mt-[clamp(20px,4vh,48px)] grid items-end gap-x-12 gap-y-7 desk:grid-cols-[auto_auto_1fr_auto]">
-        <p className="min-w-[150px]">
+      <div className="mt-[clamp(20px,4vh,48px)] grid grid-cols-2 items-end gap-x-6 gap-y-7 md:gap-x-12 beside:grid-cols-[auto_auto_1fr_auto]">
+        <p className="desk:min-w-[150px]">
           <strong className={cn(number, "text-text")}>
             <LiveNumber value={hours} />
           </strong>
@@ -120,7 +120,7 @@ export function Factory() {
             {FACTORY.total}
           </span>
         </p>
-        <p className="min-w-[210px]">
+        <p className="desk:min-w-[210px]">
           <strong className={cn(number, "text-money")}>
             <LiveNumber value={wages} format={USD} />
           </strong>
@@ -128,7 +128,7 @@ export function Factory() {
             {FACTORY.wages}
           </span>
         </p>
-        <p className="max-w-[320px]">
+        <p className="col-span-full max-w-[320px] md:col-span-1">
           <span className="block text-[15px] text-muted">
             {FACTORY.instead}
           </span>
@@ -136,7 +136,10 @@ export function Factory() {
             {FACTORY.better}
           </span>
         </p>
-        <Button href="#contact" className="justify-self-start">
+        <Button
+          href="#contact"
+          className="justify-self-start max-md:col-span-full"
+        >
           {FACTORY.cta}
         </Button>
       </div>

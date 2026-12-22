@@ -16,7 +16,7 @@ export function About() {
           <h2 className="text-balance font-display font-medium text-h2 desk:whitespace-nowrap">
             {ABOUT.title}
           </h2>
-          <p className="max-w-[520px] text-pretty text-body text-muted desk:justify-self-end">
+          <p className="founders-sub max-w-[520px] text-pretty text-body text-muted desk:justify-self-end">
             {ABOUT.sub}
           </p>
         </div>
@@ -81,7 +81,7 @@ export function About() {
                   {leads && (
                     <Button
                       href="#contact"
-                      className="mt-[clamp(14px,2.8vh,28px)] self-start"
+                      className="mt-[clamp(14px,2.8vh,28px)] self-start low:hidden"
                     >
                       {PRIMARY_CTA}
                     </Button>

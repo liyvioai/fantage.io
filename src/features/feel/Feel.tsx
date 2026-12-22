@@ -10,6 +10,16 @@ import { whenIdle } from "@/lib/when-idle";
  */
 export function Feel() {
   useEffect(() => {
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (still.matches || CSS.supports("animation-timeline: view()")) return;
+    const abort = new AbortController();
+    import("./chapters").then(({ startChapters }) => {
+      if (!abort.signal.aborted) startChapters(abort.signal);
+    });
+    return () => abort.abort();
+  }, []);
+
+  useEffect(() => {
     const plain = window.matchMedia(
       "(hover: none), (pointer: coarse), (prefers-reduced-motion: reduce)",
     );

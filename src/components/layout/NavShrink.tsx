@@ -19,6 +19,8 @@ export function NavShrink() {
     update();
     window.addEventListener("scroll", update, { passive: true });
 
+    // Pages without the film are past it from the start.
+    header.toggleAttribute("data-past-film", !document.getElementById("top"));
     const parts = [...document.querySelectorAll<HTMLElement>("[data-tone]")];
     const behind = new Set<Element>();
     const observer = new IntersectionObserver(

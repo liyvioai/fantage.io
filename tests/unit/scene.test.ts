@@ -7,8 +7,7 @@ import {
 import { applyDesignLook } from "@/features/journey/scene/engine/look";
 import {
   createQualityGuard,
-  LEVELS,
-  lowerLevel,
+  levelsFor,
 } from "@/features/journey/scene/engine/quality";
 import { SHOTS, shotAt } from "@/features/journey/scene/engine/shots";
 import { layOutClouds } from "@/features/journey/scene/engine/sky/clouds";
@@ -110,10 +109,25 @@ describe("quality", () => {
     expect(play(10, 2)[0]).toBe(2);
   });
 
-  it("skips the levels that a screen cannot tell apart", () => {
-    expect(LEVELS[lowerLevel(0, 1, 3)]?.pixelRatio).toBe(1.25);
-    expect(LEVELS[lowerLevel(0, 1, 1)]?.pixelRatio).toBe(0.8);
-    expect(lowerLevel(4, 2, 1)).toBe(4);
+  it("does not mistake a busy page for a slow graphics card", () => {
+    const lower = vi.fn();
+    const guard = createQualityGuard(lower);
+    for (let i = 0; i < 400; i += 1) guard(i % 4 === 0 ? 0.12 : 1 / 60);
+    expect(lower).not.toHaveBeenCalled();
+  });
+
+  it("only offers levels that a screen can tell apart", () => {
+    const laptop = levelsFor({ width: 1536, height: 730, pixelRatio: 1 });
+    expect(laptop.map(({ pixelRatio }) => pixelRatio)).toEqual([
+      1, 0.8, 0.65, 0.65,
+    ]);
+    expect(laptop.at(-1)?.bloom).toBe(false);
+  });
+
+  it("keeps the picture sharp on a phone", () => {
+    const phone = levelsFor({ width: 390, height: 844, pixelRatio: 3 });
+    expect(phone[0]?.pixelRatio).toBe(1.75);
+    for (const { pixelRatio } of phone) expect(pixelRatio).toBeGreaterThan(1);
   });
 });
 

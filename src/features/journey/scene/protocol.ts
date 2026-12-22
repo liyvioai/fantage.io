@@ -1,3 +1,5 @@
+import type { Room } from "../rooms";
+
 /**
  * What the page and the scene say to each other. The scene runs in a worker, so
  * building and drawing it never blocks a click or a scroll.
@@ -9,6 +11,8 @@ export type Viewport = {
   pixelRatio: number;
   /** The words are beside the scene, not on top of it. */
   beside: boolean;
+  /** For each stop, the free part of the screen next to its words. */
+  rooms: readonly (Room | null)[];
 };
 
 /** The parts of the scene that react to a click. */

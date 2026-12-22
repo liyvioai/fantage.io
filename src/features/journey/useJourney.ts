@@ -159,12 +159,13 @@ export function useJourney(parts: Parts) {
   const start = useEffectEvent(
     async (signal: AbortSignal, isInView: () => boolean) => {
       const { createScene, canRunScene } = await import("./scene");
-      if (signal.aborted || !stage.current) return;
+      if (signal.aborted || !stage.current || !journey.current) return;
       if (!canRunScene()) throw new Error("No canvas in workers");
       const startedAt = performance.now();
       const stop = frozen();
       const created = createScene({
         stage: stage.current,
+        journey: journey.current,
         industry,
         position: stop?.position ?? position.current,
         still: prefersStill(),

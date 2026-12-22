@@ -10,8 +10,16 @@ import { NAV, PRIMARY_CTA } from "@/content/site";
 const ICON_BUTTON =
   "grid size-11 flex-none place-items-center rounded-full border border-text/20 text-text";
 
+/** The page stays where it is while the menu is open. */
+const holdPage = (hold: boolean) =>
+  document.documentElement.toggleAttribute("data-menu", hold);
+
 export function MobileMenu() {
   const sheet = useRef<HTMLDialogElement>(null);
+  const open = () => {
+    sheet.current?.showModal();
+    holdPage(true);
+  };
   const close = () => sheet.current?.close();
 
   return (
@@ -20,12 +28,12 @@ export function MobileMenu() {
         type="button"
         aria-label="Open menu"
         aria-haspopup="dialog"
-        onClick={() => sheet.current?.showModal()}
+        onClick={open}
         className={ICON_BUTTON}
       >
         <Icon name="menu" size={20} />
       </button>
-      <Sheet ref={sheet} label="Menu">
+      <Sheet ref={sheet} label="Menu" onClose={() => holdPage(false)}>
         <div className="flex items-center justify-between py-[7px] pr-[7px] pl-3.5">
           <Logo className="h-6" />
           <button

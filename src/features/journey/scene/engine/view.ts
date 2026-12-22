@@ -1,6 +1,8 @@
 import { MathUtils, PerspectiveCamera } from "three";
+import { fitInto } from "../../rooms";
 import type { Viewport } from "../protocol";
-import { type Shot, shotAt } from "./shots";
+import { lerp } from "./math";
+import { between, SHOTS, type Shot, shotAt } from "./shots";
 
 /** How fast the camera catches up with the scrollbar, per second. */
 const CATCH_UP = 4.2;
@@ -15,12 +17,32 @@ export function createView(start: number) {
   let goal = start;
   let position = start;
   let shot: Shot = shotAt(start);
+  /** On upright screens: for each stop, the units across and how far down. */
+  let upright = SHOTS.map(({ subject }) => ({
+    across: subject.width,
+    down: 0,
+  }));
+
+  const uprightAt = (at: number) => {
+    const { index, k } = between(at);
+    const from = upright[index] ?? { across: 10, down: 0 };
+    const to = upright[index + 1] ?? from;
+    return {
+      across: lerp(from.across, to.across, k),
+      down: lerp(from.down, to.down, k),
+    };
+  };
+
+  /** On a tablet held sideways the words need more of the width. */
+  const crowding = () => Math.max(0, 1.55 / camera.aspect - 1);
 
   const frame = () => {
     const { width, height } = size;
     camera.aspect = width / height;
     camera.fov = shot.lens;
-    const [right, down] = beside ? shot.shift : [0, shot.upright[0]];
+    const [right, down] = beside
+      ? [shot.shift[0] * (1 + 1.6 * crowding()), shot.shift[1]]
+      : [0, uprightAt(position).down];
     camera.setViewOffset(
       width,
       height,
@@ -56,6 +78,11 @@ export function createView(start: number) {
       size.width = width;
       size.height = height;
       beside = viewport.beside;
+      upright = SHOTS.map(({ subject }, i) => {
+        const room = viewport.rooms[i] ?? { from: 0, to: height };
+        const { across, middle } = fitInto(subject, room, width);
+        return { across, down: middle / height - 0.5 };
+      });
     },
 
     update(time: number, delta: number, still: boolean) {
@@ -72,14 +99,12 @@ export function createView(start: number) {
       const turn = shot.turn + eased.x * 0.05 + drift;
       const tilt = shot.tilt - eased.y * 0.018;
 
-      let { distance } = shot;
+      let distance =
+        shot.distance * (1 + 1.3 * crowding() * Math.min(1, shot.shift[0] * 5));
       if (!beside) {
-        // Far enough back for the whole subject to fit across the screen.
+        // Far enough back for the whole subject to fit next to the words.
         const half = Math.tan(MathUtils.degToRad(shot.lens / 2));
-        distance = Math.max(
-          distance * 0.8,
-          shot.upright[1] / (2 * half * camera.aspect),
-        );
+        distance = uprightAt(position).across / (2 * half * camera.aspect);
       }
       const [x, y, z] = shot.at;
       camera.position.set(

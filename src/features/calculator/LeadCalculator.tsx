@@ -113,7 +113,7 @@ export function LeadCalculator() {
           data-stay={inputs.leads - lost}
           data-lost={lost}
           data-won={won}
-          className="block h-[clamp(220px,58vh,620px)] w-full max-md:h-[230px]"
+          className="block h-[clamp(220px,58vh,620px)] w-full max-md:h-[230px] stacked:md:h-[clamp(260px,30vh,420px)]"
         />
         <ul className="mt-5 flex flex-wrap gap-x-7 gap-y-1.5 text-[15.5px] tabular-nums">
           {groups.map(({ key, count, dot }) => (

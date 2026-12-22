@@ -3,12 +3,15 @@ import { cn } from "@/lib/cn";
 import { type Stop, stopIndex } from "./stops";
 
 const LAYOUTS = {
-  beside: "justify-start pt-24 beside:justify-center beside:pt-0",
-  above: "items-center pt-24 text-center beside:pt-[14svh]",
-  below: "justify-end pb-24",
-  "beside-or-below": "justify-end pb-24 beside:justify-center beside:pb-0",
+  beside:
+    "justify-start pt-24 beside:justify-center beside:pt-0 low:pt-10 low:pb-6",
+  above: "items-center pt-24 text-center beside:pt-[14svh] low:pt-16",
+  below: "justify-end pb-24 low:pb-14",
+  "beside-or-below":
+    "justify-end pb-24 beside:justify-center beside:pb-0 low:pt-10",
   /** The title above the subject, everything else below it. */
-  around: "pt-20 pb-6 beside:justify-center beside:pt-[72px] beside:pb-4",
+  around:
+    "pt-20 pb-6 beside:justify-center beside:pt-[72px] beside:pb-4 low:pt-16 low:pb-2",
 };
 
 type ChapterProps = {
@@ -63,7 +66,7 @@ export function Words({ title, body, className, children }: WordsProps) {
   return (
     <div
       className={cn(
-        "flex max-w-[520px] flex-col gap-5 beside:max-w-[min(500px,40vw)]",
+        "flex max-w-[520px] flex-col gap-5 max-md:gap-3.5 low:gap-2.5 stacked:md:max-w-[660px] beside:max-w-[min(500px,40vw)]",
         className,
       )}
     >
@@ -71,7 +74,9 @@ export function Words({ title, body, className, children }: WordsProps) {
         {title}
       </h2>
       {body && (
-        <p className="max-w-[440px] text-pretty text-body text-muted">{body}</p>
+        <p className="max-w-[440px] text-pretty text-body text-muted stacked:md:max-w-[600px]">
+          {body}
+        </p>
       )}
       {children}
     </div>

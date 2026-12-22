@@ -261,3 +261,29 @@ test("a phone keeps its own scroll", async ({ page, isMobile }) => {
   await expect(page.locator("html")).not.toHaveClass(/lenis/);
   await expect(page.locator(".followers")).toHaveCount(0);
 });
+
+for (const [name, width, height] of [
+  ["small phone", 360, 640],
+  ["phone", 390, 844],
+  ["upright tablet", 820, 1180],
+  ["large upright tablet", 1024, 1366],
+  ["sideways tablet", 1024, 768],
+  ["sideways phone", 844, 390],
+] as const) {
+  test(`the founders fit on a ${name}`, async ({ page, isMobile }) => {
+    test.skip(!isMobile, "only for touch screens");
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    await page.evaluate(() => {
+      const about = document.querySelector("#about");
+      const top = (about?.getBoundingClientRect().top ?? 0) + window.scrollY;
+      window.scrollTo({ top: top + 2, behavior: "instant" });
+    });
+    const panel = page.locator("[data-face='0'] > .founder-face").nth(1);
+    await expect(panel).toBeInViewport({ ratio: 0.97 });
+    const cut = await panel.evaluate(
+      (face) => face.scrollHeight - face.clientHeight,
+    );
+    expect(cut).toBeLessThanOrEqual(1);
+  });
+}

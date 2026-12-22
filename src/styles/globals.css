@@ -6,17 +6,21 @@
 
 /* The film puts its words beside the scene, or on top of it. The first query
    is also in features/journey/layout.ts. `panorama` has room for a third
-   column. The last one is for short desktops. */
+   column. `short` is for screens that are not high, where the big buttons are a
+   little smaller. `low` is a phone held sideways. */
 @custom-variant beside (
-  @media (min-width: 901px) and (min-aspect-ratio: 6 / 5)
+  @media (min-width: 640px) and (min-aspect-ratio: 6 / 5)
 );
 @custom-variant stacked (
-  @media not all and (min-width: 901px) and (min-aspect-ratio: 6 / 5)
+  @media not all and (min-width: 640px) and (min-aspect-ratio: 6 / 5)
 );
+@custom-variant low (@media (max-height: 520px) and (min-width: 640px));
 @custom-variant panorama (
   @media (min-width: 1100px) and (min-aspect-ratio: 3 / 2)
 );
-@custom-variant short (@media (max-height: 900px) and (min-width: 901px));
+@custom-variant short (
+  @media ((max-height: 900px) and (min-width: 901px)) or (max-height: 520px)
+);
 
 @theme {
   /* Surfaces */
@@ -79,11 +83,12 @@
   --color-dashed-line: rgb(255 255 255 / 0.26);
   --color-soft: #c9d1ce;
 
-  --color-gloss: rgb(255 255 255 / 0.4);
   --color-sheen: rgb(255 255 255 / 0.65);
 
   /* The hero and the menu switch to their desktop layout at 901px. */
   --breakpoint-desk: 56.3125rem;
+  /* From here on the names fit into the bars of the launch plan. */
+  --breakpoint-roomy: 73rem;
 
   /* Shape and layout */
   --radius-*: initial;
@@ -154,12 +159,33 @@
     }
 
     /* No scrolling behind the open mobile menu. */
-    &:has(dialog[open]) {
+    &[data-menu] {
       overflow: hidden;
     }
 
     @media (max-width: 767px) {
-      --spacing-section: 96px;
+      --spacing-section: 84px;
+      --text-h2: clamp(33px, 10vw, 46px);
+    }
+
+    /* A phone held sideways is very low. */
+    @media (max-height: 520px) and (min-aspect-ratio: 6 / 5) {
+      --text-hero: clamp(34px, 11vh, 48px);
+      --text-chapter: clamp(26px, 7.4vh, 36px);
+      --text-h2: clamp(30px, 9.4vh, 44px);
+      --text-body: 15px;
+      --text-sentence: clamp(21px, 5.6vh, 28px);
+      --spacing-section: 72px;
+    }
+
+    /* An upright tablet has room for larger words than a phone. */
+    @media (min-width: 640px) and (max-aspect-ratio: 6 / 5) {
+      --text-hero: clamp(42px, min(8.4vw, 7.4vh), 104px);
+      --text-chapter: clamp(36px, min(6.6vw, 5.4vh), 76px);
+      --text-h2: clamp(38px, min(7vw, 5.8vh), 82px);
+      --text-body: clamp(17px, 2.3vw, 21px);
+      --text-sentence: clamp(27px, 4.4vw, 48px);
+      --spacing-section: clamp(80px, 9vh, 120px);
     }
   }
 
@@ -320,7 +346,7 @@
     margin-right 0.5s var(--ease-slide),
     scale 0.5s var(--ease-spring);
 
-  :root:has(#top) .site-nav:not([data-past-film]) & {
+  .site-nav:not([data-past-film]) & {
     visibility: hidden;
     margin-right: -50px;
     opacity: 0;
@@ -346,7 +372,7 @@
   transition: opacity 0.3s ease;
 
   @media (max-width: 900px) {
-    :is([data-past-film], :root:not(:has(#top)) *) & {
+    [data-past-film] & {
       opacity: 0;
     }
   }
@@ -354,7 +380,7 @@
 
 .site-nav .logo {
   @media (max-width: 900px) {
-    :is([data-past-film], :root:not(:has(#top)) *) & {
+    [data-past-film] & {
       margin-right: -84px;
     }
   }
@@ -451,6 +477,70 @@
       animation-timeline: --chapter;
       animation-range: exit 0% exit 38%;
     }
+
+    /* On a phone and a tablet the words lie over the picture. They
+       fade in their place, so they never slide across it. */
+    @media (pointer: coarse),
+      not all and (min-width: 640px) and (min-aspect-ratio: 6 / 5) {
+      .chapter-text {
+        animation:
+          chapter-hold-in linear both,
+          chapter-in linear both,
+          chapter-hold-out linear forwards,
+          chapter-out linear forwards;
+        animation-timeline: --chapter, --chapter, --chapter, --chapter;
+        animation-range:
+          entry 0% entry 100%,
+          entry 62% entry 94%,
+          exit 0% exit 100%,
+          exit 0% exit 38%;
+      }
+
+      .chapter:first-child .chapter-text {
+        animation:
+          chapter-hold-out linear forwards,
+          chapter-out linear forwards;
+        animation-timeline: --chapter, --chapter;
+        animation-range:
+          exit 0% exit 100%,
+          exit 0% exit 38%;
+      }
+
+      /* The page goes on below this one, so its words leave with it. */
+      .chapter[data-last] .chapter-text {
+        animation:
+          chapter-hold-in linear both,
+          chapter-in linear both;
+        animation-timeline: --chapter, --chapter;
+        animation-range:
+          entry 0% entry 100%,
+          entry 62% entry 94%;
+      }
+    }
+  }
+}
+
+/* Words that are not there yet are never in the way of a finger. */
+.chapter-text {
+  @media (pointer: coarse),
+    not all and (min-width: 640px) and (min-aspect-ratio: 6 / 5) {
+    pointer-events: none;
+
+    & :is(a, button, [role="group"]) {
+      pointer-events: auto;
+    }
+  }
+}
+
+@keyframes chapter-hold-in {
+  from {
+    transform: translateY(-100dvh);
+  }
+}
+
+@keyframes chapter-hold-out {
+  to {
+    transform: translateY(100dvh);
   }
 }
 

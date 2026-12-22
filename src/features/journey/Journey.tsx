@@ -75,10 +75,10 @@ export function Journey({ copy, description }: JourneyProps) {
               </span>
             ))}
           </h1>
-          <p className="mt-6 max-w-[620px] text-balance text-body text-text/85 stacked:mt-4">
+          <p className="mt-6 max-w-[620px] text-balance text-body text-text/85 stacked:mt-4 low:mt-3">
             {copy.sub}
           </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3 stacked:mt-5 stacked:gap-2">
+          <div className="mt-8 flex flex-wrap justify-center gap-3 stacked:mt-5 stacked:gap-2 low:mt-4">
             <Button href="#contact" size="lg">
               {copy.cta}
             </Button>
@@ -154,15 +154,15 @@ export function Journey({ copy, description }: JourneyProps) {
           <Words
             title={NIGHT.morning.title}
             body={NIGHT.morning.body}
-            className="stacked:h-full stacked:[&>p]:hidden"
+            className="stacked:h-full stacked:max-w-none stacked:md:max-w-none stacked:[&>p]:hidden low:[&>p]:hidden"
           >
-            <div className="night mt-auto flex flex-col gap-5 rounded-card bg-night/80 p-4 backdrop-blur-xl md:p-6">
+            <div className="night mt-auto flex flex-col gap-5 rounded-card bg-night/80 p-4 backdrop-blur-xl max-md:gap-4 md:p-6 low:gap-3 low:p-3.5 stacked:md:grid stacked:md:grid-cols-[minmax(260px,1fr)_auto] stacked:md:items-center stacked:md:gap-x-10">
               {/* biome-ignore lint/a11y/useSemanticElements: a fieldset cannot be a flex container with this label */}
               <div
                 role="group"
                 ref={chips}
                 aria-label={NIGHT.morning.question}
-                className="relative flex flex-wrap gap-2 max-md:-mx-4 max-md:flex-nowrap max-md:overflow-x-auto max-md:px-4 max-md:[scrollbar-width:none]"
+                className="relative col-span-full flex flex-wrap gap-2 low:-mx-3.5 low:flex-nowrap low:overflow-x-auto low:px-3.5 low:[scrollbar-width:none] max-md:-mx-4 max-md:flex-nowrap max-md:overflow-x-auto max-md:px-4 max-md:[scrollbar-width:none]"
               >
                 {INDUSTRIES.map(({ chip, icon }, i) => (
                   <Chip
@@ -186,7 +186,9 @@ export function Journey({ copy, description }: JourneyProps) {
                 className="w-full"
               />
               <Numbers industry={index} level={level} />
-              <p className="text-[13px] text-muted">{NIGHT.morning.note}</p>
+              <p className="col-span-full text-[13px] text-muted">
+                {NIGHT.morning.note}
+              </p>
             </div>
           </Words>
         </Chapter>

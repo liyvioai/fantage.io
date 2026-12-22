@@ -1,3 +1,5 @@
+import { fitInto, type Room, type Subject } from "@/features/journey/rooms";
+
 /** How the camera looks at one shape of the dots. */
 type View = {
   /** Around it and above it, in radians, and how far away. */
@@ -6,47 +8,47 @@ type View = {
   distance: number;
   /** Where its middle is on the screen: 1 is the right edge, or the top. */
   shift: readonly [number, number];
-  /** The same on a phone, where the words are below it. */
-  upright: readonly [distance: number, up: number];
+  /** On an upright screen it has to fit above the words. */
+  subject?: Subject;
 };
 
 /** One for each stage: the crowd first, then as in content/system.ts. */
 export const VIEWS: readonly View[] = [
-  { turn: 0, tilt: 0.2, distance: 10, shift: [0, -0.5], upright: [11, -0.45] },
+  { turn: 0, tilt: 0.2, distance: 10, shift: [0, -0.5] },
   {
     turn: 0.5,
     tilt: 0.6,
     distance: 12,
     shift: [0.42, 0.02],
-    upright: [18, 0.4],
+    subject: { width: 6, up: 1.8, down: 1.4 },
   },
   {
     turn: 0.12,
     tilt: 0.16,
     distance: 11,
     shift: [0.34, -0.02],
-    upright: [18, 0.42],
+    subject: { width: 5.8, up: 1.9, down: 1.5 },
   },
   {
     turn: 0.42,
     tilt: 0.1,
     distance: 10.4,
     shift: [0.44, 0.02],
-    upright: [21, 0.44],
+    subject: { width: 6.7, up: 2.2, down: 2.2 },
   },
   {
     turn: 0,
     tilt: 0.42,
     distance: 11.4,
     shift: [0.42, 0.02],
-    upright: [23, 0.42],
+    subject: { width: 7.6, up: 2.4, down: 2 },
   },
   {
     turn: -0.42,
     tilt: 0.24,
     distance: 12,
     shift: [0.42, 0.04],
-    upright: [26, 0.42],
+    subject: { width: 9, up: 2.8, down: 1.8 },
   },
 ];
 
@@ -54,12 +56,41 @@ const LENS = 1 / Math.tan((34 * Math.PI) / 360);
 const NEAR = 0.1;
 const FAR = 60;
 
-type Look = { turn: number; tilt: number; aspect: number; beside: boolean };
+/** Where the camera stands on an upright screen, and how high it aims. */
+export type Place = { distance: number; up: number };
+
+/** Finds a place for each shape, in the room that its words leave free. */
+export function placesIn(
+  rooms: readonly (Room | null)[],
+  { width, height }: { width: number; height: number },
+): Place[] {
+  const aspect = width / height;
+  return VIEWS.map(({ subject }, stage) => {
+    const room = rooms[stage];
+    // The crowd is wider than any screen, and lies below its words.
+    if (!subject || !room) {
+      return { distance: 11 * Math.max(0.72, 0.52 / aspect), up: -0.45 };
+    }
+    const { across, middle } = fitInto(subject, room, width);
+    return {
+      distance: (across * LENS) / (2 * aspect),
+      up: 1 - (2 * middle) / height,
+    };
+  });
+}
+
+type Look = {
+  turn: number;
+  tilt: number;
+  aspect: number;
+  /** Only on an upright screen, where the words are below the dots. */
+  places: readonly Place[] | null;
+};
 
 const smooth = (k: number) => k * k * (3 - 2 * k);
 
 /** The camera at a stage between two views, as a column-major matrix. */
-export function cameraAt(stage: number, { turn, tilt, aspect, beside }: Look) {
+export function cameraAt(stage: number, { turn, tilt, aspect, places }: Look) {
   const index = Math.max(0, Math.min(VIEWS.length - 2, Math.floor(stage)));
   const from = VIEWS[index] as View;
   const to = VIEWS[index + 1] as View;
@@ -71,11 +102,16 @@ export function cameraAt(stage: number, { turn, tilt, aspect, beside }: Look) {
   const pitch = mix((view) => view.tilt) + tilt;
   // A narrow window needs more room on both sides.
   const narrow = Math.max(1, 1.62 / aspect);
-  const distance = beside
-    ? mix((view) => view.distance) * narrow
-    : mix((view) => view.upright[0]) * Math.max(0.72, 0.52 / aspect);
-  const right = beside ? mix((view) => view.shift[0]) : 0;
-  const up = mix((view) => (beside ? view.shift[1] : view.upright[1]));
+  const near = places?.[index];
+  const next = places?.[index + 1];
+  const upright = near &&
+    next && {
+      distance: near.distance + (next.distance - near.distance) * k,
+      up: near.up + (next.up - near.up) * k,
+    };
+  const distance = upright?.distance ?? mix((view) => view.distance) * narrow;
+  const right = upright ? 0 : mix((view) => view.shift[0]);
+  const up = upright?.up ?? mix((view) => view.shift[1]);
 
   const [sy, cy, sx, cx] = [
     Math.sin(yaw),

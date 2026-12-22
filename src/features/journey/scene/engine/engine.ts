@@ -11,7 +11,7 @@ import { createReflections } from "./lights";
 import { applyDesignLook } from "./look";
 import { createPicker } from "./picking";
 import { createPost } from "./post";
-import { createQualityGuard, LEVELS, lowerLevel } from "./quality";
+import { createQualityGuard, levelsFor } from "./quality";
 import { loadCloudTexture } from "./sky/clouds";
 import { isPowered, leverWorks, showNextShop } from "./tour";
 import { createView } from "./view";
@@ -138,10 +138,12 @@ export async function createEngine(
   };
 
   const resize = () => {
-    const { width, height, pixelRatio } = viewport;
+    const { width, height } = viewport;
     if (!width || !height) return;
-    const level = LEVELS[quality] ?? LEVELS[0];
-    renderer.setPixelRatio(Math.min(pixelRatio, level.pixelRatio));
+    const levels = levelsFor(viewport);
+    const level = levels[Math.min(quality, levels.length - 1)];
+    if (!level) return;
+    renderer.setPixelRatio(level.pixelRatio);
     renderer.setSize(width, height, false);
     const buffer = renderer.getDrawingBufferSize(new Vector2());
     post.resize(buffer.x, buffer.y, level.bloom);
@@ -151,7 +153,8 @@ export async function createEngine(
   };
 
   const guard = createQualityGuard((steps) => {
-    const next = lowerLevel(quality, steps, viewport.pixelRatio);
+    const last = levelsFor(viewport).length - 1;
+    const next = Math.min(quality + steps, last);
     if (next === quality) return;
     quality = next;
     resize();
