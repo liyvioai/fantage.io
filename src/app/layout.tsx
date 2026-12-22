@@ -46,7 +46,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           dangerouslySetInnerHTML={{ __html: RESTORE_THEME }}
         />
       </head>
-      <body>
+      {/* Some browser extensions add attributes here before React starts. */}
+      <body suppressHydrationWarning>
         {children}
         <Feel />
       </body>

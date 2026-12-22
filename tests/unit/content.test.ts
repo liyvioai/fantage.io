@@ -16,4 +16,5 @@ it("only allows the services that are set up", () => {
   expect(policy({ posthogHost: "https://eu.i.posthog.com" })).toContain(
     "connect-src 'self' https://eu.i.posthog.com",
   );
+  expect(policy({})).not.toContain("unsafe-eval");
 });

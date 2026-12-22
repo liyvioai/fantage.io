@@ -1,19 +1,27 @@
-type Vendors = {
+type Options = {
   posthogHost?: string | undefined;
   tagManager?: string | undefined;
+  /** React and Turbopack use `eval` in development, never in a build. */
+  isDev?: boolean;
 };
 
 /**
  * Exactly the origins this site can use. Scripts may be inline because Next.js
  * puts its data in inline scripts, and a static page cannot have a nonce.
  */
-function contentSecurityPolicy({ posthogHost, tagManager }: Vendors) {
+function contentSecurityPolicy({ posthogHost, tagManager, isDev }: Options) {
   const CAL = "https://app.cal.com https://cal.com";
   const GTM = tagManager ? "https://www.googletagmanager.com" : "";
   const GOOGLE = tagManager ? "https://*.google-analytics.com" : "";
   const rules = {
     "default-src": ["'self'"],
-    "script-src": ["'self'", "'unsafe-inline'", CAL, GTM],
+    "script-src": [
+      "'self'",
+      "'unsafe-inline'",
+      isDev ? "'unsafe-eval'" : "",
+      CAL,
+      GTM,
+    ],
     "style-src": ["'self'", "'unsafe-inline'"],
     "img-src": ["'self'", "data:", "blob:", GTM, GOOGLE],
     "font-src": ["'self'"],
@@ -31,7 +39,7 @@ function contentSecurityPolicy({ posthogHost, tagManager }: Vendors) {
     .join("; ");
 }
 
-export const securityHeaders = (vendors: Vendors) => [
+export const securityHeaders = (options: Options) => [
   {
     key: "Strict-Transport-Security",
     value: "max-age=63072000; includeSubDomains; preload",
@@ -46,6 +54,6 @@ export const securityHeaders = (vendors: Vendors) => [
   // Only reports for now. Enforce it once /api/csp-report stays quiet.
   {
     key: "Content-Security-Policy-Report-Only",
-    value: contentSecurityPolicy(vendors),
+    value: contentSecurityPolicy(options),
   },
 ];

@@ -21,6 +21,7 @@ const nextConfig: NextConfig = {
       headers: securityHeaders({
         posthogHost: process.env.NEXT_PUBLIC_POSTHOG_HOST,
         tagManager: process.env.NEXT_PUBLIC_GTM_ID,
+        isDev: process.env.NODE_ENV === "development",
       }),
     },
   ],
