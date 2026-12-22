@@ -75,7 +75,7 @@ export function ResultChart() {
         onPointerMove={point}
         onPointerDown={point}
         onPointerLeave={() => setMonth(MONTHS - 1)}
-        className="relative mt-4 min-h-[clamp(230px,40vh,440px)] flex-1 cursor-crosshair touch-pan-y"
+        className="relative mt-4 min-h-[clamp(230px,40vh,440px)] flex-1 touch-pan-y"
       >
         {parts.map(({ from, to, color }) => (
           <div

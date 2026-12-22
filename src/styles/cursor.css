@@ -1,0 +1,44 @@
+/* The mark of the logo is the cursor. The pictures are in public/cursor. Text
+   fields keep the caret, and touch screens have no cursor. */
+:root {
+  --cursor-arrow: url("/cursor/arrow.svg") 5 4, auto;
+  --cursor-point: url("/cursor/point.svg") 5 4, pointer;
+  --cursor-drag: url("/cursor/drag.svg") 20 13, ew-resize;
+  cursor: var(--cursor-arrow);
+}
+
+:is(a, button, summary, label, select, [role="switch"], [role="button"]) {
+  cursor: var(--cursor-point);
+}
+
+.followers {
+  position: fixed;
+  z-index: 90;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+
+  & > i {
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  & > [data-gold] {
+    background: var(--gold, var(--color-lamp));
+  }
+}
+
+/* While lenis glides, the browser's own glide would fight it. */
+html.lenis {
+  scroll-behavior: auto;
+}
+
+.lenis-smooth iframe {
+  pointer-events: none;
+}

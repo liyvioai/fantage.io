@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./motion.css";
+@import "./cursor.css" layer(base);
 
 /* The film puts its words beside the scene, or on top of it. The first query
    is also in features/journey/layout.ts. `panorama` has room for a third
@@ -172,12 +173,7 @@
     color: var(--color-text);
   }
 
-  button {
-    cursor: pointer;
-  }
-
   summary {
-    cursor: pointer;
     list-style: none;
 
     &::-webkit-details-marker {
@@ -542,7 +538,7 @@
   height: 44px;
   appearance: none;
   background: none;
-  cursor: grab;
+  cursor: var(--cursor-drag);
 
   &::-webkit-slider-runnable-track {
     height: 3px;

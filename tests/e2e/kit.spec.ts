@@ -93,6 +93,9 @@ test("buttons lean toward the pointer and spring back", async ({
   isMobile,
 }) => {
   test.skip(isMobile, "There is no hover on touch screens");
+  // The code for it loads with the first move of the mouse.
+  await page.mouse.move(5, 5);
+  await expect(page.locator(".followers")).toBeAttached();
   const button = page.getByTestId("primary-lg");
   const box = await button.boundingBox();
   if (!box) throw new Error("The button is not visible");

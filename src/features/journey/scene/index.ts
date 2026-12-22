@@ -82,7 +82,7 @@ export function createScene({ stage, ...options }: Options) {
       case "industry":
         return events.industry.send(event.index);
       case "hover":
-        canvas.style.cursor = event.target ? "pointer" : "";
+        canvas.style.cursor = event.target ? "var(--cursor-point)" : "";
         return;
       case "click":
         if (event.target) events.click.send(event.target);

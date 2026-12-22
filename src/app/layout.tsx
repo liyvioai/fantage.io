@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Funnel_Display, Funnel_Sans } from "next/font/google";
 import type { ReactNode } from "react";
-import { Magnetic } from "@/components/layout/Magnetic";
 import { SITE } from "@/content/site";
+import { Feel } from "@/features/feel/Feel";
 import { cn } from "@/lib/cn";
 import { env } from "@/lib/env";
 import { RESTORE_THEME } from "@/lib/theme";
@@ -48,7 +48,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
-        <Magnetic />
+        <Feel />
       </body>
     </html>
   );

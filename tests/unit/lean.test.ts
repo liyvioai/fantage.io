@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { lean } from "@/lib/motion";
+import { lean } from "@/features/feel/lean";
 
 const box = { left: 100, top: 100, width: 200, height: 50 };
 

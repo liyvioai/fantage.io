@@ -113,7 +113,7 @@ export function LaunchPlan() {
               setPlaying(false);
               setWeek(target.valueAsNumber);
             }}
-            className="peer absolute inset-0 z-2 h-full cursor-ew-resize opacity-0"
+            className="peer absolute inset-0 z-2 h-full cursor-(--cursor-drag) opacity-0"
           />
           <span
             aria-hidden="true"
