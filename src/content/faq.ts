@@ -10,6 +10,11 @@ export const FAQ = [
       "Yes. We plan your go-to-market, build the pages, campaigns and tracking, and move the budget to what brings buyers. It runs on the same system as your sales.",
   },
   {
+    question: "What is a go-to-market engineer?",
+    answer:
+      "Someone who builds the system that brings you customers, instead of doing every step by hand. It finds leads, reaches out, answers, books and reports, so your team has less repeat work and you need fewer new hires as you grow.",
+  },
+  {
     question: "Can you build something custom?",
     answer:
       "Yes. If it is a digital problem, from an AI sales agent to a mobile app or a full ERP, we build it.",

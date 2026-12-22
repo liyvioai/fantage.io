@@ -11,7 +11,7 @@ export function AccordionItem({
     <details
       open={open}
       data-question={question}
-      className="group border-line border-b py-6"
+      className="group border-line border-b py-6 short:py-[19px]"
     >
       <summary className="flex items-center justify-between gap-4 font-display font-medium text-[clamp(20px,1.7vw,25px)] tracking-[-0.015em]">
         {question}

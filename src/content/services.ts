@@ -16,6 +16,11 @@ export const SERVICES = [
     body: "Market research, ideal customers, offer, price and a launch plan with a budget and targets.",
   },
   {
+    slug: "go-to-market-engineering",
+    title: "Go-to-market engineering",
+    body: "Systems that find leads, reach out, answer, book, invoice and report, so you grow without a new hire for every new task.",
+  },
+  {
     slug: "marketing",
     title: "Marketing engine",
     body: "Search, ads, social, email and outbound, run as one campaign and measured down to the sale.",

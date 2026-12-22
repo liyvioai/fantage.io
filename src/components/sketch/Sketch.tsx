@@ -9,6 +9,7 @@ export type Draw = Start<HTMLCanvasElement>;
 const SKETCHES = {
   footer: async () => (await import("@/features/footer/draw")).draw,
   system: async () => (await import("@/features/system/draw")).draw,
+  factory: async () => (await import("@/features/factory/draw")).draw,
   crowd: async () => (await import("@/features/calculator/draw-crowd")).draw,
   portrait: async () => (await import("@/features/founders/draw")).draw,
 } satisfies Record<string, () => Promise<Draw>>;

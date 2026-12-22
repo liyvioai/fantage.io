@@ -30,6 +30,10 @@ const PARTS = {
     const { LaunchPlan } = await import("@/features/launch/LaunchPlan");
     return LaunchPlan;
   }),
+  factory: later("factory", async () => {
+    const { Factory } = await import("@/features/factory/Factory");
+    return Factory;
+  }),
   calculator: later("calculator", async () => {
     const { LeadCalculator } = await import(
       "@/features/calculator/LeadCalculator"

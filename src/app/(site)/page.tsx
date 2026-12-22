@@ -6,6 +6,7 @@ import { getHeroCopy } from "@/lib/hero-copy";
 import { About } from "@/sections/About";
 import { Calculator } from "@/sections/Calculator";
 import { Contact } from "@/sections/Contact";
+import { Factory } from "@/sections/Factory";
 import { Faq } from "@/sections/Faq";
 import { Launch } from "@/sections/Launch";
 import { Process } from "@/sections/Process";
@@ -23,6 +24,7 @@ export default async function HomePage() {
       <div data-tone="theme" className="themed bg-page">
         <System />
         <Launch />
+        <Factory />
         <Calculator />
         <Results />
         <Process />

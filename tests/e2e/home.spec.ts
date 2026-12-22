@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
+import { FACTORY, FACTORY_JOBS } from "@/content/factory";
 import { FOUNDERS } from "@/content/founders";
 import { RESULTS } from "@/content/home";
 import { NIGHT } from "@/content/journey";
@@ -27,6 +28,7 @@ test("every section fits on a laptop screen", async ({ page, isMobile }) => {
   await page.setViewportSize({ width: 1536, height: 730 });
   for (const part of [
     "#gtm",
+    "#factory",
     "#calculator",
     "#results",
     "#how",
@@ -127,6 +129,25 @@ test("the launch plan shows the week the visitor picks", async ({ page }) => {
     await expect(plan.getByText(week?.news ?? "")).toBeVisible(SOON);
   });
   await expect(plan).toContainText(`Search ${week?.split?.[0]}%`);
+});
+
+test("a job moves to the system and back", async ({ page }) => {
+  const factory = page.locator("#factory");
+  const [job] = FACTORY_JOBS;
+  const button = factory.getByRole("button", { name: job.name });
+  await factory.scrollIntoViewIfNeeded();
+  for (const [pressed, words] of [
+    ["false", FACTORY.byHand],
+    ["true", job.system],
+  ] as const) {
+    await whenLive(async () => {
+      if ((await button.getAttribute("aria-pressed")) !== pressed) {
+        await button.click();
+      }
+      await expect(button).toHaveAttribute("aria-pressed", pressed, SOON);
+    });
+    await expect(button).toContainText(words);
+  }
 });
 
 test("the results show what the visitor asks for", async ({ page }) => {
