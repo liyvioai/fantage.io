@@ -10,7 +10,7 @@ const SKETCHES = {
   footer: async () => (await import("@/features/footer/draw")).draw,
   system: async () => (await import("@/features/system/draw")).draw,
   crowd: async () => (await import("@/features/calculator/draw-crowd")).draw,
-  initials: async () => (await import("@/features/founders/draw")).draw,
+  portrait: async () => (await import("@/features/founders/draw")).draw,
 } satisfies Record<string, () => Promise<Draw>>;
 
 type SketchProps = ComponentProps<"canvas"> & { name: keyof typeof SKETCHES };

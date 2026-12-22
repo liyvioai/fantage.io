@@ -21,7 +21,7 @@ export function About() {
           </p>
         </div>
         <Cube>
-          {FOUNDERS.map(({ name, initials, role, body }, i) => {
+          {FOUNDERS.map(({ name, photo, role, body }, i) => {
             const leads = i === 0;
             return (
               <article key={name} data-face={i} className="contents">
@@ -32,9 +32,19 @@ export function About() {
                   )}
                 >
                   <Sketch
-                    name="initials"
-                    data-text={initials}
+                    name="portrait"
+                    data-photo={photo}
                     className="absolute inset-0 size-full"
+                  />
+                  {/* biome-ignore lint/performance/noImgElement: one small file for every screen, next/image would only add code */}
+                  <img
+                    src={photo}
+                    alt={name}
+                    width={960}
+                    height={585}
+                    loading="lazy"
+                    decoding="async"
+                    className="founder-photo"
                   />
                 </div>
                 <div

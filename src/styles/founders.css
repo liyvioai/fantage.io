@@ -27,6 +27,17 @@
   overflow: hidden;
 }
 
+/* The canvas behind it draws the same person in dots, at the same place. */
+.founder-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+  pointer-events: none;
+}
+
 .founder-blank,
 .founder-end {
   display: none;
@@ -106,6 +117,15 @@
 
   [data-face="1"] > .founder-face {
     --face: 1;
+  }
+
+  /* The photo breaks into its dots as soon as the box starts to turn. */
+  .founder-photo {
+    opacity: calc(
+      1.15 -
+      5 *
+      max(var(--turn) - var(--face, 0), var(--face, 0) - var(--turn))
+    );
   }
 
   .founder-blank {
