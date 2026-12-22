@@ -40,7 +40,7 @@ export function Switch({
         className={cn(
           "absolute inset-y-1 w-[calc(50%-4px)] rounded-pill",
           checked
-            ? "gloss left-1/2 animate-thumb-on bg-emerald shadow-thumb"
+            ? "sheen left-1/2 animate-thumb-on bg-emerald shadow-thumb"
             : "left-1 animate-thumb-off border border-amber/55 bg-amber/14",
         )}
       />

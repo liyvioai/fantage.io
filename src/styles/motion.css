@@ -158,23 +158,10 @@
   }
 }
 
-/* Soft highlight over the top half, and a diagonal sheen that sweeps once on hover. */
-@utility gloss {
+/* A diagonal light that sweeps across once on hover. */
+@utility sheen {
   overflow: hidden;
   isolation: isolate;
-
-  &::after {
-    content: "";
-    position: absolute;
-    z-index: 1;
-    top: 1px;
-    right: 9%;
-    left: 9%;
-    height: 46%;
-    border-radius: var(--radius-pill);
-    background: linear-gradient(var(--color-gloss), transparent);
-    pointer-events: none;
-  }
 
   &::before {
     content: "";

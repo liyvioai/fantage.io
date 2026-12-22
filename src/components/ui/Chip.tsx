@@ -51,7 +51,7 @@ export function Chip({
         BASE,
         "gap-2 pr-[17px] pl-3.5",
         active
-          ? "gloss animate-pop border border-text bg-text font-semibold text-chip-ink shadow-chip"
+          ? "sheen animate-pop border border-text bg-text font-semibold text-chip-ink shadow-chip"
           : "glass font-medium text-chip hover:border-glass-line-hover hover:bg-glass-hover",
         className,
       )}

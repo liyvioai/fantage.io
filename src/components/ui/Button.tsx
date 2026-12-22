@@ -16,7 +16,7 @@ type ActionProps = SharedProps &
 
 const VARIANTS = {
   primary:
-    "gloss bg-emerald font-bold text-ink hover:shadow-button-hover hover:text-ink",
+    "sheen bg-emerald font-bold text-ink hover:shadow-button-hover hover:text-ink",
   glass:
     "glass font-medium text-text hover:border-glass-line-hover hover:bg-glass-hover",
   ghost: "font-medium text-nav hover:bg-glass-hover hover:text-text",
